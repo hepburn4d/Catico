@@ -2,6 +2,13 @@
 
 All notable project changes are recorded here.
 
+## 2026-12-14 – Coming Soon landing page
+
+- Added a responsive static landing page at `index.html`.
+- Created an original lightweight pixel-art countryside scene using inline SVG and CSS; no external assets or runtime dependencies are required.
+- Added mobile-friendly layout, project introduction and Coming Soon status.
+- Updated README and project status to describe the landing page and distinguish it from the future playable game.
+
 ## 2026-12-14 – Initial concept and design foundation
 
 - Captured the family vision for a browser-based top-down pixel-art fantasy adventure.
