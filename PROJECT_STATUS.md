@@ -4,7 +4,7 @@ _Last updated: 2026-12-14_
 
 ## Current phase: Concept and design foundations
 
-The repository was inspected on 2026-12-14. It initially contained only a short README. No game code or playable build was present.
+The repository was inspected before this change. It contains the project design documents and now a responsive Coming Soon landing page.
 
 ### Direction captured
 
@@ -21,8 +21,10 @@ The repository was inspected on 2026-12-14. It initially contained only a short 
 
 - [x] Record initial game concept.
 - [x] Establish design pillars and first playable-slice scope.
-- [x] Record provisional technical direction.
+- [x] Establish provisional technical direction.
 - [x] Establish asset-credit and licensing expectations.
+- [x] Add responsive Coming Soon landing page at `index.html`.
+- [ ] Confirm GitHub Pages deployment settings and verify the public page.
 - [ ] Confirm first-slice design through family iteration.
 - [ ] Create the browser game shell and first playable outdoor area.
 - [ ] Test touch movement on a phone.
@@ -45,7 +47,8 @@ Acceptance checks:
 
 ## Known limitations
 
-- No game has been implemented yet.
+- The landing page is a static Coming Soon page, not a playable game.
+- GitHub Pages settings and public deployment have not yet been verified.
 - No browser/device testing has been performed.
 - Phaser 3 is a provisional technology recommendation, not yet installed or verified in this repository.
 - Multiplayer and online connectivity are design goals, not implemented features.
