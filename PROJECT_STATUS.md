@@ -4,7 +4,7 @@ _Last updated: 2026-12-15_
 
 ## Current phase: First playable game foundation
 
-The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The fixed test arena has been replaced with an endless, chunk-generated landscape. Build v0.5.0 adds a first local persistence layer and touchscreen input alongside independent per-player corner menus.
+The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The fixed test arena has been replaced with an endless, chunk-generated landscape. Build v0.6.0 adds the first exploration/reward loop: jar fragments, rescued cats, personal cat/class unlocks and distinct corrupted animals.
 
 ## Agreed direction
 
@@ -60,16 +60,18 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [ ] Test Steam Deck built-in controls in the browser.
 - [ ] Test a USB-connected Xbox controller on Steam Deck as a separate player alongside built-in controls.
 - [ ] Record browser/SteamOS mode, Gamepad API mappings, input assignment and measured frame rate for each test setup.
-- [ ] Expand the starter menu into full cat/class selection and player-specific loadouts.
+- [x] Expand the starter menu into a first unlocked cat/class selector.
+- [ ] Expand to the full cat/class roster and player-specific weapon/loadout equipment.
 - [x] Add a first local world save and separate local player profiles; host-owned online world saves and portable/cloud profiles remain future work.
 - [ ] Prototype nine-heart HUD, per-player difficulty, Easy timeout and Hard permadeath/grave.
-- [ ] Add unlocked cat/class selection and expand local save coverage to full progression.
+- [x] Add initial rescued-cat and fragment-based class unlock progression with local save coverage.
+- [ ] Expand progression saves to full story, equipment, achievements and region state.
 - [ ] Replace placeholders with final pixel art only after mechanics are validated.
 - [ ] Verify the root Catico build on GitHub Pages.
 
-## Next milestone: Hands-on validation and expand the RPG foundations
+## Next milestone: Make exploration and combat feel like an adventure
 
-Try the new local save by joining, moving to a recognisable area, then reloading the page and joining again. The same world layout should return, the player's position and hearts should be restored, and enemies defeated before reload should remain defeated. On a touchscreen, join as the touchscreen player and test the virtual joystick, Paw Power and personal menu button in landscape. Also validate the independent corner menus with two controllers.
+Explore until you find a golden shard and a stranded cat. Confirm the fragment counter increases, a rescue unlocks a new cat, and three fragments unlock Ranger. Reload the page and confirm collected items stay collected and your unlocked roster is still available. Try Ranger and compare its longer auto-attack range with Sword & Shield. Also validate the touch controls and independent player menus.
 
 Use Catico to answer these practical questions before expanding the game:
 
@@ -89,7 +91,7 @@ After feedback, tune movement, collision, attack balance and camera behaviour. T
 - GitHub Pages settings and public deployment have not been verified.
 - The current Catico build has not yet been manually tested in a browser, Steam Big Picture/SteamOS, Steam Deck or with a USB Xbox controller. Its displayed FPS is an in-game estimate, not a verified performance result.
 - The current game uses browser Canvas with no external runtime dependency. The world seed, discovered chunk coordinates and defeated enemy spawns are saved locally. Most other world events and progression are not yet persisted. Phaser 3 remains a provisional option for the fuller game and has not been installed or verified.
-- The current build has only a starter character menu and basic combat/camera/co-op logic. Full character/class selection, loadouts, difficulty/lives consequences, cloud saves and the wider RPG systems are not implemented.
+- The current build has a small first-pass unlockable roster and simple combat/camera/co-op logic. The full target cat/class roster, equipment/loadouts, difficulty/lives consequences, quests, bosses, region gates, cloud saves and the wider RPG systems are not implemented.
 - The final cat roster, classes, personalities, story details and future mobile/online support remain design concepts to refine.
 
 
@@ -111,3 +113,14 @@ After feedback, tune movement, collision, attack balance and camera behaviour. T
 - Added a touchscreen join option, virtual joystick, ability button and personal menu button. Touch controls are shown only for a joined touchscreen player on coarse-pointer devices.
 - Added a portrait-orientation hint recommending landscape.
 - Validation: JavaScript syntax passed. Simulated storage round-trip (world seed, defeated enemies, player position and hearts) and touch pointer input passed. Real browser and physical device testing remain outstanding.
+
+
+### v0.6.0 — Rescue and discovery progression
+
+- Added collectible jar fragments and stranded-cat rescues to deterministic world chunks. Pickups are automatically collected by proximity.
+- Persisted collected fragment IDs, rescued-cat records and total fragments in the world save.
+- Added four playable cat types, with rescued breeds unlocked in each participating active player's personal profile.
+- Added Sword & Shield, Ranger (3 fragments) and Mage (6 fragments), with different attack range, cadence, damage and Paw Power tuning.
+- Added three possessed-animal enemy variants: rabbit, fox and boar, with distinct speed/health/size and placeholder silhouettes.
+- Expanded each player's menu to cycle their personally unlocked cat and class. Cat choice changes placeholder colour.
+- Validation: JavaScript syntax and simulated save/load tests for fragments, rescued cat unlocks and persistent world state passed. Physical browser/controller/mobile testing remains outstanding.
