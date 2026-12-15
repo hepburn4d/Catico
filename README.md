@@ -2,7 +2,7 @@
 
 **Catico** is a family-made browser game about cats saving the world. The long-term vision is a colourful three-quarter top-down pixel-art action RPG for solo play and local co-op with up to four players.
 
-The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.26.0**; its version is also shown at the bottom of the game screen. This build removes generated footpaths and introduces deterministic pixel-noise ground textures for grass, meadows, forests, beaches, desert, rock, cliffs, mountains, tundra, ice and snow, plus depth-aware tree and bush rendering. Fractured island coastlines and the existing world scale, zones and story locations are retained:
+The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.27.0**; its version is also shown at the bottom of the game screen. This build removes generated footpaths and introduces deterministic pixel-noise ground textures for grass, meadows, forests, beaches, desert, rock, cliffs, mountains, tundra, ice and snow, plus depth-aware tree and bush rendering. Fractured island coastlines and the existing world scale, zones and story locations are retained:
 
 **https://hepburn4d.github.io/Catico/**
 
@@ -25,6 +25,10 @@ On the title screen, a controller's first button press only claims it for menu n
 
 Each player can be picked up independently while the world continues for anyone still playing. The global Pause button has been removed so one player cannot accidentally open another player's menu. Enemies wander until a player is within 256 world units, chase until the target is more than 512 units away, then return to wandering. Up to four local players can join. Keyboard layouts are allocated to whichever player joins with a keyboard, so controllers and keyboard players can join in any order without taking another player's corner.
 
+
+## Sound
+
+Build v0.27.0 adds original, procedurally synthesised menu clicks and jump sounds, plus a soft breeze/leaf-rustle ambience with occasional birdsong. Use the **SOUND: ON/OFF** button in the top bar to mute or restore it. Audio is generated locally with the browser Web Audio API; no external sound files or services are used. Browsers may require a first click/tap or keyboard interaction before audio can play.
 
 ## Current build
 
