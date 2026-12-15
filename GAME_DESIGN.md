@@ -437,3 +437,10 @@ The active game displays a compact Player 2 invitation in the opposite corner af
 ### Smooth co-op tether (v0.6.2)
 
 The first implementation uses a smoothstep slowdown based on the player's distance from the average position of the other active party members. Outward movement begins slowing at 420 world units and reaches zero at 620. The tether only reduces the part of movement directed away from the party; movement back towards allies remains unrestricted. These distances are initial tuning values and should be adjusted after playing together.
+
+
+### Safe party spawning and HUD presentation (v0.8.0)
+
+When a player joins or returns from their personal menu, place them near the active party but not directly on another cat. Search the locally generated terrain for a spawn point clear of solid obstacles and nearby enemies, and maintain a small minimum gap from all active players. A returning solo player may use their saved position if it is still clear. When the first active player drops into the world, snap the camera to that spawn position rather than animating the camera across a long distance. The drop-in visual should finish exactly where the player entity is placed.
+
+During gameplay, keep the upper-left wordmark hidden and move technical status/actions such as FPS and save state to the lower-right. Keep the current build identifier centred along the bottom edge above any lower-screen shading. Avoid a directional arrow/triangle over the cat placeholder; the character artwork itself should communicate facing once proper sprites are introduced.
