@@ -179,7 +179,7 @@ Each player can independently open a compact, unobtrusive personal menu while th
 - The menu allows a player to change to any class they have personally unlocked and equip any weapon they have personally found/unlocked.
 - Menus remain small and unobtrusive so they do not obscure active players' gameplay.
 
-The current menu presents the starter Ginger Tabby with Sword and Shield, followed by a separate **Drop into the world** action. The full cat/class selection roster will grow into this screen as unlocks are implemented. Keyboard Player 1 uses Escape; keyboard Player 2 uses Backspace. Each controller uses its own Gamepad Menu/Start button (standard button index 9). The primary action button (index 0) and D-pad navigate and confirm that controller's own menu. The menus occupy distinct screen corners, and the player's hearts HUD stays anchored to that corner while active.
+The current menu presents the starter Ginger Tabby with Sword and Shield, followed by a separate **Drop into the world** action. The full cat/class selection roster will grow into this screen as unlocks are implemented. Keyboard Player 1 uses Escape; keyboard Player 2 uses Backspace. Each controller uses its own Gamepad Menu/Start button (standard button index 9). The primary action button (index 0) and D-pad navigate and confirm that controller's own menu. The menus occupy distinct screen corners, and the player's hearts HUD stays anchored to that corner while active. After Player 1 joins, show a clear late-join prompt in the opposite corner while the Player 2 slot is free: any button on a second unassigned controller joins Player 2; keyboard Player 2 can press 2, then use IJKL to move and U for Paw Power. Hide the prompt once Player 2 joins.
 
 ## 11. Shared worlds and personal progression
 
@@ -421,3 +421,8 @@ Corrupted animals now include possessed rabbits, foxes and boars. Their first-pa
 ### Pack Bond first implementation (v0.6.0)
 
 When two or more active party members are within 220 world units of an ally, each gains a proximity-scaled Pack Bond. At maximum closeness it grants up to 10% additional attack/ability damage and up to 10% faster attack and ability recovery. A subtle ring around the cat and a PACK BOND HUD label provide feedback. The effect fades smoothly with distance and never slows, weakens or otherwise penalises separated players. Combined abilities and additional proximity effects remain future work.
+
+
+### Late-join guidance (v0.6.1)
+
+The active game displays a compact Player 2 invitation in the opposite corner after Player 1 joins. It explicitly lists both supported join methods: press any button on a second controller, or press **2** on the keyboard. It also reminds keyboard Player 2 of IJKL movement and U for Paw Power. The invitation disappears when Player 2 occupies the slot, keeping the player's own corner HUD/menu clear.
