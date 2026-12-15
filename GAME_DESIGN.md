@@ -6,7 +6,7 @@ _Last updated: 2026-12-15_
 
 The initial sound layer uses original browser-generated audio rather than external files: short interface clicks, a soft upward jump tone, and an optional nature ambience built from filtered wind/rustle noise with occasional birdsong. A persistent in-game sound toggle controls all audio. Future sound design can replace or extend these prototypes with authored effects and regional ambience.
 
-## 38. Nature sprite atlas\n\nThe initial environment atlas supplies six green tree variants (including flowering broadleaf and pines) and five bush variants. Trees and bushes are drawn from transparent sprite regions; rocks and reeds retain their existing procedural renderers. The atlas is loaded as a single image so it does not create per-sprite network requests.\n\n## 37. Tree collision
+## 39. Atlas sprite cleanup\n\nThe yellow-flowered bush uses a narrower source rectangle to exclude a detached neighbouring foliage fragment visible in the uploaded atlas. Further sprite-by-sprite visual inspection is still required.\n\n## 38. Nature sprite atlas\n\nThe initial environment atlas supplies six green tree variants (including flowering broadleaf and pines) and five bush variants. Trees and bushes are drawn from transparent sprite regions; rocks and reeds retain their existing procedural renderers. The atlas is loaded as a single image so it does not create per-sprite network requests.\n\n## 37. Tree collision
 
 Tree trunks are solid movement obstacles, sized to the visible trunk rather than the full canopy. Players should be able to move around a tree, but not pass through its trunk; foliage remains a visual depth layer. Bushes remain traversable.
 
