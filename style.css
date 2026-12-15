@@ -284,3 +284,5 @@ button:focus-visible{
 #god-mode-toggle{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);z-index:5}
 #god-mode-toggle[hidden]{display:none}
 @media(max-width:680px){#god-mode-toggle{bottom:110px}}
+
+#game-shell.title-screen #join-hints,#game-shell.title-screen #rotate-prompt,#game-shell.title-screen #toast,#game-shell.title-screen #diagnostics,#game-shell.title-screen #touch-controls{display:none!important}
