@@ -4,7 +4,7 @@ _Last updated: 2026-12-15_
 
 ## Current phase: First playable game foundation
 
-The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The fixed test arena has been replaced with an endless, chunk-generated landscape. Build v0.4.0 adds a starter character menu, independent player pick-up/return, a second keyboard player and idle enemy wandering.
+The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The fixed test arena has been replaced with an endless, chunk-generated landscape. Build v0.4.0 adds independent corner menus for each player, controller-specific pause, keyboard-specific menus, corner-anchored hearts HUDs and a visible drop-in animation.
 
 ## Agreed direction
 
@@ -46,7 +46,8 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [x] Implement controller press-to-join, independent gamepad assignment and diagnostics.
 - [x] Add solo-follow and early co-op centroid/zoom/tether camera behaviour for up to three players.
 - [x] Add enemy pursuit, automatic close-range attacks, a simple cooldown ability and slow idle wandering when no players are nearby.
-- [x] Add the starter Ginger Tabby / Sword & Shield character menu and Play / Return flow.
+- [x] Add the starter Ginger Tabby / Sword & Shield selection and drop-in flow.
+- [x] Add separate screen-corner menus for each player, independent controller pause, keyboard-specific menu controls and corner-anchored hearts HUDs.
 - [x] Allow players to pick up their own character into the menu without pausing other players.
 - [x] Add a second keyboard player for local testing (IJKL movement, U ability, 2 to join).
 - [x] Add a visible build version and cache-busted game asset URLs.
@@ -63,9 +64,9 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [ ] Replace placeholders with final pixel art only after mechanics are validated.
 - [ ] Verify the root Catico build on GitHub Pages.
 
-## Next milestone: Validate the new menu and local co-op controls
+## Next milestone: Validate independent menus and local co-op controls
 
-Open the character menu, press Play, move Player 1 with WASD, add Player 2 with 2 and move them with IJKL. Pick up one player with Escape/Pause or Backspace and confirm the other can continue. Pick up everyone and watch enemies amble around. Also confirm the build label at the bottom says v0.4.0.
+Join Player 1 with a controller or keyboard, select the Ginger Tabby and drop into the world. Join Player 2 and confirm their menu appears in a different corner. Open Player 1's menu and then Player 2's menu: both should remain visible independently, and neither should pause the other player. Test each controller's own Menu/Start button, plus Escape for keyboard Player 1 and Backspace for keyboard Player 2. Confirm the hearts HUD stays in each player's corner and the cat drops in from that corner. Check that the build label says v0.4.0.
 
 Use Catico to answer these practical questions before expanding the game:
 
@@ -75,7 +76,7 @@ Use Catico to answer these practical questions before expanding the game:
 4. Does the world continue generating, and do enemies wander when the party is away?
 5. Does the camera remain comfortable with two players at different distances?
 
-Suggested first test: use the keyboard for both players, try the independent menus, then test one controller followed by two independent controllers. On Steam Deck, test the built-in controls and USB Xbox controller together. Use Diagnostics to record what the browser actually detects.
+Suggested first test: use the keyboard for both players, try opening both menus at once, then test one controller followed by two independent controllers. On Steam Deck, test the built-in controls and USB Xbox controller together. Use Diagnostics to record what the browser actually detects.
 
 After feedback, tune movement, collision, attack balance and camera behaviour. Then expand the core game systems in small playable steps.
 
@@ -96,4 +97,4 @@ After feedback, tune movement, collision, attack balance and camera behaviour. T
 - Keyboard Player 1 uses Escape / WASD and Space; keyboard Player 2 uses Backspace / IJKL and U.
 - Added corner-anchored personal HUDs and hearts; cats animate into the world from their menu corner.
 - Removed the global Pause button to avoid pausing the wrong player.
-- Validation: JavaScript syntax and interaction simulation to be completed for this build; real browser/controller testing remains outstanding.
+- Validation: JavaScript syntax check and simulated keyboard/controller menu interaction passed. Real browser, physical controller, Steam Deck and GitHub Pages verification remain outstanding.
