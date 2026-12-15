@@ -1,5 +1,13 @@
 # Catico — Changelog
 
+## v0.22.1 — Restore game loop after HUD update
+
+- Fixed a missing `active` player-list declaration in the canvas draw function. The resulting `ReferenceError` stopped the animation loop after rendering the corner HUD, making the world appear frozen and preventing controller-driven movement.
+- Restored the shared active-player list for player drop-in animations and the empty-party overlay.
+- Bumped the build and cache versions to v0.22.1.
+- Validation: JavaScript syntax and targeted source checks passed; live browser and physical controller testing remain outstanding.
+
+
 ## v0.22.0 — Player corner HUD and pause pull-back
 
 - Kept each player's health bar and combat-mode icon above their character, with clearer spacing above the sprite.
