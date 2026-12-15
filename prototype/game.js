@@ -242,6 +242,6 @@
   document.addEventListener("visibilitychange",()=>{if(document.hidden){keys.clear();}});
   window.addEventListener("blur",()=>keys.clear());
 
-  // Draw a static arena behind the join screen; the simulation starts when the first player joins.
-  draw();
+  // Keep the loop running so a gamepad can join before anyone uses the keyboard.
+  start();
 })();
