@@ -480,3 +480,10 @@ Paths are intended to feel like natural foot trails rather than a rigid road gri
 ## 26. Personal menu idle fade
 
 A player whose cat is safely in their personal menu sees that menu fade away after 20 seconds without interaction. Their cat remains out of the world and safe. The player's own controller or keyboard menu input restores the panel; the first input used to wake a faded menu should not accidentally activate a menu choice or drop the cat into the world. Other players continue uninterrupted.
+
+
+## 27. Main menu and deliberate game start
+
+The game opens on a navigable title screen rather than joining a player immediately when any controller button is pressed. The initial options are **Start Adventure**, **Settings & Controls**, and **Exit Game**. Keyboard navigation uses Up/Down (or W/S) and Enter/Space. The first controller button press claims that controller for title-screen navigation only; D-pad or left analogue stick moves focus and the primary button confirms. The controller must explicitly select Start Adventure.
+
+Starting the adventure creates Player 1 and opens the existing personal cat/class selection menu. The player must then explicitly choose **Drop into the world**. Additional controllers can join after the adventure has started. Settings currently exposes fullscreen and controller diagnostics, with further gameplay and accessibility settings to be added as they become meaningful.
