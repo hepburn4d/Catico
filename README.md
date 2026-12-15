@@ -16,7 +16,7 @@ On the title screen, a controller's first button press only claims it for menu n
 - **Join the next player after the game has started:** press any button on an unassigned controller, or press **2** / **3** on the keyboard. Subtle prompts appear in unused player corners to show where another player can join. The next player always receives the next free screen corner, regardless of input type.
 - **Keyboard layouts are assigned in order of availability:** WASD / Space / Escape; IJKL / U / Backspace; TFVH / R / Y. G is reserved for god mode, so keyboard layout 3 uses V for down. If two controllers join first, the next keyboard player gets WASD.
 - **Keyboard layout 2 menu:** Backspace opens/closes that player's own menu. Use I/K to move between cat, class and drop-in choices; U confirms.
-- **Keyboard layout 3 menu:** Y opens/closes that player's own menu. Use T/G to move between choices; R confirms.
+- **Keyboard layout 3 menu:** Y opens/closes that player's own menu. Use T/V to move between choices; R confirms.
 - **Controller:** press any button on an unassigned controller to open that player's corner menu. Use the D-pad or left analogue stick and primary button (standard Gamepad button 0) to navigate the menu, cycle cats/classes and drop into the world. The controller's Menu/Start button (standard Gamepad button 9) opens or closes only that player's menu. Player 1 also has an **Exit game** option in their menu. Browsers may block webpages from closing tabs they did not open, in which case use the browser's own close control.
 - **Diagnostics:** F3 opens the controller panel.
 - **Fullscreen:** use the Fullscreen button.
@@ -138,7 +138,7 @@ When two or more active cats stay within 220 world units of an ally, they build 
 
 Ranger auto-attacks now fire a visible arrow and Mage auto-attacks launch a glowing orb. Both travel towards the selected enemy and apply damage only when they arrive. A small impact effect marks the hit. Sword & Shield remains a direct close-range attack.
 
-Players are assigned screen corners in the order they join, no matter whether they use a controller, keyboard or touchscreen. Opening a player's menu brings that player back to their own corner; other players keep their corners. Keyboard layouts are allocated to the next available set: WASD / Space / Escape, IJKL / U / Backspace, then TFGH / R / Y. These are keyboard layout numbers, not fixed player numbers. Press 2 or 3, or click the in-game join button, to add the next available keyboard player during a session. This makes WASD available to the third player when two controllers have joined first.
+Players are assigned screen corners in the order they join, no matter whether they use a controller, keyboard or touchscreen. Opening a player's menu brings that player back to their own corner; other players keep their corners. Keyboard layouts are allocated to the next available set: WASD / Space / Escape, IJKL / U / Backspace, then TFVH / R / Y. G is reserved for god mode, so layout 3 uses V for down. These are keyboard layout numbers, not fixed player numbers. Press 2 or 3 to add the next available keyboard player during a session. This makes WASD available to the third player when two controllers have joined first.
 
 
 ## v0.8.0 — Safer spawning and cleaner screen layout
