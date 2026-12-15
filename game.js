@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.28.0";
+  const BUILD_VERSION = "0.29.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -188,6 +188,8 @@
   const players = [];
   const camera = {x:WORLD_START.x,y:WORLD_START.y,zoom:1};
   const playerColours = ["#f38bb5","#f4c96b","#8fd7d0","#b69ae8"];
+  const natureAtlasSprite = new Image();
+  natureAtlasSprite.src = "assets/catico-nature-atlas-clean.png?v=0.29.0";
   const catSoldierSprite = new Image();
   catSoldierSprite.src = "assets/cat-soldier.svg?v=0.23.0";
 
@@ -291,7 +293,7 @@
   }
   function makeTileAssets(type,tileX,tileY,region,path){
     const assets=[];
-    const roll=seededValue(tileX,tileY,71),variant=Math.floor(seededValue(tileX,tileY,72)*4);
+    const roll=seededValue(tileX,tileY,71),variant=Math.floor(seededValue(tileX,tileY,72)*6);
     const x=9+seededValue(tileX,tileY,73)*46,y=10+seededValue(tileX,tileY,74)*43;
     if(!path&&(type==="forest"?roll<(.18*region.vegetation+.08*region.woodland):type==="meadow"?roll<.035*region.vegetation:type==="grass"?roll<.018*region.vegetation:false)){
       assets.push({type:"tree",x,y,size:.78+seededValue(tileX,tileY,75)*.55,variant});
@@ -322,7 +324,7 @@
       const assets=makeTileAssets(type,tileX,tileY,region,false);
       chunk.terrain.push({tileX,tileY,x,y,type,region,texture:makePixelTerrainTexture(type,tileX,tileY),assets});
       // Tree trunks are solid; keep the canopy pass visual-only so cats can walk around the tree.
-      for(const asset of assets){if(asset.type==="tree"){const scale=asset.size;chunk.obstacles.push({x:x+asset.x-4*scale,y:y+asset.y-2*scale,w:8*scale,h:31*scale,terrain:"tree-trunk"});}}
+      for(const asset of assets){if(asset.type==="tree"){const scale=asset.size;chunk.obstacles.push({x:x+asset.x-4*scale,y:y+asset.y-2*scale,w:10*scale,h:31*scale,terrain:"tree-trunk"});}}
       if(type==="mountain")chunk.obstacles.push({x:x+7,y:y+7,w:TILE_SIZE-14,h:TILE_SIZE-14,terrain:"mountain"});
       else if(type==="ocean"||type==="river")chunk.obstacles.push({x,y,w:TILE_SIZE,h:TILE_SIZE,terrain:"water"});
     }
@@ -1104,17 +1106,29 @@
   }
   function drawWorldAsset(asset,ax,ay,time){
     const s=asset.size;
+    const atlasReady=natureAtlasSprite.complete&&natureAtlasSprite.naturalWidth>0;
     if(asset.type==="tree"){
-      // The trunk base is the tree's depth anchor; redraw the tree over cats on its far side.
-      ctx.fillStyle="#604a35";ctx.fillRect(ax-4*s,ay-2*s,8*s,31*s);
-      const greens=asset.variant%2?["#376b43","#47864c","#285a3b"]:["#356f46","#4b8b4f","#2e6040"];
-      ctx.fillStyle=greens[0];ctx.beginPath();ctx.arc(ax,ay-31*s,23*s,0,TAU);ctx.fill();
-      ctx.fillStyle=greens[1];ctx.beginPath();ctx.arc(ax-11*s,ay-40*s,14*s,0,TAU);ctx.fill();
-      ctx.fillStyle=greens[2];ctx.beginPath();ctx.arc(ax+12*s,ay-37*s,13*s,0,TAU);ctx.fill();
-      ctx.fillStyle="#77a95a";ctx.fillRect(ax-4*s,ay-47*s,7*s,5*s);
+      if(atlasReady){
+        // Six tree variants occupy the top row; crop away the tiny stray edge pixels in each cell.
+        const col=asset.variant%6;
+        ctx.drawImage(natureAtlasSprite,col*320+12,12,296,390,ax-31*s,ay-80*s,62*s,80*s);
+      }else{
+        ctx.fillStyle="#604a35";ctx.fillRect(ax-4*s,ay-2*s,8*s,31*s);
+        const greens=asset.variant%2?["#376b43","#47864c","#285a3b"]:["#356f46","#4b8b4f","#2e6040"];
+        ctx.fillStyle=greens[0];ctx.beginPath();ctx.arc(ax,ay-31*s,23*s,0,TAU);ctx.fill();
+        ctx.fillStyle=greens[1];ctx.beginPath();ctx.arc(ax-11*s,ay-40*s,14*s,0,TAU);ctx.fill();
+        ctx.fillStyle=greens[2];ctx.beginPath();ctx.arc(ax+12*s,ay-37*s,13*s,0,TAU);ctx.fill();
+        ctx.fillStyle="#77a95a";ctx.fillRect(ax-4*s,ay-47*s,7*s,5*s);
+      }
     }else if(asset.type==="bush"){
-      ctx.fillStyle=asset.variant%2?"#477c48":"#3b7147";ctx.beginPath();ctx.arc(ax-5*s,ay,8*s,0,TAU);ctx.arc(ax+4*s,ay-2*s,9*s,0,TAU);ctx.arc(ax+10*s,ay+2*s,6*s,0,TAU);ctx.fill();
-      ctx.fillStyle="#78a85a";ctx.fillRect(ax-4*s,ay-6*s,4*s,3*s);
+      if(atlasReady){
+        // Five compact bush variants occupy the first five cells of the second row.
+        const col=asset.variant%5;
+        ctx.drawImage(natureAtlasSprite,col*320+12,530,296,220,ax-29*s,ay-37*s,58*s,43*s);
+      }else{
+        ctx.fillStyle=asset.variant%2?"#477c48":"#3b7147";ctx.beginPath();ctx.arc(ax-5*s,ay,8*s,0,TAU);ctx.arc(ax+4*s,ay-2*s,9*s,0,TAU);ctx.arc(ax+10*s,ay+2*s,6*s,0,TAU);ctx.fill();
+        ctx.fillStyle="#78a85a";ctx.fillRect(ax-4*s,ay-6*s,4*s,3*s);
+      }
     }else if(asset.type==="rock"){
       ctx.fillStyle=asset.variant%2?"#858c82":"#777f7b";ctx.beginPath();ctx.moveTo(ax-10*s,ay+5*s);ctx.lineTo(ax-7*s,ay-6*s);ctx.lineTo(ax+1*s,ay-10*s);ctx.lineTo(ax+11*s,ay-2*s);ctx.lineTo(ax+9*s,ay+6*s);ctx.closePath();ctx.fill();
       ctx.fillStyle="#b4b9a7";ctx.fillRect(ax-4*s,ay-5*s,5*s,3*s);
