@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.29.0";
+  const BUILD_VERSION = "0.30.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -189,7 +189,7 @@
   const camera = {x:WORLD_START.x,y:WORLD_START.y,zoom:1};
   const playerColours = ["#f38bb5","#f4c96b","#8fd7d0","#b69ae8"];
   const natureAtlasSprite = new Image();
-  natureAtlasSprite.src = "assets/catico-nature-atlas-clean.png?v=0.29.0";
+  natureAtlasSprite.src = "assets/catico-nature-atlas-clean.png?v=0.30.0";
   const catSoldierSprite = new Image();
   catSoldierSprite.src = "assets/cat-soldier.svg?v=0.23.0";
 
@@ -1124,7 +1124,9 @@
       if(atlasReady){
         // Five compact bush variants occupy the first five cells of the second row.
         const col=asset.variant%5;
-        ctx.drawImage(natureAtlasSprite,col*320+12,530,296,220,ax-29*s,ay-37*s,58*s,43*s);
+        const cropLeft=col===4?52:12;
+        const cropWidth=col===4?256:296;
+        ctx.drawImage(natureAtlasSprite,col*320+cropLeft,530,cropWidth,220,ax-29*s,ay-37*s,58*s,43*s);
       }else{
         ctx.fillStyle=asset.variant%2?"#477c48":"#3b7147";ctx.beginPath();ctx.arc(ax-5*s,ay,8*s,0,TAU);ctx.arc(ax+4*s,ay-2*s,9*s,0,TAU);ctx.arc(ax+10*s,ay+2*s,6*s,0,TAU);ctx.fill();
         ctx.fillStyle="#78a85a";ctx.fillRect(ax-4*s,ay-6*s,4*s,3*s);
