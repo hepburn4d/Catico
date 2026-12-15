@@ -5,8 +5,8 @@ All notable project changes are recorded here.
 ## 2026-12-15 – Cat adventure design refinement
 
 - Refined the visual direction to a slightly angled three-quarter top-down pixel-art perspective so cat faces and expressions remain visible.
-- Prioritised desktop browser play on one computer with one to three local controllers; mobile touch and remote play are deferred until local co-op is stable.
-- Added controller-first player joining and independent gamepad assignment to the first development target.
+- Prioritised desktop browser play launched through Steam Big Picture as a non-Steam shortcut, with one to three local controllers; mobile touch and remote play are deferred until local co-op is stable.
+- Added controller-first player joining, independent gamepad assignment, controller-only menus and a controller diagnostics screen to the first development target.
 - Added expressive cat animation direction and the fully dilated-eye 'Murder Mode' visual concept; its gameplay role remains open.
 
 - Reframed player races as cat types, starting with a ginger tabby and unlocking further cats through rescues.
