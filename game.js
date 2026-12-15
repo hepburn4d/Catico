@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.27.0";
+  const BUILD_VERSION = "0.28.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -319,7 +319,10 @@
       const tileX=canonicalX*SECTOR_TILES+tx,tileY=cy*SECTOR_TILES+ty;
       const type=worldTerrainAt(tileX,tileY),x=left+tx*TILE_SIZE,y=top+ty*TILE_SIZE;
       const region=makeRegionProfile(tileX,tileY);
-      chunk.terrain.push({tileX,tileY,x,y,type,region,texture:makePixelTerrainTexture(type,tileX,tileY),assets:makeTileAssets(type,tileX,tileY,region,false)});
+      const assets=makeTileAssets(type,tileX,tileY,region,false);
+      chunk.terrain.push({tileX,tileY,x,y,type,region,texture:makePixelTerrainTexture(type,tileX,tileY),assets});
+      // Tree trunks are solid; keep the canopy pass visual-only so cats can walk around the tree.
+      for(const asset of assets){if(asset.type==="tree"){const scale=asset.size;chunk.obstacles.push({x:x+asset.x-4*scale,y:y+asset.y-2*scale,w:8*scale,h:31*scale,terrain:"tree-trunk"});}}
       if(type==="mountain")chunk.obstacles.push({x:x+7,y:y+7,w:TILE_SIZE-14,h:TILE_SIZE-14,terrain:"mountain"});
       else if(type==="ocean"||type==="river")chunk.obstacles.push({x,y,w:TILE_SIZE,h:TILE_SIZE,terrain:"water"});
     }
