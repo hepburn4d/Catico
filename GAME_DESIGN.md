@@ -299,7 +299,7 @@ The first slice is successful when a player can join, move naturally around obst
 
 ## 17. Technical direction
 
-Current implementation: vanilla JavaScript and browser Canvas with browser-native APIs, hosted as static files on GitHub Pages. The playable world is generated in deterministic chunks from a per-session world seed; chunks are created around the camera as the party explores, and the current session retains generated chunk state when revisiting areas. Phaser 3 remains an option to evaluate if its scene, animation or asset-management features become valuable; do not add it without a concrete benefit. The first target is desktop browser play with local gamepads; keep input adapters platform-neutral for later touch and remote play.
+Current implementation: vanilla JavaScript and browser Canvas with browser-native APIs, hosted as static files on GitHub Pages. The playable world is generated in deterministic chunks from a persistent local world seed; discovered chunk coordinates and defeated enemy spawn IDs are stored in a versioned browser-local world save. Player profiles are stored separately by local player slot. Phaser 3 remains an option to evaluate if its scene, animation or asset-management features become valuable; do not add it without a concrete benefit. The first target is desktop browser play with local gamepads; keep input adapters platform-neutral for later touch and remote play.
 
 Keep the simulation independent from how things are drawn. A cat should be a player entity with position, movement, collision and combat state; the placeholder renderer should simply draw that entity as a pink block. Later, a sprite renderer can draw an animated cat from the same state without changing the movement or combat rules.
 
@@ -330,7 +330,7 @@ Expose useful prototype values such as movement speed, acceleration, collision s
 - Candidate options include particles/effect density, shadows, screen shake, extra lighting/glow and other decorative effects. Core gameplay cues must remain visible at every setting.
 - Include a reduced-motion option and ensure visual settings do not change gameplay balance or hide critical information. Save preferences locally per browser/profile where appropriate.
 
-Use browser storage for local saves when progression is introduced. Keep dependencies free/open-source, document their licences and avoid paid services. Confirm the Phaser version and dependency/licence details when implementation begins.
+Use versioned browser storage for local world and player-profile saves. The first implementation persists the world seed, discovered chunks, defeated enemy spawns, player positions, hearts and starter selection; expand coverage as progression systems are added. Keep dependencies free/open-source, document their licences and avoid paid services. Confirm the Phaser version and dependency/licence details when implementation begins.
 
 ## 18. Accessibility and usability
 
