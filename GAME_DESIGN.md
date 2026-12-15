@@ -516,3 +516,8 @@ The world map remains the only centred top HUD element. Fragment/rescue counts a
 The player health bar and combat-mode marker remain directly above the character sprite, with a little more vertical separation so both read clearly. Each active player also has a compact status card in their assigned screen corner showing player identity, current hearts and selected combat mode. The corner cards complement rather than replace the above-character indicators.
 
 When a player presses their Pause/Menu control, their cat is animated from its current world position towards their assigned screen corner over a short transition. The personal menu appears when the cat reaches the corner. Other active players remain controllable and the world continues while this happens. The transition applies to controller Start/Pause, keyboard menu shortcuts and the touchscreen Menu control. Selecting Drop back into the world retains the existing corner drop-in animation.
+
+
+## 31. Render-loop regression fix (v0.22.1)
+
+The player render pass now retains a single active-player list for the later drop-in animation and empty-party overlay checks. This prevents a missing-variable runtime exception from terminating the animation frame loop after drawing the corner HUD. No gameplay or control mappings changed.
