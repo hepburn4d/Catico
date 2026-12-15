@@ -6,6 +6,10 @@ _Last updated: 2026-12-15_
 
 The initial sound layer uses original browser-generated audio rather than external files: short interface clicks, a soft upward jump tone, and an optional nature ambience built from filtered wind/rustle noise with occasional birdsong. A persistent in-game sound toggle controls all audio. Future sound design can replace or extend these prototypes with authored effects and regional ambience.
 
+## 37. Tree collision
+
+Tree trunks are solid movement obstacles, sized to the visible trunk rather than the full canopy. Players should be able to move around a tree, but not pass through its trunk; foliage remains a visual depth layer. Bushes remain traversable.
+
 ## 1. High concept
 
 An original browser-based, three-quarter top-down pixel-art action RPG about cats saving the world from an ancient evil accidentally released when a cat knocks a mysterious jar from a shelf.
