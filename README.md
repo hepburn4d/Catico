@@ -2,13 +2,15 @@
 
 **Catico** is a family-made browser game about cats saving the world. The long-term vision is a colourful three-quarter top-down pixel-art action RPG for solo play and local co-op with up to three players.
 
-The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.13.0**; its version is also shown at the bottom of the game screen:
+The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.14.0**; its version is also shown at the bottom of the game screen:
 
 **https://hepburn4d.github.io/Catico/**
 
 ## Play
 
-Join with a controller or keyboard. Each player gets a separate menu in their own screen corner. Choose from the cats and classes you've unlocked, then choose **Drop into the world**. Walk over golden jar shards to collect them and approach stranded cats to rescue them.
+The game opens on a main menu. Choose **Start Adventure** when you're ready; the first player then gets their own cat and class selection menu and must choose **Drop into the world** before play begins. **Settings & Controls** provides the fullscreen option and controller diagnostics. Exit Game attempts to close the browser tab, although browsers may require you to close it yourself.
+
+On the title screen, a controller's first button press only claims it for menu navigation. Use its D-pad or left analogue stick to choose an option and the primary button to confirm. Keyboard players can use Up/Down (or W/S) and Enter/Space. Once the adventure has started, additional controllers can join by pressing any button. Each player gets a separate menu in their own screen corner. Walk over golden jar shards to collect them and approach stranded cats to rescue them.
 
 - **Keyboard layout 1:** WASD or arrow keys; Space for Paw Power; Escape for that player's menu. Use W/S or arrows to move between cat, class and drop-in choices; Space or Enter confirms.
 - **Join the next player after the game has started:** press any button on an unassigned controller, or press **2** / **3** on the keyboard, or click **Join next keyboard player** in the on-screen prompt. The next player always receives the next free screen corner, regardless of input type.
