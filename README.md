@@ -13,8 +13,8 @@ Join with a controller or keyboard. Each player gets a separate menu in their ow
 - **Keyboard layout 1:** WASD or arrow keys; Space for Paw Power; Escape for that player's menu. Use W/S or arrows to move between cat, class and drop-in choices; Space or Enter confirms.
 - **Join the next player after the game has started:** press any button on an unassigned controller, or press **2** / **3** on the keyboard. The next player always receives the next free screen corner, regardless of input type.
 - **Keyboard layouts are assigned in order of availability:** WASD / Space / Escape; IJKL / U / Backspace; TFGH / R / Y. If two controllers join first, the next keyboard player gets WASD.
-- **Keyboard Player 2 menu:** Backspace opens/closes that player's own menu. Use I/K to move between cat, class and drop-in choices; U confirms.
-- **Keyboard Player 3 menu:** Y opens/closes that player's own menu. Use T/G to move between choices; R confirms.
+- **Keyboard layout 2 menu:** Backspace opens/closes that player's own menu. Use I/K to move between cat, class and drop-in choices; U confirms.
+- **Keyboard layout 3 menu:** Y opens/closes that player's own menu. Use T/G to move between choices; R confirms.
 - **Controller:** press any button on an unassigned controller to open that player's corner menu. Use the D-pad and primary button (standard Gamepad button 0) to cycle cats/classes and drop into the world. The controller's Menu/Start button (standard Gamepad button 9) opens or closes only that player's menu.
 - **Diagnostics:** F3 opens the controller panel.
 - **Fullscreen:** use the Fullscreen button.
