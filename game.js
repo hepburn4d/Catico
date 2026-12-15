@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.5.0";
+  const BUILD_VERSION = "0.6.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -35,6 +35,21 @@
   const worldSeed = Number.isInteger(loadedWorldSave?.seed)?loadedWorldSave.seed:Math.floor(Math.random()*0x7fffffff);
   const worldId = loadedWorldSave?.worldId||("catico-"+worldSeed.toString(36));
   const defeatedEnemyIds = new Set(Array.isArray(loadedWorldSave?.defeatedEnemies)?loadedWorldSave.defeatedEnemies:[]);
+  const collectedFragmentIds = new Set(Array.isArray(loadedWorldSave?.collectedFragments)?loadedWorldSave.collectedFragments:[]);
+  const rescuedCats = new Map(Array.isArray(loadedWorldSave?.rescuedCats)?loadedWorldSave.rescuedCats.filter(v=>v&&typeof v.id==="string"&&typeof v.catId==="string").map(v=>[v.id,v.catId]):[]);
+  let jarFragments = Number.isInteger(loadedWorldSave?.fragments)?Math.max(0,loadedWorldSave.fragments):collectedFragmentIds.size;
+  const CAT_TYPES = [
+    {id:"ginger-tabby",name:"Ginger Tabby",colour:"#e69a4f"},
+    {id:"tuxedo",name:"Tuxedo",colour:"#343b43"},
+    {id:"calico",name:"Calico",colour:"#d98c58"},
+    {id:"black-cat",name:"Black Cat",colour:"#34313f"},
+    {id:"siamese",name:"Siamese",colour:"#c8ad8a"}
+  ];
+  const CLASS_TYPES = [
+    {id:"sword-shield",name:"Sword & Shield",unlockAt:0,range:105,interval:.72,damage:1,abilityRadius:145,abilityDamage:2,cooldown:3.2},
+    {id:"ranger",name:"Ranger",unlockAt:3,range:180,interval:.92,damage:1,abilityRadius:205,abilityDamage:1,cooldown:2.8},
+    {id:"mage",name:"Mage",unlockAt:6,range:150,interval:1.05,damage:2,abilityRadius:175,abilityDamage:2,cooldown:3.8}
+  ];
   const discoveredChunks = new Set(Array.isArray(loadedWorldSave?.discoveredChunks)?loadedWorldSave.discoveredChunks:[]);
   let saveTimer = 0;
   let saveToastShown = false;
@@ -42,6 +57,7 @@
   const chunks = new Map();
   const obstacles = [];
   const enemies = [];
+  const pickups = [];
   const MAX_PLAYERS = 3;
   const keys = new Set();
   let running = false;
@@ -58,7 +74,7 @@
   const camera = {x:0,y:0,zoom:1};
   const playerColours = ["#f38bb5","#f4c96b","#8fd7d0"];
 
-  function makeEnemy(x,y){return {x,y,r:18,hp:3,maxHp:3,speed:56,attackTimer:0,flash:0,wanderX:Math.random()*2-1,wanderY:Math.random()*2-1,wanderTimer:1+Math.random()*3};}
+  function makeEnemy(x,y,kind="possessed-rabbit"){const spec=kind==="possessed-fox"?{hp:2,speed:82,r:15}:kind==="possessed-boar"?{hp:6,speed:39,r:22}:{hp:3,speed:56,r:18};return {x,y,kind,r:spec.r,hp:spec.hp,maxHp:spec.hp,speed:spec.speed,attackTimer:0,flash:0,wanderX:Math.random()*2-1,wanderY:Math.random()*2-1,wanderTimer:1+Math.random()*3};}
   function seededRandom(seed){
     let state=seed>>>0;
     return ()=>{state=(state+0x6D2B79F5)|0;let t=state;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};
@@ -69,7 +85,7 @@
   function ensureChunk(cx,cy){
     const key=cx+","+cy;if(chunks.has(key))return;
     const random=seededRandom(chunkSeed(cx,cy));
-    const chunk={obstacles:[],enemies:[]};
+    const chunk={obstacles:[],enemies:[],pickups:[]};
     discoveredChunks.add(key);
     const left=cx*CHUNK_SIZE,top=cy*CHUNK_SIZE;
     const obstacleCount=3+Math.floor(random()*3);
@@ -89,7 +105,21 @@
       if(Math.hypot(x,y)<520)continue;
       if(chunk.obstacles.some(o=>circleRect(x,y,30,o)))continue;
       const spawnId=key+":"+i;
-      if(!defeatedEnemyIds.has(spawnId)){const enemy=makeEnemy(x,y);enemy.spawnId=spawnId;chunk.enemies.push(enemy);}
+      if(!defeatedEnemyIds.has(spawnId)){
+        const roll=random(),kind=roll<.2?"possessed-fox":roll>.82?"possessed-boar":"possessed-rabbit";
+        const enemy=makeEnemy(x,y,kind);enemy.spawnId=spawnId;chunk.enemies.push(enemy);
+      }
+    }
+    const fragmentId=key+":fragment";
+    if(random()<.58&&!collectedFragmentIds.has(fragmentId)){
+      const px=left+90+Math.floor(random()*(CHUNK_SIZE-180)),py=top+90+Math.floor(random()*(CHUNK_SIZE-180));
+      if(!chunk.obstacles.some(o=>circleRect(px,py,18,o)))chunk.pickups.push({id:fragmentId,type:"fragment",x:px,y:py});
+    }
+    const rescueId=key+":rescue";
+    if(random()<.34&&!rescuedCats.has(rescueId)){
+      const px=left+90+Math.floor(random()*(CHUNK_SIZE-180)),py=top+90+Math.floor(random()*(CHUNK_SIZE-180));
+      const cat=CAT_TYPES[1+Math.floor(random()*(CAT_TYPES.length-1))];
+      if(!chunk.obstacles.some(o=>circleRect(px,py,22,o)))chunk.pickups.push({id:rescueId,type:"rescue",catId:cat.id,x:px,y:py});
     }
     chunks.set(key,chunk);
   }
@@ -104,7 +134,7 @@
     const minY=Math.floor((y-radius)/CHUNK_SIZE),maxY=Math.floor((y+radius)/CHUNK_SIZE);
     for(let cy=minY;cy<=maxY;cy++)for(let cx=minX;cx<=maxX;cx++){
       const chunk=chunks.get(cx+","+cy);if(!chunk)continue;
-      obstacles.push(...chunk.obstacles);enemies.push(...chunk.enemies);
+      obstacles.push(...chunk.obstacles);enemies.push(...chunk.enemies);pickups.push(...chunk.pickups);
     }
   }
   function makePlayer(source, gamepadIndex=null, joined=false){
