@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.22.0";
+  const BUILD_VERSION = "0.22.1";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -115,7 +115,7 @@
   const camera = {x:WORLD_START.x,y:WORLD_START.y,zoom:1};
   const playerColours = ["#f38bb5","#f4c96b","#8fd7d0","#b69ae8"];
   const catSoldierSprite = new Image();
-  catSoldierSprite.src = "assets/cat-soldier.svg?v=0.21.0";
+  catSoldierSprite.src = "assets/cat-soldier.svg?v=0.22.1";
 
   function makeEnemy(x,y,kind="possessed-rabbit"){const spec=kind==="possessed-fox"?{hp:2,speed:82,r:15}:kind==="possessed-boar"?{hp:6,speed:39,r:22}:{hp:3,speed:56,r:18};return {x:wrapX(x),y,kind,r:spec.r,hp:spec.hp,maxHp:spec.hp,speed:spec.speed,attackTimer:0,flash:0,wanderX:1,wanderY:0,wanderTimer:2,aiState:"wandering",idleTimer:0};}
   function wrapX(x){return ((x%WORLD_WIDTH)+WORLD_WIDTH)%WORLD_WIDTH;}
@@ -1180,6 +1180,7 @@
       ctx.fillStyle="#142622dd";ctx.fillRect(px-9,py-59,18,12);ctx.fillStyle="#fff0d9";ctx.font="bold 10px monospace";ctx.textAlign="center";ctx.fillText(modeIcon,px,py-50);
     }
     ctx.restore();
+    const active=activePlayers();
     // Compact player cards remain anchored to each player's own screen corner.
     for(const p of activePlayers()){
       const x=p.slot===1||p.slot===3?w-158:12;
