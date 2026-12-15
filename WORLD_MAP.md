@@ -14,7 +14,7 @@ The atlas is a fixed cylindrical 2D world, represented as an equirectangular map
 
 ## Seeded natural detail
 
-The world save contains a persistent unique seed. It drives low-frequency regional colour and vegetation variation, plus deterministic placement of long grass, wildflowers, trees, bushes, rocks, reeds and winding footpaths. Decoration is derived from the seed and tile coordinates, so it remains identical when a sector is rebuilt. Regional tones and densities blend gradually across neighbouring areas. Grass animation, foreground occlusion and water highlights are time-based presentation effects and do not change the saved world layout.
+The world save contains a persistent unique seed. It drives low-frequency regional colour and vegetation variation, plus deterministic placement of trees, bushes, rocks, reeds and winding footpaths. Grassland uses reusable static textured ground rather than animated individual blades. Decoration is derived from the seed and tile coordinates, so it remains identical when a sector is rebuilt. Regional tones and densities blend gradually across neighbouring areas. Water highlights remain a time-based presentation effect and do not change the saved world layout.
 
 ## Reporting a change
 
@@ -43,11 +43,11 @@ For a tile-level change, convert its tile coordinate to the tile centre:
 - `normalisedX = worldX / 16384`
 - `normalisedY = worldY / 8192`
 
-For v0.10.0 exploration testing, players can cross all terrain types. Enemies still treat water and mountains as obstacles and idle when local steering cannot find a clear step. This is temporary and will be revisited when traversal abilities and full pathfinding are designed.
+Water, rivers and mountains block player movement by default. Press G to toggle god mode and temporarily ignore terrain collision for map testing; hold B for 5× movement speed. Enemies continue to treat water and mountains as obstacles.
 
 The atlas is currently a first-pass authored geography, not a geographically accurate Earth map. Coastlines, river drainage, climate transitions, mountain elevation and region content will be refined as we explore and playtest.
 
 
 ## Regional generation
 
-The authored atlas remains the broad geography and biome guide. A separate low-frequency seeded field varies regional ground tones and vegetation density smoothly across the map. This adds local character without hard biome boundaries. Natural assets and footpaths are generated deterministically from the world seed and tile coordinates; streamed sectors therefore rebuild with the same dressing. The current procedural assets are visual-only and do not yet create collision or traversal restrictions.
+The authored atlas remains the broad geography and biome guide. A separate low-frequency seeded field varies regional ground tones and vegetation density smoothly across the map. This adds local character without hard biome boundaries. Natural assets and footpaths are generated deterministically from the world seed and tile coordinates; streamed sectors therefore rebuild with the same dressing. The decorative assets are visual-only. Ocean, river and mountain terrain blocks player movement by default; the G-key god-mode toggle temporarily ignores those terrain collisions.
