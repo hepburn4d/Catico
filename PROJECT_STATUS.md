@@ -4,7 +4,7 @@ _Last updated: 2026-12-15_
 
 ## Current phase: First playable game foundation
 
-The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The fixed test arena has been replaced with an endless, chunk-generated landscape. Build v0.6.0 adds the first exploration/reward loop: jar fragments, rescued cats, personal cat/class unlocks and distinct corrupted animals.
+The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The fixed test arena has been replaced with an endless, chunk-generated landscape. Build v0.6.1 adds a clear late-join prompt for Player 2. Build v0.6.0 added the first exploration/reward loop: jar fragments, rescued cats, personal cat/class unlocks and distinct corrupted animals.
 
 ## Agreed direction
 
@@ -44,6 +44,7 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [x] Move the playable Catico experience to the repository root and remove the separate prototype area.
 - [x] Implement an endless chunk-generated placeholder world, eight-direction keyboard/gamepad movement and obstacle collision.
 - [x] Implement controller press-to-join, independent gamepad assignment and diagnostics.
+- [x] Show clear late-join instructions for Player 2 after Player 1 has entered the game.
 - [x] Add solo-follow and early co-op centroid/zoom/tether camera behaviour for up to three players.
 - [x] Add enemy pursuit, automatic close-range attacks, a simple cooldown ability and slow idle wandering when no players are nearby.
 - [x] Add the starter Ginger Tabby / Sword & Shield selection and drop-in flow.
@@ -68,6 +69,10 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [ ] Expand progression saves to full story, equipment, achievements and region state.
 - [ ] Replace placeholders with final pixel art only after mechanics are validated.
 - [ ] Verify the root Catico build on GitHub Pages.
+
+## Latest update: Player 2 join guidance (v0.6.1)
+
+A small prompt now appears in the opposite screen corner once Player 1 has joined. It explains that a second controller can press any button to join, or keyboard Player 2 can press **2** and then use **IJKL** to move and **U** for Paw Power. The prompt disappears when Player 2 takes the slot. This improves discoverability without changing the existing input assignment logic.
 
 ## Next milestone: Make exploration and combat feel like an adventure
 
@@ -113,6 +118,14 @@ After feedback, tune movement, collision, attack balance and camera behaviour. T
 - Added a touchscreen join option, virtual joystick, ability button and personal menu button. Touch controls are shown only for a joined touchscreen player on coarse-pointer devices.
 - Added a portrait-orientation hint recommending landscape.
 - Validation: JavaScript syntax passed. Simulated storage round-trip (world seed, defeated enemies, player position and hearts) and touch pointer input passed. Real browser and physical device testing remain outstanding.
+
+
+### v0.6.1 — Player 2 join guidance
+
+- Added an on-screen late-join prompt in the opposite corner after Player 1 joins.
+- Explained second-controller press-any-button joining and keyboard Player 2's 2 / IJKL / U controls.
+- The prompt hides once Player 2 has joined.
+- Validation: JavaScript syntax and static UI/control wiring checks passed; real browser and physical controller testing remain outstanding.
 
 
 ### v0.6.0 — Rescue and discovery progression
