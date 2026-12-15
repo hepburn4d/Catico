@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.22.1";
+  const BUILD_VERSION = "0.23.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -53,7 +53,7 @@
   const worldSeed = Number.isInteger(loadedWorldSave?.seed) ? (loadedWorldSave.seed >>> 0) : Math.floor(Math.random() * 4294967296);
   const isLegacyAtlasSave = loadedWorldSave?.worldType === "catico-atlas-v1";
   const isExpandedAtlasSave = loadedWorldSave?.worldType === "catico-atlas-v2";
-  const isFixedWorldSave = isLegacyAtlasSave || isExpandedAtlasSave || loadedWorldSave?.worldType === "catico-atlas-v3";
+  const isFixedWorldSave = isLegacyAtlasSave || isExpandedAtlasSave || loadedWorldSave?.worldType === "catico-atlas-v3" || loadedWorldSave?.worldType === "catico-atlas-v4";
   if(isLegacyAtlasSave||isExpandedAtlasSave){
     const backupKey=isLegacyAtlasSave?"catico.world.atlas.v1":"catico.world.atlas.v2";
     try{if(!localStorage.getItem(backupKey))localStorage.setItem(backupKey,JSON.stringify(loadedWorldSave));}catch(e){}
@@ -62,7 +62,7 @@
   if(loadedWorldSave&&!isFixedWorldSave){
     try{if(!localStorage.getItem("catico.world.legacy.v1"))localStorage.setItem("catico.world.legacy.v1",JSON.stringify(loadedWorldSave));}catch(e){}
   }
-  const worldId = "catico-atlas-v3";
+  const worldId = "catico-atlas-v4";
   const defeatedEnemyIds = new Set(isFixedWorldSave&&Array.isArray(loadedWorldSave?.defeatedEnemies)?loadedWorldSave.defeatedEnemies:[]);
   const collectedFragmentIds = new Set(isFixedWorldSave&&Array.isArray(loadedWorldSave?.collectedFragments)?loadedWorldSave.collectedFragments:[]);
   const rescuedCats = new Map(isFixedWorldSave&&Array.isArray(loadedWorldSave?.rescuedCats)?loadedWorldSave.rescuedCats.filter(v=>v&&typeof v.id==="string"&&typeof v.catId==="string").map(v=>[v.id,v.catId]):[]);
@@ -115,7 +115,7 @@
   const camera = {x:WORLD_START.x,y:WORLD_START.y,zoom:1};
   const playerColours = ["#f38bb5","#f4c96b","#8fd7d0","#b69ae8"];
   const catSoldierSprite = new Image();
-  catSoldierSprite.src = "assets/cat-soldier.svg?v=0.22.1";
+  catSoldierSprite.src = "assets/cat-soldier.svg?v=0.23.0";
 
   function makeEnemy(x,y,kind="possessed-rabbit"){const spec=kind==="possessed-fox"?{hp:2,speed:82,r:15}:kind==="possessed-boar"?{hp:6,speed:39,r:22}:{hp:3,speed:56,r:18};return {x:wrapX(x),y,kind,r:spec.r,hp:spec.hp,maxHp:spec.hp,speed:spec.speed,attackTimer:0,flash:0,wanderX:1,wanderY:0,wanderTimer:2,aiState:"wandering",idleTimer:0};}
   function wrapX(x){return ((x%WORLD_WIDTH)+WORLD_WIDTH)%WORLD_WIDTH;}
@@ -148,6 +148,29 @@
     if(window.CATICO_WORLD.forests.some(poly=>pointInPolygon(nx,ny,poly)))return "forest";
     if(ny>.39&&ny<.61)return "grass";
     return "meadow";
+  }
+  function worldLocationAt(worldX,worldY){
+    const nx=wrapX(worldX)/WORLD_WIDTH,ny=clamp(worldY,0,WORLD_HEIGHT-1)/WORLD_HEIGHT;
+    const islands=window.CATICO_WORLD.islands||[];
+    const island=islands.find(entry=>(entry.landIndices||[]).some(index=>{
+      const polygon=window.CATICO_WORLD.land[index];
+      return polygon&&pointInPolygon(nx,ny,polygon);
+    }));
+    if(!island)return null;
+    const zone=(window.CATICO_WORLD.zones||[]).find(entry=>entry.islandId===island.id&&pointInPolygon(nx,ny,entry.polygon))||null;
+    return {island,zone};
+  }
+  let lastWorldLocationKey=null;
+  function updatePartyLocation(){
+    const active=activePlayers();if(!active.length)return;
+    const anchor=active[0].x;
+    const worldX=wrapX(anchor+active.reduce((sum,p)=>sum+shortestWorldDx(p.x,anchor),0)/active.length);
+    const worldY=active.reduce((sum,p)=>sum+p.y,0)/active.length;
+    const location=worldLocationAt(worldX,worldY);
+    const key=location?(location.zone?.id||location.island.id):"open-water";
+    if(key===lastWorldLocationKey)return;
+    lastWorldLocationKey=key;
+    if(location)showToast((location.zone?.name||location.island.name)+" · "+location.island.name);
   }
   function seededValue(tileX,tileY,salt=0){
     let value=(worldSeed^Math.imul(tileX+1,0x9e3779b1)^Math.imul(tileY+1,0x85ebca6b)^salt)>>>0;
@@ -306,7 +329,11 @@
     const index=[0,1,2,3].find(slot=>!players.some(p=>p.slot===slot));
     if(index===undefined)return null;
     const savedProfile=loadedProfiles?.players?.[index]||null;
-    const p={id:nextPlayerId++,slot:index,label:"Player "+(index+1),x:isFixedWorldSave&&Number.isFinite(savedProfile?.x)?wrapX(savedProfile.x*(isLegacyAtlasSave?20:isExpandedAtlasSave?10:1)):WORLD_START.x,y:isFixedWorldSave&&Number.isFinite(savedProfile?.y)?clamp(savedProfile.y*(isLegacyAtlasSave?20:isExpandedAtlasSave?10:1),24,WORLD_HEIGHT-24):WORLD_START.y,
+    const savedX=isFixedWorldSave&&Number.isFinite(savedProfile?.x)?wrapX(savedProfile.x*(isLegacyAtlasSave?20:isExpandedAtlasSave?10:1)):WORLD_START.x;
+    const savedY=isFixedWorldSave&&Number.isFinite(savedProfile?.y)?clamp(savedProfile.y*(isLegacyAtlasSave?20:isExpandedAtlasSave?10:1),24,WORLD_HEIGHT-24):WORLD_START.y;
+    const savedTerrain=worldTerrainAt(Math.floor(savedX/TILE_SIZE),Math.floor(savedY/TILE_SIZE));
+    const hasSavedPosition=isFixedWorldSave&&Number.isFinite(savedProfile?.x)&&Number.isFinite(savedProfile?.y)&&!["ocean","river","mountain"].includes(savedTerrain);
+    const p={id:nextPlayerId++,slot:index,label:"Player "+(index+1),x:hasSavedPosition?savedX:WORLD_START.x,y:hasSavedPosition?savedY:WORLD_START.y,
       vx:0,vy:0,faceX:1,faceY:0,r:15,speed:230,hp:Number.isFinite(savedProfile?.hp)?Math.max(1,Math.min(9,savedProfile.hp)):9,maxHp:9,attackTimer:.2,abilityTimer:0,
       abilityFlash:0,lastAbilityRadius:145,hitTimer:0,source,gamepadIndex,colour:playerColours[index%playerColours.length],
       joined,menuOpen:!joined,menuFocus:savedProfile?.characterSelected?2:0,characterSelected:!!savedProfile?.characterSelected,menuIdleTimer:0,menuFaded:false,
@@ -315,7 +342,7 @@
       unlockedCats:Array.isArray(savedProfile?.unlockedCats)?savedProfile.unlockedCats.filter(id=>CAT_TYPES.some(c=>c.id===id)):["ginger-tabby"],
       unlockedClasses:Array.isArray(savedProfile?.unlockedClasses)?savedProfile.unlockedClasses.filter(id=>CLASS_TYPES.some(c=>c.id===id)):["sword-shield"],
       selectedCatId:savedProfile?.selectedCatId||"ginger-tabby",selectedClassId:savedProfile?.selectedClassId||"sword-shield",
-      hasSavedPosition:isFixedWorldSave&&Number.isFinite(savedProfile?.x)&&Number.isFinite(savedProfile?.y),difficulty:savedProfile?.difficulty||"normal",
+      hasSavedPosition,difficulty:savedProfile?.difficulty||"normal",
       dropTimer:0,dropFrom:null,
       menuPrevConfirm:false,menuPrevPause:false,menuPrevUp:false,menuPrevDown:false,menuPrevGod:false,menuPrevSpeed:false,combatMode:savedProfile?.combatMode||null,menuOpening:false,menuGrabTimer:0};
     players.push(p);
@@ -568,7 +595,7 @@
   }
   function saveGame(){
     try{
-      const world={version:8,worldType:"catico-atlas-v3",worldId,seed:worldSeed,width:WORLD_WIDTH,height:WORLD_HEIGHT,wrapsEastWest:true,defeatedEnemies:Array.from(defeatedEnemyIds),collectedFragments:Array.from(collectedFragmentIds),rescuedCats:Array.from(rescuedCats,([id,catId])=>({id,catId})),fragments:jarFragments,savedAt:Date.now()};
+      const world={version:9,worldType:"catico-atlas-v4",worldId,seed:worldSeed,width:WORLD_WIDTH,height:WORLD_HEIGHT,wrapsEastWest:true,defeatedEnemies:Array.from(defeatedEnemyIds),collectedFragments:Array.from(collectedFragmentIds),rescuedCats:Array.from(rescuedCats,([id,catId])=>({id,catId})),fragments:jarFragments,savedAt:Date.now()};
       const profilePlayers={...(loadedProfiles?.players||{})};
       for(const p of players){
         profilePlayers[p.slot]={x:p.x,y:p.y,hp:p.hp,maxHp:p.maxHp,characterSelected:p.characterSelected,
@@ -1054,8 +1081,14 @@
     ctx.save();ctx.fillStyle="#10231feF";ctx.fillRect(x-5,y-20,mw+10,mh+30);
     ctx.drawImage(minimapCanvas,x,y,mw,mh);
     ctx.strokeStyle="#dce8d0";ctx.lineWidth=1;ctx.strokeRect(x,y,mw,mh);
-    // Starting camp marker.
+    // Starting camp marker and authored Pawhaven landmarks.
     ctx.fillStyle="#ffe28b";ctx.fillRect(x+WORLD_START.x/WORLD_WIDTH*mw-2,y+WORLD_START.y/WORLD_HEIGHT*mh-2,4,4);
+    for(const landmark of window.CATICO_WORLD.landmarks||[]){
+      if(!landmark.mapMarker)continue;
+      const lx=x+landmark.x/WORLD_WIDTH*mw,ly=y+landmark.y/WORLD_HEIGHT*mh;
+      ctx.fillStyle=landmark.mapMarker==="village"?"#ffe28b":"#f3eee0";
+      ctx.fillRect(Math.round(lx)-1,Math.round(ly)-1,3,3);
+    }
     for(const p of active){
       ctx.fillStyle=p.colour;ctx.beginPath();ctx.arc(x+wrapX(p.x)/WORLD_WIDTH*mw,y+p.y/WORLD_HEIGHT*mh,3,0,TAU);ctx.fill();
     }
@@ -1289,7 +1322,7 @@
     const viewRadius=Math.max(canvas.clientWidth,canvas.clientHeight)/(2*camera.zoom)+CHUNK_SIZE*.55;
     ensureChunksAround(camera.x,camera.y,viewRadius);
     refreshActiveChunks(camera.x,camera.y,viewRadius);
-    updatePlayerMenuIdle(dt);updatePlayers(dt);updateCamera(dt);draw(time);
+    updatePlayerMenuIdle(dt);updatePlayers(dt);updateCamera(dt);updatePartyLocation();draw(time);
     fpsFrames++;fpsTimer+=dt;if(fpsTimer>=.5){fps=Math.round(fpsFrames/fpsTimer);fpsFrames=0;fpsTimer=0;fpsEl.textContent=fps+" FPS";}
     saveTimer+=dt;if(saveTimer>=3){saveTimer=0;saveGame();}
     if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)toastEl.classList.remove("show");}
