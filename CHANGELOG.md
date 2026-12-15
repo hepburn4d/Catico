@@ -1,5 +1,15 @@
 # Catico — Changelog
 
+## v0.20.0 — Enemies and four-button combat
+
+- Restored enemy presence across the expanded world with one or two deterministic wild encounters in newly explored land sectors. Wild enemy defeats persist using stable encounter IDs.
+- Added A jump, B focused single-target attack, Y low-damage multi-target Mob Burst and X class-specific special power.
+- Added jump/landing, target-lock slash, expanding area pulse, Ranger volley, Mage nova and Sword & Shield quake prototype visuals.
+- Moved controller god-mode toggle from Y to Select/Back (Gamepad button 8); keyboard G and HUD toggle remain available.
+- Added keyboard bindings for all four player layouts.
+- Validation: source-level mapping and persistence checks; live browser and physical controller testing still required.
+
+
 ## v0.19.0 – Four-player co-op and lighter world rendering
 
 - Increased the local party limit to four and added a bottom-right player/menu/join-hint area.
