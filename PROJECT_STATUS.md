@@ -8,7 +8,7 @@ The repository contains the responsive Coming Soon landing page and design found
 
 ## Agreed direction
 
-- Browser-based top-down pixel-art cat adventure for phones, tablets and PCs.
+- Browser-based three-quarter top-down pixel-art cat adventure for phones, tablets and PCs. Use a slight angle rather than a strict overhead view so players can see their cats' faces.
 - Solo play and a target of up to three local players.
 - Camera option A: smooth player-follow camera in solo; in co-op, centre on the average player position, zoom out within a limit and prevent players moving beyond a maximum separation.
 - Co-op proximity should reward staying together with a party-strengthening aura/bonus.
@@ -18,6 +18,7 @@ The repository contains the responsive Coming Soon landing page and design found
 - Movement plus two primary buttons; characters automatically attack eligible enemies. Buttons manage attack modes and ability options/activation.
 - Bosses may use playful cat-themed mechanics such as laser-pointer distraction and catnip effects.
 - Characters receive generated personalities with quirks discovered through play.
+- Cats should have expressive faces and animated eyes, ears and tails. Fully dilated pupils in a possible 'Murder Mode' are a visual concept; the gameplay role is undecided.
 - Each player can independently open a compact menu; their cat is picked up, while other players continue. Camera tracks only active players.
 - In their menu, players can equip personally unlocked classes and found weapons.
 - Each player has nine hearts/lives and chooses their own difficulty. Easy: ten-second timeout after all hearts are lost. Hard: permanent character death and a named grave.
@@ -69,4 +70,4 @@ Then add a second player to validate the defining co-op experience: average-posi
 - No browser/device testing has been performed.
 - Phaser 3 is a provisional recommendation, not yet installed or verified.
 - No combat, character progression, camera logic, co-op, player menus, difficulty/lives or save features are implemented.
-- The 20-class target, cat roster, personality system and story details are design concepts to be refined.
+- The 20-class target, cat roster, personality system, Murder Mode gameplay role and story details are design concepts to be refined.
