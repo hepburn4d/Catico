@@ -83,21 +83,19 @@ The co-op tether also continues to ease movement away from teammates rather than
 
 A small prompt now appears in the opposite screen corner once Player 1 has joined. It explains that a second controller can press any button to join, or keyboard Player 2 can press **2** and then use **IJKL** to move and **U** for Paw Power. The prompt disappears when Player 2 takes the slot. This improves discoverability without changing the existing input assignment logic.
 
-## Next milestone: Make exploration and combat feel like an adventure
+## Next milestone: Test three-player joining and ranged combat
 
-Explore until you find a golden shard and a stranded cat. Confirm the fragment counter increases, a rescue unlocks a new cat, and three fragments unlock Ranger. Reload the page and confirm collected items stay collected and your unlocked roster is still available. Try Ranger and compare its longer auto-attack range with Sword & Shield. Bring two cats close together to see the Pack Bond indicator, then separate and confirm the bonus fades without slowing either player. Also validate the touch controls and independent player menus.
+Start with two controllers, then press **2** on the keyboard. The keyboard player should join as Player 3 using WASD / arrows without moving either controller player's corner or taking their controls. Try the reverse order too: keyboard first, then controllers. Open and close each player's menu and confirm their cat always returns to that same corner. Then unlock Ranger and Mage and watch their arrows/orbs travel to enemies before damage is applied. Also check that the co-op camera and Pack Bond remain comfortable with three cats.
 
-Use Catico to answer these practical questions before expanding the game:
+Use Catico to answer these practical questions:
 
-1. Do the menu and Play / Return flow feel clear?
-2. Do WASD and IJKL both move their own cats reliably?
-3. Does picking up one cat leave the other player in control?
-4. Does the world continue generating, and do enemies wander when the party is away?
-5. Does the camera remain comfortable with two players at different distances?
+1. Can three players join in different orders without taking an existing player's corner?
+2. Does each player's own menu pick up and return only their cat?
+3. Are the three keyboard layouts clear and non-overlapping?
+4. Are Ranger arrows and Mage orbs easy to see, and does damage wait until impact?
+5. Does the camera keep all three cats visible as they spread out and regroup?
 
-Suggested first test: verify save/load on desktop first, then try touch controls on a phone/tablet in landscape, followed by the two-controller corner-menu test. On Steam Deck, test the built-in controls and USB Xbox controller together. Use Diagnostics to record what the browser actually detects.
-
-After feedback, tune movement, collision, attack balance and camera behaviour. Then expand the core game systems in small playable steps.
+After that, continue the exploration/rescue loop, test touch controls on a phone or tablet in landscape, and record the controller mappings and FPS from Diagnostics. Real browser, controller and Steam Deck testing is still outstanding.
 
 ## Known limitations
 
