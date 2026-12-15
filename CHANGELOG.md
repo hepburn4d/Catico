@@ -1,5 +1,17 @@
 # Catico — Changelog
 
+## v0.23.0 — Pawhaven and archipelago geography
+
+- Re-authored Pawhaven Isle's coastline around the existing X81920/Y40960 starting point without changing the 163,840 × 81,920 atlas dimensions or sector grid.
+- Added named Pawhaven zones: Whiskerwick Village, Mushroomwood, Northwatch Hills, Sunwhisker Meadows, Lighthouse Headland and Pawprint Coast.
+- Added island-group metadata for the archipelago, small offshore Gullrock Islet and separate polar island chains.
+- Added landmark data for Whiskerwick, Hollowroot Burrow, Northwatch Lookout, the Old Lighthouse and Shipwreck Cove.
+- Added a small Mushroomwood forest patch and a compact Northwatch rocky ridge.
+- Added party location notifications on entering named zones and village/lighthouse markers to the full-world minimap.
+- Advanced the world save identity to catico-atlas-v4 while retaining compatibility with previous fixed-atlas saves. Invalid saved positions in water or impassable terrain safely return to Pawhaven without losing profile unlocks.
+- This is a geography and authored-location foundation. Sailing, ship systems, village growth, dungeon gameplay and airship travel are not implemented.
+- Validation: JavaScript and atlas-data syntax, start location, landmark coordinates and authored feature placement checks passed. Live browser, controller and Pages tests remain outstanding.
+
 ## v0.22.1 — Restore game loop after HUD update
 
 - Fixed a missing `active` player-list declaration in the canvas draw function. The resulting `ReferenceError` stopped the animation loop after rendering the corner HUD, making the world appear frozen and preventing controller-driven movement.
