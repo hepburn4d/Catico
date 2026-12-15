@@ -8,7 +8,7 @@ An original browser-based, three-quarter top-down pixel-art action RPG about cat
 
 Cats are immune to the evil's possession of animals. Players explore, rescue cats, unlock cat types and classes, recover scattered jar fragments, repair the jar and capture the evil. The tone should be adventurous, funny, warm and occasionally chaotic.
 
-The first target is a desktop browser game launched through **Steam Big Picture** as a non-Steam shortcut, played on one computer with one to three local players using separate controllers. Design the architecture and presentation so mobile/tablet support and remote play can be added later without rebuilding the game.
+The first target is a browser game launched through Steam Big Picture or SteamOS Gaming Mode, played on one computer with one to three local players using separate controllers. The **Steam Deck is an explicit target test device**, using both its built-in controls and an external USB Xbox controller. Also test a desktop PC with controllers. Design the architecture and presentation so mobile/tablet support and remote play can be added later without rebuilding the game.
 
 ## 2. Design pillars
 
@@ -320,7 +320,7 @@ Expose useful prototype values such as movement speed, acceleration, collision s
 
 ### Performance, display and graphics preferences
 
-- Target a stable **60 frames per second** on the intended desktop PC/browser/Steam Big Picture setup. Treat this as a measured performance goal, not a guarantee for every device.
+- Target a stable **60 frames per second** on the intended desktop PC and Steam Deck browser setups. Treat this as a measured performance goal, not a guarantee for every device; measure performance on each target and provide a graceful lower-load option if a device cannot sustain it.
 - Keep simulation timing predictable (prefer a fixed or otherwise stable update step) and separate game-state updates from rendering where appropriate. Avoid unnecessary per-frame allocations and expensive visual effects.
 - Use the full available game viewport and adapt the camera/world view to the current window size and aspect ratio. Do not stretch the game world or sprites to fill the screen; preserve proportions and keep important HUD elements inside safe screen margins.
 - Support browser full-screen presentation when requested by the player, while respecting browser user-gesture requirements and providing a clear way to exit.
@@ -340,7 +340,7 @@ Use browser storage for local saves when progression is introduced. Keep depende
 - Target 60 FPS on the desktop setup, use the full viewport without distorting the world, and provide performance/quality graphics preferences plus reduced-motion controls.
 - Personality and boss disruptions should be brief, telegraphed and recoverable.
 - Support solo play and do not require a second player to progress.
-- Test the intended Steam Big Picture + browser launch path with multiple controllers, including 8BitDo models.
+- Test the intended Steam Big Picture/SteamOS + browser launch path on Steam Deck and desktop PC. On Deck, test the built-in controls and a USB-connected Xbox controller; also test external controllers such as 8BitDo. Verify controller detection, button/axis mapping, player assignment, focus and reconnection in the actual browser/Steam Input setup.
 
 ## 19. Save system
 
@@ -356,7 +356,17 @@ Local saves should preserve unlocked cat types, classes, character identities/pe
 - Use free/open-source tools and dependencies.
 - No formal repository licence has been selected.
 
-## 21. Open design questions
+## 21. Hardware and browser test matrix
+
+The first real-world validation targets are:
+
+- **Steam Deck built-in controls:** launch the browser game from the Steam interface and verify the integrated controls are detected and mapped correctly.
+- **Steam Deck + USB Xbox controller:** connect an Xbox controller by USB and verify it can join as a separate player without stealing or duplicating the Deck's built-in input.
+- **Desktop PC + controllers:** test Steam Big Picture with one to three controllers, including 8BitDo where available.
+
+For each setup, record browser/version, SteamOS or desktop OS mode, controller connection type, reported Gamepad API mapping, player assignment, input latency/consistency, full-screen behaviour and measured frame rate. Steam Input may transform or remap controller input before the browser receives it, so validate the actual browser-exposed gamepad rather than assuming a particular physical button layout. Controller diagnostics should make connected devices, indices, mappings, axes and button activity visible.
+
+## 22. Open design questions
 
 - Final game title, world name, evil's identity and lore.
 - Exact camera angle, sprite orientation and how much of each cat's face is visible during movement.
@@ -379,6 +389,6 @@ Local saves should preserve unlocked cat types, classes, character identities/pe
 - First region, enemy, NPC, boss and jar fragment.
 - New Game+ variations and persistent progression.
 
-## 22. Scope discipline
+## 23. Scope discipline
 
 Do not build all 20 classes, the full world, online multiplayer or complex progression before testing movement and the basic auto-attack loop. Build the small core first, then add co-op camera and proximity mechanics early enough to validate the game's defining social experience.
