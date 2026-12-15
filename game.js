@@ -488,6 +488,13 @@
       if(e.hp<=0)continue;
       ctx.fillStyle=e.flash>0?"#fff0b0":e.kind==="possessed-fox"?"#d98a45":e.kind==="possessed-boar"?"#846d72":"#d9534f";ctx.fillRect(e.x-e.r,e.y-e.r,e.r*2,e.r*2);
       ctx.fillStyle="#522f37";ctx.fillRect(e.x-7,e.y-4,4,4);ctx.fillRect(e.x+3,e.y-4,4,4);
+      if(e.kind==="possessed-fox"){
+        ctx.fillStyle="#a85e34";ctx.beginPath();ctx.moveTo(e.x-e.r+2,e.y-e.r+5);ctx.lineTo(e.x-e.r+5,e.y-e.r-10);ctx.lineTo(e.x-1,e.y-e.r+4);ctx.fill();
+        ctx.beginPath();ctx.moveTo(e.x+e.r-2,e.y-e.r+5);ctx.lineTo(e.x+e.r-5,e.y-e.r-10);ctx.lineTo(e.x+1,e.y-e.r+4);ctx.fill();
+      }else if(e.kind==="possessed-boar"){
+        ctx.fillStyle="#f0e0bf";ctx.beginPath();ctx.moveTo(e.x-12,e.y+5);ctx.lineTo(e.x-18,e.y+14);ctx.lineTo(e.x-7,e.y+10);ctx.fill();
+        ctx.beginPath();ctx.moveTo(e.x+12,e.y+5);ctx.lineTo(e.x+18,e.y+14);ctx.lineTo(e.x+7,e.y+10);ctx.fill();
+      }
       ctx.fillStyle="#24352c";ctx.fillRect(e.x-19,e.y-29,38,5);
       ctx.fillStyle="#f4c96b";ctx.fillRect(e.x-19,e.y-29,38*(e.hp/e.maxHp),5);
     }
@@ -579,7 +586,7 @@
       gamepadsEl.appendChild(row);
     });
     playerListEl.innerHTML="";
-    players.forEach(p=>{const row=document.createElement("div");row.className="player-row";const device=p.source==="keyboard1"?"Keyboard WASD":p.source==="keyboard2"?"Keyboard IJKL":"Gamepad index "+p.gamepadIndex;row.textContent=p.label+" — "+device+" · "+(p.joined?"In world":"In menu")+" · "+p.hp+"/"+p.maxHp+" hearts";playerListEl.appendChild(row);});
+    players.forEach(p=>{const row=document.createElement("div");row.className="player-row";const device=p.source==="keyboard1"?"Keyboard WASD":p.source==="keyboard2"?"Keyboard IJKL":"Gamepad index "+p.gamepadIndex;row.textContent=p.label+" — "+device+" · "+getCatType(p.selectedCatId).name+" / "+getClassType(p.selectedClassId).name+" · "+(p.joined?"In world":"In menu")+" · "+p.hp+"/"+p.maxHp+" hearts";playerListEl.appendChild(row);});
   }
 
   function loop(time){
