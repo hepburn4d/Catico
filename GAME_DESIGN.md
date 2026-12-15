@@ -139,7 +139,6 @@ Cats should have clearly visible eyes, ears, muzzle and tail. Their eyes should 
 
 The world, characters, enemies and interface should share a consistent, colourful pixel-art style. Prioritise readable silhouettes, expressive sprite animation and strong contrast at phone-sized resolutions. Idle details such as blinking, ear twitches and tail movement can bring cats to life without obscuring gameplay.
 
-
 Bosses should have memorable mechanics that play with feline instincts, not just larger health bars.
 
 Examples to explore:
@@ -163,7 +162,7 @@ The game begins with a compact party/character menu:
 The pause/menu interaction has a distinctive physical gag and gameplay concept:
 
 - When a player opens the menu, their cat is picked up from the world and appears in the compact character menu.
-- The world continues running while the cat is in the menu; other active players and world events continue.
+- The world continues running while the cat is in the menu; other players and world events continue.
 - When the player returns, their cat is dropped back into the world.
 
 This is intentionally not a conventional full-game pause. It needs careful design for solo play, co-op fairness, safety during combat and menu accessibility. A player in the menu should not be vulnerable to unavoidable damage; possible approaches include temporary protection or a safe pickup state. Whether all players share one party menu or each player has a separate menu remains to be prototyped.
@@ -264,7 +263,7 @@ The first world entry should be a **random starting location**, rather than alwa
 
 Build the world as connected regions, not one enormous map at first. Initial terrain can include grass, paths, trees, rocks, water and simple landmarks. Later regions may add villages, forests, caves, dungeons, ruins and corrupted habitats.
 
-Random starting placement must be fair: spawn players together in a safe, navigable area, away from enemies, hazards and blocked terrain. The world layout and starting region can become more varied as content grows.
+Random starting placement must be fair: spawn players together in a safe, navigable area, away from enemies, hazards and blocked terrain.
 
 ## 15. Core gameplay loop
 
@@ -277,32 +276,37 @@ Random starting placement must be fair: spawn players together in a safe, naviga
 7. Recover jar fragments, defeat bosses and open new regions.
 8. Grow stronger and progress towards repairing the jar and recapturing the evil.
 
-## 16. First playable slice
+## 16. First playable slice: placeholder-first prototype
 
-The first implementation should validate the foundations before attempting the full story or roster:
+The first implementation is a **mechanics prototype**, not an art-production milestone. Use simple coloured geometry and debug visuals until movement, collision, camera behaviour and the combat loop feel right. Do not spend time commissioning or polishing character/environment art yet.
 
-- Phaser-powered browser game shell.
-- One ginger tabby placeholder character with Sword and Shield class.
-- A small, safe outdoor area selected from a few possible starting layouts or spawn points.
-- Solo following camera.
-- Smooth eight-direction movement and collision.
-- Touch, keyboard and gamepad input.
-- A basic enemy and one simple automatic attack.
-- Two-button attack/ability selection prototype.
-- A compact character/party selection menu and Done-to-drop-in flow.
+- A Phaser-powered browser game shell that runs as a static site and can be launched through Steam Big Picture.
+- One player represented by a pink square/rounded rectangle, standing in for the ginger tabby. Add a small directional marker so facing and movement are easy to read.
+- Trees, rocks and other solid obstacles represented by simple green or neutral-coloured blocks with clearly defined collision bounds.
+- A flat grass-coloured ground, optionally with a subtle grid or tile pattern to help judge movement.
+- Enemies represented by contrasting red blocks; items, interactables and objectives use distinct simple shapes/colours.
+- A small, safe outdoor test arena with a few obstacle arrangements or spawn points rather than a full procedural world.
+- Smooth eight-direction movement, collision and a solo following camera.
+- Gamepad input with independent player assignment, plus keyboard support for solo testing.
+- A simple enemy and one automatic Sword and Shield attack, visualised with basic shapes, hit flashes and range/cooldown indicators.
+- A first pass at the two-button attack/ability interaction.
+- A lightweight controller join/diagnostics view so controller detection and assignment can be tested before adding more players.
 
-After solo movement and combat feel good, add two-player local input and validate the co-op centroid camera, zoom limit, player tether and cohesion bonus. Then expand towards three players.
+First make one controller feel good. Then add a second player and validate the co-op centroid camera, zoom limit, player tether and cohesion feedback. Expand to three players after the two-player experience is stable. Add complex menus, progression and save systems later.
 
-The first slice is successful when a player can select the ginger tabby, enter a world, move naturally, automatically attack a nearby enemy and understand the two-button controls.
+The first slice is successful when a player can join, move naturally around obstacles, understand collision and camera response, and see a basic automatic attack work reliably. The placeholder visuals must make positions, facing, collision and attack ranges obvious; visual beauty is not a success criterion at this stage.
 
 ## 17. Technical direction
 
 Provisional recommendation: Phaser 3 with JavaScript and browser-native APIs, hosted as static files on GitHub Pages. The first target is desktop browser play with local gamepads; keep input adapters platform-neutral for later touch and remote play.
 
+Keep the simulation independent from how things are drawn. A cat should be a player entity with position, movement, collision and combat state; the placeholder renderer should simply draw that entity as a pink block. Later, a sprite renderer can draw an animated cat from the same state without changing the movement or combat rules.
+
 Keep clear boundaries between:
 - rendering, scenes, world and camera;
 - world simulation and game rules;
-- player input adapters (touch, keyboard, gamepad, future network);
+- placeholder/debug rendering and future sprite/animation rendering;
+- player input adapters (keyboard, gamepad, future touch/network);
 - player, cat personality and class data;
 - enemy AI, automatic targeting and attacks;
 - party/co-op systems (camera framing, separation tether and cohesion bonuses);
@@ -311,6 +315,8 @@ Keep clear boundaries between:
 - individual player profiles and portable unlock progression;
 - hearts/lives, per-player difficulty and character-death consequences;
 - save/load and serialisation.
+
+Expose useful prototype values such as movement speed, acceleration, collision size, camera smoothing, zoom limits, tether distance, attack range and cooldown as easy-to-tune configuration values rather than burying them in rendering code. Add simple on-screen diagnostics for position, velocity, active controllers and relevant collision/attack state where helpful.
 
 Use browser storage for local saves when progression is introduced. Keep dependencies free/open-source, document their licences and avoid paid services. Confirm the Phaser version and dependency/licence details when implementation begins.
 
@@ -330,9 +336,10 @@ Local saves should preserve unlocked cat types, classes, character identities/pe
 
 ## 20. Art, audio and licensing
 
-- Establish a consistent original pixel-art style with a slightly angled three-quarter top-down perspective that keeps cat faces visible.
-- Give cats expressive faces and animated eyes, ears and tails; Murder Mode's fully dilated pupils are a visual concept whose gameplay role remains undecided.
-- Create original cat sprites, animations, environments, enemies, bosses and interface artwork.
+- **Prototype phase:** use simple coloured shapes, blocks, flat colours and debug overlays. Placeholder colours are functional labels, not final character or world designs.
+- Keep placeholder drawing code separate from simulation and entity data so final art can replace it without rewriting mechanics.
+- **Polish phase:** after the core movement, collision, camera and combat interactions have been tested and agreed as fun, create the original pixel-art characters, environments, enemies, bosses, animations and interface artwork.
+- The final visual direction is a colourful pixel-art style with a slightly angled three-quarter top-down perspective that keeps cat faces visible. Cats should have expressive eyes, ears, muzzles and tails; Murder Mode's fully dilated pupils remain a visual concept whose gameplay role is undecided.
 - Record third-party assets and licences in ASSET_CREDITS.md.
 - Use free/open-source tools and dependencies.
 - No formal repository licence has been selected.
