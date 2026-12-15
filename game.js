@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.14.0";
+  const BUILD_VERSION = "0.15.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -29,8 +29,7 @@
   buildVersionEl.textContent = "Catico v" + BUILD_VERSION;
   const fpsEl = document.getElementById("fps");
   const toastEl = document.getElementById("toast");
-  const joinHintEl = document.getElementById("join-hint");
-  const lateKeyboardJoinButton = document.getElementById("join-keyboard-late");
+  const joinHintEls = Array.from(document.querySelectorAll(".join-corner-hint"));
   const TAU = Math.PI * 2;
   const WORLD_WIDTH = 163840;
   const WORLD_HEIGHT = 81920;
@@ -93,6 +92,7 @@
   const MAX_PLAYERS = 3;
   const keys = new Set();
   let running = false;
+  let godMode = false;
   let lastTime = 0;
   let fpsFrames = 0;
   let fpsTimer = 0;
@@ -178,27 +178,6 @@
       woodland:regionNoise(tileX,tileY,0x7a41b3,28)
     };
   }
-  function makeTileDecorations(type,tileX,tileY,region){
-    if(type!=="grass"&&type!=="meadow")return null;
-    const details=[];
-    if(seededValue(tileX,tileY,1)>.045){
-      const count=seededValue(tileX,tileY,2)>.48?3:2;
-      for(let i=0;i<count;i++){
-        const salt=10+i*9;
-        details.push({
-          x:7+seededValue(tileX,tileY,salt)*50,
-          y:8+seededValue(tileX,tileY,salt+1)*48,
-          height:13+seededValue(tileX,tileY,salt+2)*11,
-          phase:seededValue(tileX,tileY,salt+3)*TAU,
-          sway:2.5+seededValue(tileX,tileY,salt+4)*3.5,
-          foreground:seededValue(tileX,tileY,salt+5)<.48,
-          flower:seededValue(tileX,tileY,salt+6)<(type==="meadow"?.16:.045),
-          flowerTone:Math.floor(seededValue(tileX,tileY,salt+7)*3)
-        });
-      }
-    }
-    return details;
-  }
   function makeTileAssets(type,tileX,tileY,region,path){
     const assets=[];
     const roll=seededValue(tileX,tileY,71),variant=Math.floor(seededValue(tileX,tileY,72)*4);
@@ -230,13 +209,13 @@
     const canonicalX=((cx%WORLD_SECTORS_X)+WORLD_SECTORS_X)%WORLD_SECTORS_X;
     const key=canonicalX+","+cy;if(chunks.has(key))return;
     const left=canonicalX*CHUNK_SIZE,top=cy*CHUNK_SIZE;
-    const chunk={terrain:[],decorations:[],obstacles:[],enemies:[],pickups:[]};
+    const chunk={terrain:[],obstacles:[],enemies:[],pickups:[]};
     if(!discoveredChunks.has(key)){discoveredChunks.add(key);minimapFogDirty=true;}
     for(let ty=0;ty<SECTOR_TILES;ty++)for(let tx=0;tx<SECTOR_TILES;tx++){
       const tileX=canonicalX*SECTOR_TILES+tx,tileY=cy*SECTOR_TILES+ty;
       const type=worldTerrainAt(tileX,tileY),x=left+tx*TILE_SIZE,y=top+ty*TILE_SIZE;
       const region=makeRegionProfile(tileX,tileY),path=type==="grass"||type==="meadow"?tileHasPath(tileX,tileY):false;
-      chunk.terrain.push({tileX,tileY,x,y,type,region,path,decorations:makeTileDecorations(type,tileX,tileY,region),assets:makeTileAssets(type,tileX,tileY,region,path)});
+      chunk.terrain.push({tileX,tileY,x,y,type,region,path,assets:makeTileAssets(type,tileX,tileY,region,path)});
       if(type==="mountain")chunk.obstacles.push({x:x+7,y:y+7,w:TILE_SIZE-14,h:TILE_SIZE-14,terrain:"mountain"});
       else if(type==="ocean"||type==="river")chunk.obstacles.push({x,y,w:TILE_SIZE,h:TILE_SIZE,terrain:"water"});
     }
@@ -323,8 +302,11 @@
   }
   function findPlayer(source){return players.find(p=>p.source===source)||null;}
   function updateJoinHint(){
-    if(!joinHintEl)return;
-    joinHintEl.classList.toggle("visible",players.length>0&&players.length<MAX_PLAYERS);
+    const inGame=welcome.classList.contains("hidden");
+    for(const hint of joinHintEls){
+      const slot=Number(hint.dataset.slot);
+      hint.classList.toggle("visible",inGame&&!players.some(player=>player.slot===slot));
+    }
   }
   function updateMenu(){
     menuTitle.textContent="Welcome to Catico";
@@ -380,6 +362,7 @@
         player.menuPrevDown=!!gp?.buttons[13]?.pressed||(gp?.axes[1]||0)>.55;
       }
       welcome.classList.add("hidden");
+      updateJoinHint();
       renderPlayerMenus();
       showToast(player.label+" joined — choose your cat");
     }
@@ -468,7 +451,7 @@
     for(const player of players){
       if(!player.menuOpen||player.menuFaded)continue;
       player.menuIdleTimer+=dt;
-      if(player.menuIdleTimer>=20){
+      if(player.menuIdleTimer>=10){
         player.menuFaded=true;
         const panel=Array.from(playerMenusEl.children).find(n=>Number(n.dataset.playerId)===player.id);
         if(panel)panel.classList.add("idle-faded");
@@ -653,6 +636,20 @@
     }
     return {x:wrapX(anchorX+Math.cos(preferred)*1280),y:clamp(anchorY+Math.sin(preferred)*1280,player.r,WORLD_HEIGHT-player.r)};
   }
+  function toggleGodMode(){
+    godMode=!godMode;
+    if(!godMode){
+      const active=activePlayers();
+      for(const player of active){
+        if(collides(nearestWorldX(player.x,camera.x),player.y,player.r)){
+          const others=active.filter(other=>other!==player);
+          const safe=findSafeSpawn(player,player.x,player.y,others);
+          player.x=safe.x;player.y=safe.y;
+        }
+      }
+    }
+    showToast("God mode "+(godMode?"enabled — terrain ignored":"disabled — terrain collision restored"));
+  }
   function moveWithCollision(entity,dx,dy,ignoreTerrain=false){
     const currentX=nearestWorldX(entity.x,camera.x);
     const nextX=currentX+dx;
@@ -702,7 +699,7 @@
     }
     if(p.source==="keyboard3"){
       const x=(keys.has("KeyH")?1:0)-(keys.has("KeyF")?1:0);
-      const y=(keys.has("KeyG")?1:0)-(keys.has("KeyT")?1:0);
+      const y=(keys.has("KeyV")?1:0)-(keys.has("KeyT")?1:0);
       return {x,y,ability:keys.has("KeyR")};
     }
     if(p.source==="touch")return {x:touchInput.x,y:touchInput.y,ability:touchInput.ability};
@@ -724,7 +721,8 @@
       let x=input.x,y=input.y;
       const length=Math.hypot(x,y);if(length>1){x/=length;y/=length;}
       if(length>.08){p.faceX=x;p.faceY=y;}
-      let dx=x*p.speed*dt,dy=y*p.speed*dt;
+      const speedMultiplier=keys.has("KeyB")?5:1;
+      let dx=x*p.speed*dt*speedMultiplier,dy=y*p.speed*dt*speedMultiplier;
       // A smooth team tether: only movement away from allies is eased,
       // leaving movement back towards the party completely unrestricted.
       if(active.length>1){
@@ -747,7 +745,7 @@
           }
         }
       }
-      moveWithCollision(p,dx,dy,true);
+      moveWithCollision(p,dx,dy,godMode);
       p.dropTimer=Math.max(0,p.dropTimer-dt);
       p.attackTimer-=dt;p.abilityTimer-=dt;p.abilityFlash=Math.max(0,p.abilityFlash-dt);p.hitTimer=Math.max(0,p.hitTimer-dt);
       const combat=getClassType(p.selectedClassId);
@@ -830,24 +828,31 @@
     minimapFogCtx.globalCompositeOperation="source-over";minimapFogDirty=false;
   }
   buildMinimap();
-  function drawFieldDetails(tile,x,y,time,foregroundOnly=false){
-    const details=tile.decorations;if(!details?.length)return;
-    const meadow=tile.type==="meadow";
-    for(const detail of details){
-      if(foregroundOnly&&!detail.foreground)continue;
-      const sway=Math.sin(time*.00135-(x+detail.x)*.009-(y+detail.y)*.003+detail.phase)*detail.sway;
-      ctx.strokeStyle=meadow?"#548b4c":"#477f43";ctx.lineWidth=1.8;ctx.beginPath();
-      for(let blade=-1;blade<=1;blade++){
-        const baseX=x+detail.x+blade*3,baseY=y+detail.y+2;
-        const tipX=baseX+sway+blade*2,tipY=baseY-detail.height+Math.abs(blade)*2;
-        ctx.moveTo(baseX,baseY);ctx.quadraticCurveTo(baseX+sway*.45+blade,baseY-detail.height*.48,tipX,tipY);
-      }
-      ctx.stroke();
-      if(detail.flower&&!foregroundOnly){
-        const flowerX=x+detail.x+sway*.7,flowerY=y+detail.y-detail.height+1;
-        ctx.fillStyle=["#f6e6a4","#fff1df","#e8a9b8"][detail.flowerTone];ctx.fillRect(Math.round(flowerX),Math.round(flowerY),3,3);
-      }
+  function makeGroundTexture(isMeadow,variant){
+    const texture=document.createElement("canvas");
+    texture.width=TILE_SIZE;texture.height=TILE_SIZE;
+    const textureCtx=texture.getContext("2d");
+    const colours=isMeadow?["#d8e7a0","#719d58","#b4cf7d","#e4d69a"]:["#c4df8d","#5f9950","#91bd68","#d2df91"];
+    for(let i=0;i<58;i++){
+      const x=Math.floor(seededValue(variant*17+i,i*7,0x612a)*TILE_SIZE);
+      const y=Math.floor(seededValue(variant*23+i,i*13,0x612b)*TILE_SIZE);
+      const width=1+(seededValue(i,variant,0x612c)>.82?1:0);
+      textureCtx.fillStyle=colours[Math.floor(seededValue(i,variant,0x612d)*colours.length)];
+      textureCtx.fillRect(x,y,width,1);
     }
+    return texture;
+  }
+  const GROUND_TEXTURES={
+    grass:Array.from({length:4},(_,i)=>makeGroundTexture(false,i)),
+    meadow:Array.from({length:4},(_,i)=>makeGroundTexture(true,i))
+  };
+  function drawGroundTexture(tile,x,y){
+    const variants=GROUND_TEXTURES[tile.type];
+    if(!variants)return;
+    const variant=Math.floor(seededValue(tile.tileX,tile.tileY,0x72a1)*variants.length);
+    ctx.globalAlpha=.34;
+    ctx.drawImage(variants[variant],x,y);
+    ctx.globalAlpha=1;
   }
   function drawWaterMotion(tile,x,y,time){
     const river=tile.type==="river",speed=river?.0018:.00105;
@@ -905,20 +910,6 @@
       }
     }
   }
-  function drawForegroundGrass(time,left,right,top,bottom){
-    const active=activePlayers();if(!active.length)return;
-    for(const chunk of chunks.values()){
-      const offset=Math.round((camera.x-(chunk.terrain[0]?.x||0))/WORLD_WIDTH)*WORLD_WIDTH;
-      for(const tile of chunk.terrain){
-        if(!tile.decorations?.length||tile.y<top||tile.y>bottom)continue;
-        const x=tile.x+offset,cx=x+TILE_SIZE/2;
-        if(cx<left||cx>right)continue;
-        if(active.some(player=>tile.y>player.y-8&&tile.y<player.y+105&&Math.abs(shortestWorldDx(cx,player.x))<190)){
-          drawFieldDetails(tile,x,tile.y,time,true);
-        }
-      }
-    }
-  }
   function drawWorldTerrain(time=0){
     for(const chunk of chunks.values()){
       const offset=Math.round((camera.x-(chunk.terrain[0]?.x||0))/WORLD_WIDTH)*WORLD_WIDTH;
@@ -929,7 +920,7 @@
         ctx.fillRect(x,y,TILE_SIZE+1,TILE_SIZE+1);
         if(tile.path)drawPathTile(tile,x,y);
         if(tile.type==="ocean"||tile.type==="river")drawWaterMotion(tile,x,y,time);
-        else if(tile.decorations)drawFieldDetails(tile,x,y,time);
+        else drawGroundTexture(tile,x,y);
       }
     }
   }
@@ -1035,10 +1026,14 @@
       ctx.fillStyle="#203b35";ctx.fillRect(px-20,p.y-32,40,5);ctx.fillStyle="#ef8c9b";ctx.fillRect(px-20,p.y-32,40*(p.hp/p.maxHp),5);
       ctx.fillStyle="#26362c";ctx.font="bold 12px system-ui";ctx.textAlign="center";ctx.fillText(p.label,px,p.y-40);
     }
-    drawForegroundGrass(time,left,right,top,bottom);
     ctx.restore();
     // Personal HUDs stay anchored to each player's joining corner.
     const progressX=Math.max(12,(w-162)/2);ctx.fillStyle="#142622dd";ctx.fillRect(progressX,62,162,42);ctx.fillStyle="#fff0d9";ctx.font="bold 12px system-ui";ctx.textAlign="left";ctx.fillText("Jar fragments: "+jarFragments,progressX+10,79);ctx.fillText("Cats rescued: "+rescuedCats.size,progressX+10,94);
+    if(godMode||keys.has("KeyB")){
+      ctx.fillStyle="#142622dd";ctx.fillRect(12,112,Math.min(250,w-24),24);
+      ctx.fillStyle="#ffe28b";ctx.font="bold 11px system-ui";ctx.textAlign="left";
+      ctx.fillText((godMode?"GOD MODE  ":"")+(keys.has("KeyB")?"5× SPEED":"").trim(),20,128);
+    }
     const active=activePlayers();ctx.font="bold 12px system-ui";ctx.textAlign="left";
     active.forEach(p=>{
       const x=p.slot===1?w-158:12;
@@ -1175,15 +1170,15 @@
     const releaseAbility=()=>{touchInput.ability=false;};
     touchAbility.addEventListener("pointerup",releaseAbility);touchAbility.addEventListener("pointercancel",releaseAbility);touchAbility.addEventListener("lostpointercapture",releaseAbility);
   }
-  if(lateKeyboardJoinButton)lateKeyboardJoinButton.addEventListener("click",joinNextKeyboardPlayer);
   document.getElementById("fullscreen").addEventListener("click",toggleFullscreen);
   document.getElementById("diagnostics-toggle").addEventListener("click",toggleDiagnostics);
   window.addEventListener("keydown",e=>{
-    const controls=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","KeyW","KeyA","KeyS","KeyD","KeyI","KeyJ","KeyK","KeyL","KeyU","KeyT","KeyF","KeyG","KeyH","KeyR","KeyY","Backspace"];
+    const controls=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","KeyW","KeyA","KeyS","KeyD","KeyI","KeyJ","KeyK","KeyL","KeyU","KeyT","KeyF","KeyG","KeyH","KeyR","KeyY","KeyV","KeyB","Backspace"];
     if(controls.includes(e.code)||e.code==="Escape")e.preventDefault();
     const wasDown=keys.has(e.code);keys.add(e.code);
     if(e.code==="F3"&&!e.repeat)toggleDiagnostics();
     if(e.code==="F4"&&!e.repeat){showCoordinateGrid=!showCoordinateGrid;showToast("Coordinate grid "+(showCoordinateGrid?"enabled":"hidden"));}
+    if(e.code==="KeyG"&&!e.repeat&&!welcome.classList.contains("hidden")){} else if(e.code==="KeyG"&&!e.repeat)toggleGodMode();
     if(!welcome.classList.contains("hidden")){
       if(e.code==="Enter"||e.code==="Space")e.preventDefault();
       if(!wasDown&&(e.code==="ArrowUp"||e.code==="KeyW"))moveTitleFocus(-1);
@@ -1200,7 +1195,7 @@
     if(e.code==="KeyY"&&!e.repeat)togglePlayerMenu(findPlayer("keyboard3"));
     if((e.code==="Digit2"||e.code==="Digit3")&&!e.repeat)joinNextKeyboardPlayer();
     const p1=findPlayer("keyboard1"),p2=findPlayer("keyboard2"),p3=findPlayer("keyboard3");
-    const menuKeys=[["keyboard1",["ArrowUp","ArrowDown","KeyW","KeyS","Space","Escape","Enter"]],["keyboard2",["KeyI","KeyK","KeyU","Backspace"]],["keyboard3",["KeyT","KeyG","KeyR","KeyY"]]];
+    const menuKeys=[["keyboard1",["ArrowUp","ArrowDown","KeyW","KeyS","Space","Escape","Enter"]],["keyboard2",["KeyI","KeyK","KeyU","Backspace"]],["keyboard3",["KeyT","KeyV","KeyR","KeyY"]]];
     for(const [source,codes] of menuKeys){const player=findPlayer(source);if(player?.menuOpen&&codes.includes(e.code)){if(wakeFadedMenu(player))return;resetPlayerMenuIdle(player);}}
     if(p1?.menuOpen&&!wasDown){
       if(e.code==="ArrowUp"||e.code==="KeyW")moveMenuFocus(p1,-1);
@@ -1214,7 +1209,7 @@
     }
     if(p3?.menuOpen&&!wasDown){
       if(e.code==="KeyT")moveMenuFocus(p3,-1);
-      if(e.code==="KeyG")moveMenuFocus(p3,1);
+      if(e.code==="KeyV")moveMenuFocus(p3,1);
       if(e.code==="KeyR")activateMenuFocus(p3);
     }
   },true);
