@@ -352,12 +352,13 @@
   function activateTitleOption(source="keyboard1",gamepadIndex=null){
     const button=titleFocusButtons()[titleMenuFocus];
     if(button===continueButton)continueAdventure(source,gamepadIndex);
-    else if(button===startButton)newGame();
+    else if(button===startButton)newGame(source,gamepadIndex);
     else if(button===titleExitButton)attemptExitGame();
   }
-  function newGame(){
+  function newGame(source="keyboard1",gamepadIndex=null){
     try{
       for(const key of Object.keys(localStorage))if(key.startsWith("catico.world.")||key.startsWith("catico.profiles."))localStorage.removeItem(key);
+      sessionStorage.setItem("catico.startFresh",JSON.stringify({source,gamepadIndex}));
     }catch(e){showToast("Could not clear the local save in this browser.");return;}
     location.reload();
   }
@@ -1352,6 +1353,13 @@
   window.addEventListener("blur",()=>keys.clear());
   updateMenu();
   syncGodModeButton();
+  try{
+    const freshStart=JSON.parse(sessionStorage.getItem("catico.startFresh")||"null");
+    if(freshStart){
+      sessionStorage.removeItem("catico.startFresh");
+      startAdventure(freshStart.source||"keyboard1",Number.isInteger(freshStart.gamepadIndex)?freshStart.gamepadIndex:null);
+    }
+  }catch(e){}
   if(saveStatus)saveStatus.textContent=isFixedWorldSave?"Atlas loaded":"New atlas";
   ensureChunksAround(WORLD_START.x,WORLD_START.y,CHUNK_SIZE*2);
   refreshActiveChunks(WORLD_START.x,WORLD_START.y,CHUNK_SIZE*2);
