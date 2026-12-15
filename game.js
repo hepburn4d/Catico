@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.9.0";
+  const BUILD_VERSION = "0.10.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -26,8 +26,8 @@
   const joinHintEl = document.getElementById("join-hint");
   const lateKeyboardJoinButton = document.getElementById("join-keyboard-late");
   const TAU = Math.PI * 2;
-  const WORLD_WIDTH = 8192;
-  const WORLD_HEIGHT = 4096;
+  const WORLD_WIDTH = 16384;
+  const WORLD_HEIGHT = 8192;
   const TILE_SIZE = 64;
   const SECTOR_TILES = 8;
   const CHUNK_SIZE = TILE_SIZE * SECTOR_TILES;
@@ -35,7 +35,7 @@
   const WORLD_TILES_Y = WORLD_HEIGHT / TILE_SIZE;
   const WORLD_SECTORS_X = WORLD_WIDTH / CHUNK_SIZE;
   const WORLD_SECTORS_Y = WORLD_HEIGHT / CHUNK_SIZE;
-  const WORLD_START = {x:4096,y:2048};
+  const WORLD_START = {x:8192,y:4096};
   const WORLD_SAVE_KEY = "catico.world.v1";
   const PROFILE_SAVE_KEY = "catico.profiles.v1";
   function readLocalSave(key){
@@ -43,12 +43,16 @@
   }
   const loadedWorldSave = readLocalSave(WORLD_SAVE_KEY);
   const loadedProfiles = readLocalSave(PROFILE_SAVE_KEY);
-  const isFixedWorldSave = loadedWorldSave?.worldType === "catico-atlas-v1";
+  const isLegacyAtlasSave = loadedWorldSave?.worldType === "catico-atlas-v1";
+  const isFixedWorldSave = isLegacyAtlasSave || loadedWorldSave?.worldType === "catico-atlas-v2";
+  if(isLegacyAtlasSave){
+    try{if(!localStorage.getItem("catico.world.atlas.v1"))localStorage.setItem("catico.world.atlas.v1",JSON.stringify(loadedWorldSave));}catch(e){}
+  }
   // Preserve the previous endless-world save before the fixed atlas takes over the primary world slot.
   if(loadedWorldSave&&!isFixedWorldSave){
     try{if(!localStorage.getItem("catico.world.legacy.v1"))localStorage.setItem("catico.world.legacy.v1",JSON.stringify(loadedWorldSave));}catch(e){}
   }
-  const worldId = "catico-atlas-v1";
+  const worldId = "catico-atlas-v2";
   const defeatedEnemyIds = new Set(isFixedWorldSave&&Array.isArray(loadedWorldSave?.defeatedEnemies)?loadedWorldSave.defeatedEnemies:[]);
   const collectedFragmentIds = new Set(isFixedWorldSave&&Array.isArray(loadedWorldSave?.collectedFragments)?loadedWorldSave.collectedFragments:[]);
   const rescuedCats = new Map(isFixedWorldSave&&Array.isArray(loadedWorldSave?.rescuedCats)?loadedWorldSave.rescuedCats.filter(v=>v&&typeof v.id==="string"&&typeof v.catId==="string").map(v=>[v.id,v.catId]):[]);
@@ -65,7 +69,7 @@
     {id:"ranger",name:"Ranger",unlockAt:3,range:180,interval:.92,damage:1,projectile:"arrow",projectileSpeed:500,abilityRadius:205,abilityDamage:1,cooldown:2.8},
     {id:"mage",name:"Mage",unlockAt:6,range:150,interval:1.05,damage:2,projectile:"orb",projectileSpeed:360,abilityRadius:175,abilityDamage:2,cooldown:3.8}
   ];
-  const discoveredChunks = new Set(isFixedWorldSave&&Array.isArray(loadedWorldSave?.discoveredChunks)?loadedWorldSave.discoveredChunks:[]);
+  const discoveredChunks = new Set(isFixedWorldSave&&!isLegacyAtlasSave&&Array.isArray(loadedWorldSave?.discoveredChunks)?loadedWorldSave.discoveredChunks:[]);
   let saveTimer = 0;
   let saveToastShown = false;
   const touchInput = {x:0,y:0,ability:false,pointerId:null};
@@ -91,7 +95,7 @@
   const camera = {x:WORLD_START.x,y:WORLD_START.y,zoom:1};
   const playerColours = ["#f38bb5","#f4c96b","#8fd7d0"];
 
-  function makeEnemy(x,y,kind="possessed-rabbit"){const spec=kind==="possessed-fox"?{hp:2,speed:82,r:15}:kind==="possessed-boar"?{hp:6,speed:39,r:22}:{hp:3,speed:56,r:18};return {x:wrapX(x),y,kind,r:spec.r,hp:spec.hp,maxHp:spec.hp,speed:spec.speed,attackTimer:0,flash:0,wanderX:1,wanderY:0,wanderTimer:2};}
+  function makeEnemy(x,y,kind="possessed-rabbit"){const spec=kind==="possessed-fox"?{hp:2,speed:82,r:15}:kind==="possessed-boar"?{hp:6,speed:39,r:22}:{hp:3,speed:56,r:18};return {x:wrapX(x),y,kind,r:spec.r,hp:spec.hp,maxHp:spec.hp,speed:spec.speed,attackTimer:0,flash:0,wanderX:1,wanderY:0,wanderTimer:2,aiState:"wandering",idleTimer:0};}
   function wrapX(x){return ((x%WORLD_WIDTH)+WORLD_WIDTH)%WORLD_WIDTH;}
   function shortestWorldDx(x,from){let dx=wrapX(x)-wrapX(from);if(dx>WORLD_WIDTH/2)dx-=WORLD_WIDTH;if(dx<-WORLD_WIDTH/2)dx+=WORLD_WIDTH;return dx;}
   function nearestWorldX(x,reference){return reference+shortestWorldDx(x,reference);}
@@ -202,7 +206,7 @@
     const index=[0,1,2].find(slot=>!players.some(p=>p.slot===slot));
     if(index===undefined)return null;
     const savedProfile=loadedProfiles?.players?.[index]||null;
-    const p={id:nextPlayerId++,slot:index,label:"Player "+(index+1),x:isFixedWorldSave&&Number.isFinite(savedProfile?.x)?wrapX(savedProfile.x):WORLD_START.x,y:isFixedWorldSave&&Number.isFinite(savedProfile?.y)?clamp(savedProfile.y,24,WORLD_HEIGHT-24):WORLD_START.y,
+    const p={id:nextPlayerId++,slot:index,label:"Player "+(index+1),x:isFixedWorldSave&&Number.isFinite(savedProfile?.x)?wrapX(savedProfile.x*(isLegacyAtlasSave?2:1)):WORLD_START.x,y:isFixedWorldSave&&Number.isFinite(savedProfile?.y)?clamp(savedProfile.y*(isLegacyAtlasSave?2:1),24,WORLD_HEIGHT-24):WORLD_START.y,
       vx:0,vy:0,faceX:1,faceY:0,r:15,speed:230,hp:Number.isFinite(savedProfile?.hp)?Math.max(1,Math.min(9,savedProfile.hp)):9,maxHp:9,attackTimer:.2,abilityTimer:0,
       abilityFlash:0,lastAbilityRadius:145,hitTimer:0,source,gamepadIndex,colour:playerColours[index%playerColours.length],
       joined,menuOpen:!joined,menuFocus:savedProfile?.characterSelected?2:0,characterSelected:!!savedProfile?.characterSelected,
@@ -332,7 +336,7 @@
   }
   function saveGame(){
     try{
-      const world={version:3,worldType:"catico-atlas-v1",worldId,width:WORLD_WIDTH,height:WORLD_HEIGHT,wrapsEastWest:true,defeatedEnemies:Array.from(defeatedEnemyIds),collectedFragments:Array.from(collectedFragmentIds),rescuedCats:Array.from(rescuedCats,([id,catId])=>({id,catId})),fragments:jarFragments,discoveredChunks:Array.from(discoveredChunks),savedAt:Date.now()};
+      const world={version:4,worldType:"catico-atlas-v2",worldId,width:WORLD_WIDTH,height:WORLD_HEIGHT,wrapsEastWest:true,defeatedEnemies:Array.from(defeatedEnemyIds),collectedFragments:Array.from(collectedFragmentIds),rescuedCats:Array.from(rescuedCats,([id,catId])=>({id,catId})),fragments:jarFragments,discoveredChunks:Array.from(discoveredChunks),savedAt:Date.now()};
       const profilePlayers={...(loadedProfiles?.players||{})};
       for(const p of players){
         profilePlayers[p.slot]={x:p.x,y:p.y,hp:p.hp,maxHp:p.maxHp,characterSelected:p.characterSelected,
@@ -439,12 +443,13 @@
     }
     return {x:wrapX(anchorX+Math.cos(preferred)*1280),y:clamp(anchorY+Math.sin(preferred)*1280,player.r,WORLD_HEIGHT-player.r)};
   }
-  function moveWithCollision(entity,dx,dy){
+  function moveWithCollision(entity,dx,dy,ignoreTerrain=false){
     const currentX=nearestWorldX(entity.x,camera.x);
     const nextX=currentX+dx;
+    const ny=clamp(entity.y+dy,entity.r,WORLD_HEIGHT-entity.r);
+    if(ignoreTerrain){entity.x=wrapX(nextX);entity.y=ny;return;}
     if(!collides(nextX,entity.y,entity.r))entity.x=wrapX(nextX);
     const collisionX=nearestWorldX(entity.x,camera.x);
-    const ny=clamp(entity.y+dy,entity.r,WORLD_HEIGHT-entity.r);
     if(!collides(collisionX,ny,entity.r))entity.y=ny;
   }
   function activePlayers(){return players.filter(p=>p.joined);}
@@ -452,6 +457,27 @@
     let best=null,bestD=Infinity;
     for(const p of activePlayers()){const d=Math.hypot(shortestWorldDx(p.x,x),p.y-y);if(d<bestD){best=p;bestD=d;}}
     return best;
+  }
+  function moveEnemyToward(enemy,target,dt,dx,dy,distance){
+    const step=enemy.speed*dt;
+    const directAngle=Math.atan2(dy,dx);
+    const offsets=[0,-Math.PI/4,Math.PI/4,-Math.PI/2,Math.PI/2,-3*Math.PI/4,3*Math.PI/4,Math.PI];
+    let best=null,bestScore=Infinity;
+    for(const offset of offsets){
+      const angle=directAngle+offset;
+      const rawX=enemy.x+Math.cos(angle)*step;
+      const nextX=wrapX(rawX),nextY=clamp(enemy.y+Math.sin(angle)*step,enemy.r,WORLD_HEIGHT-enemy.r);
+      const collisionX=nearestWorldX(nextX,camera.x);
+      if(collides(collisionX,nextY,enemy.r))continue;
+      const remaining=Math.hypot(shortestWorldDx(target.x,nextX),target.y-nextY);
+      if(offset!==0&&remaining>distance+step*1.15)continue;
+      const score=remaining+Math.abs(offset)*step*.16;
+      if(score<bestScore){bestScore=score;best={angle};}
+    }
+    if(!best){enemy.aiState="idle";enemy.idleTimer=1.15;return false;}
+    enemy.aiState="chasing";
+    moveWithCollision(enemy,Math.cos(best.angle)*step,Math.sin(best.angle)*step);
+    return true;
   }
   function getInput(p){
     if(p.source==="keyboard1"){
@@ -511,7 +537,7 @@
           }
         }
       }
-      moveWithCollision(p,dx,dy);
+      moveWithCollision(p,dx,dy,true);
       p.dropTimer=Math.max(0,p.dropTimer-dt);
       p.attackTimer-=dt;p.abilityTimer-=dt;p.abilityFlash=Math.max(0,p.abilityFlash-dt);p.hitTimer=Math.max(0,p.hitTimer-dt);
       const combat=getClassType(p.selectedClassId);
@@ -539,15 +565,20 @@
       const target=closestPlayer(e.x,e.y);
       const dx=target?shortestWorldDx(target.x,e.x):0,dy=target?target.y-e.y:0,d=target?Math.hypot(dx,dy):Infinity;
       if(target&&d<=900){
-        if(d>34){const step=e.speed*dt;const nx=e.x+dx/d*step,ny=e.y+dy/d*step;if(!collides(nx,e.y,e.r))e.x=nx;if(!collides(e.x,ny,e.r))e.y=ny;}
+        if(e.idleTimer>0)e.idleTimer=Math.max(0,e.idleTimer-dt);
+        else if(d>34)moveEnemyToward(e,target,dt,dx,dy,d);
+        else e.aiState="chasing";
         if(d<39&&e.attackTimer<=0&&target.hitTimer<=0){target.hp--;target.hitTimer=.8;e.attackTimer=1.1;showToast(target.label+" was bonked!");}
       }else{
+        e.aiState="wandering";e.idleTimer=0;
         e.wanderTimer-=dt;
         if(e.wanderTimer<=0){
           const angle=Math.random()*TAU;e.wanderX=Math.cos(angle);e.wanderY=Math.sin(angle);
           e.wanderTimer=2+Math.random()*3;
         }
+        const beforeX=e.x,beforeY=e.y;
         moveWithCollision(e,e.wanderX*18*dt,e.wanderY*18*dt);
+        if(e.x===beforeX&&e.y===beforeY&&collides(nearestWorldX(e.x+e.wanderX*18*dt,camera.x),e.y+e.wanderY*18*dt,e.r))e.aiState="idle";
       }
     }
   }
@@ -652,6 +683,7 @@
       const ex=nearestWorldX(e.x,camera.x);
       ctx.fillStyle=e.flash>0?"#fff0b0":e.kind==="possessed-fox"?"#d98a45":e.kind==="possessed-boar"?"#846d72":"#d9534f";ctx.fillRect(ex-e.r,e.y-e.r,e.r*2,e.r*2);
       ctx.fillStyle="#522f37";ctx.fillRect(ex-7,e.y-4,4,4);ctx.fillRect(ex+3,e.y-4,4,4);
+      if(e.aiState==="idle"){ctx.fillStyle="#fff0d9";ctx.font="bold 11px monospace";ctx.textAlign="center";ctx.fillText("z",ex+e.r-1,e.y-e.r-6);}
       if(e.kind==="possessed-fox"){
         ctx.fillStyle="#a85e34";ctx.beginPath();ctx.moveTo(ex-e.r+2,e.y-e.r+5);ctx.lineTo(ex-e.r+5,e.y-e.r-10);ctx.lineTo(ex-1,e.y-e.r+4);ctx.fill();
         ctx.beginPath();ctx.moveTo(ex+e.r-2,e.y-e.r+5);ctx.lineTo(ex+e.r-5,e.y-e.r-10);ctx.lineTo(ex+1,e.y-e.r+4);ctx.fill();
