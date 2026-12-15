@@ -2,7 +2,7 @@
 
 **Catico** is a family-made browser game about cats saving the world. The long-term vision is a colourful three-quarter top-down pixel-art action RPG for solo play and local co-op with up to three players.
 
-The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.12.0**; its version is also shown at the bottom of the game screen:
+The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.13.0**; its version is also shown at the bottom of the game screen:
 
 **https://hepburn4d.github.io/Catico/**
 
@@ -32,9 +32,10 @@ The root page is the live Catico game. This first playable build is intentionall
 - The fixed authored atlas contains continents, polar climates, forests, deserts, rivers and mountains. Players can currently walk across all terrain, including oceans, rivers and mountains, as a temporary exploration/testing mode. Enemies still treat water and mountains as obstacles; they try nearby routes and enter an idle state when blocked.
 - The world wraps east/west; the north and south ends are polar boundaries.
 - The starting meadow is at X81920, Y40960 near the expanded map centre. Players can cross every terrain type during this testing build; enemies remain blocked by water and mountains and idle when they cannot find a nearby route.
-- Green fields now have seed-generated grass tufts and occasional wildflowers that sway in a travelling breeze. Ocean and river tiles have continuously moving water highlights. Their placement is rebuilt from the saved world seed, so returning to an area produces the same details.
+- Green fields now have denser seed-generated long grass and occasional wildflowers that sway in a travelling breeze; some grass is drawn in front of nearby cats to create a wading-through-the-field effect. Seeded trees, bushes, rocks, reeds and winding footpaths add variety. Regional palettes and vegetation density drift gradually across the map. Ocean and river tiles have continuously moving water highlights. Decoration is rebuilt from the saved world seed, so returning to an area produces the same layout.
+- A player who leaves their cat in their personal menu for 20 seconds without interacting sees that menu fade away. Their next controller or keyboard menu input brings it back; their cat remains safely out of the world.
 
-The current build includes individual player menus with cat/class selection, visible Ranger arrows and Mage orbs that travel to enemies before applying damage, join-order corner assignment for three players and three non-overlapping keyboard layouts, seeded field decorations and animated water, a persistent exploration loop with collectible jar fragments and rescued cats, three combat classes, five playable cat types including the starter, three corrupted animal enemy variants, independent player profiles and world saves, keyboard/controller/touchscreen controls, and the existing local co-op camera and combat foundation. The build number is centred at the bottom of the screen.
+The current build includes individual player menus with cat/class selection, visible Ranger arrows and Mage orbs that travel to enemies before applying damage, join-order corner assignment for three players and three non-overlapping keyboard layouts, seeded field decorations and animated water, a persistent exploration loop with collectible jar fragments and rescued cats, three combat classes, five playable cat types including the starter, three corrupted animal enemy variants, independent player profiles and world saves, keyboard/controller local co-op controls, and the existing local co-op camera and combat foundation. The build number is centred at the bottom of the screen.
 
 This is an early playable foundation, not the full RPG yet. The expanded fixed atlas identity, explored sectors, defeated authored enemy spawns, collected fragments and rescued cats now persist locally, but most world state and story progression are not yet implemented. Player profiles locally retain position, hearts, unlocked cats/classes and selected cat/class; cloud sync and cross-device progression are not implemented. The prototype roster currently includes Ginger Tabby plus unlockable Tuxedo, Calico, Black Cat and Siamese cats, and Sword & Shield, Ranger and Mage classes. Ranger unlocks after three jar fragments and Mage after six. This is an initial progression slice, not the full target roster of around 20 classes. Equipment, missions, bosses, the full lives/difficulty system, all 20 planned classes, cloud saves and online play are not implemented. The current implementation uses browser Canvas and has no external runtime dependencies. Existing player profiles are retained; positions from the old endless world are safely reset to the atlas starting area on first entry. We can decide whether to move to Phaser or keep the lightweight custom renderer as the game grows.
 
@@ -63,9 +64,7 @@ A cat knocks an ancient jar off a shelf and accidentally releases an ancient evi
 
 ## Platforms and performance
 
-The first target is desktop browser play through Steam Big Picture/SteamOS, with the Steam Deck as an explicit test device. We intend to test its built-in controls and a USB-connected Xbox controller as separate players, as well as desktop controllers such as 8BitDo.
-
-The target is 60 FPS on desktop and Steam Deck, measured on the actual hardware. The game should use the available viewport without stretching the world or sprites. First-pass mobile touch controls are now available for solo testing; remote multiplayer remains a later phase, after local co-op is reliable.
+The current focus is a local-only game for desktop PC and TV play, including Steam Big Picture/SteamOS and controllers such as 8BitDo. Mobile and online play are deliberately out of scope for now; existing touch scaffolding is retained but will not drive near-term development. The target remains 60 FPS on the local hardware we test.
 
 ## Project documentation
 
