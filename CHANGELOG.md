@@ -1,5 +1,16 @@
 # Catico — Changelog
 
+## v0.14.0 – Explicit main menu and deliberate start
+
+- Replaced the implicit press-to-join opening flow with a navigable title menu: Start Adventure, Settings & Controls, and Exit Game.
+- The first controller button press now claims the controller for title-screen navigation only; D-pad/left stick and primary-button confirmation are required to select an option.
+- Added keyboard navigation on the title screen using Up/Down or W/S and Enter/Space.
+- Starting the adventure opens the existing personal cat/class menu; the player must still choose Drop into the world.
+- Added fullscreen and controller diagnostics shortcuts to Settings & Controls.
+- Updated README, game design, project status and asset cache-busters.
+- Validation: JavaScript syntax passed. Main-menu state transitions and controller interaction still require hands-on testing.
+
+
 ## v0.13.0 – Living regions and local co-op focus
 
 - Increased long-grass density and height, with selected grass tufts redrawn in front of nearby cats to create a wading-through-fields effect.
