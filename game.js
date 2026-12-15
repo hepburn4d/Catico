@@ -181,7 +181,7 @@
     const savedProfile=loadedProfiles?.players?.[index]||null;
     const p={id:nextPlayerId++,slot:index,label:"Player "+(index+1),x:Number.isFinite(savedProfile?.x)?savedProfile.x:0,y:Number.isFinite(savedProfile?.y)?savedProfile.y:0,
       vx:0,vy:0,faceX:1,faceY:0,r:15,speed:230,hp:Number.isFinite(savedProfile?.hp)?Math.max(1,Math.min(9,savedProfile.hp)):9,maxHp:9,attackTimer:.2,abilityTimer:0,
-      abilityFlash:0,hitTimer:0,source,gamepadIndex,colour:playerColours[index%playerColours.length],
+      abilityFlash:0,lastAbilityRadius:145,hitTimer:0,source,gamepadIndex,colour:playerColours[index%playerColours.length],
       joined,menuOpen:!joined,menuFocus:savedProfile?.characterSelected?2:0,characterSelected:!!savedProfile?.characterSelected,
       unlockedCats:Array.isArray(savedProfile?.unlockedCats)?savedProfile.unlockedCats.filter(id=>CAT_TYPES.some(c=>c.id===id)):["ginger-tabby"],
       unlockedClasses:Array.isArray(savedProfile?.unlockedClasses)?savedProfile.unlockedClasses.filter(id=>CLASS_TYPES.some(c=>c.id===id)):["sword-shield"],
@@ -425,7 +425,7 @@
         }else p.attackTimer=.12;
       }
       if(input.ability&&p.abilityTimer<=0){
-        p.abilityTimer=combat.cooldown*(1-.1*p.bondBonus);p.abilityFlash=.32;
+        p.abilityTimer=combat.cooldown*(1-.1*p.bondBonus);p.abilityFlash=.32;p.lastAbilityRadius=combat.abilityRadius;
         for(const e of enemies){if(e.hp>0&&Math.hypot(e.x-p.x,e.y-p.y)<combat.abilityRadius)damageEnemy(e,combat.abilityDamage*(1+.1*p.bondBonus));}
         showToast(p.label+" used "+combat.name+" power!");
       }
@@ -506,13 +506,13 @@
       ctx.fillStyle=p.hitTimer>0?"#ffffff":getCatType(p.selectedCatId).colour;ctx.fillRect(p.x-p.r,p.y-p.r,p.r*2,p.r*2);
       ctx.fillStyle="#604d43";ctx.fillRect(p.x-10,p.y-10,7,7);ctx.fillRect(p.x+4,p.y-10,7,7);
       ctx.fillStyle="#26362c";ctx.beginPath();ctx.moveTo(p.x+p.faceX*23,p.y+p.faceY*23);ctx.lineTo(p.x+p.faceX*9-p.faceY*6,p.y+p.faceY*9+p.faceX*6);ctx.lineTo(p.x+p.faceX*9+p.faceY*6,p.y+p.faceY*9-p.faceX*6);ctx.closePath();ctx.fill();
-      if(p.abilityFlash>0){ctx.strokeStyle="#fff0a6";ctx.lineWidth=5;ctx.beginPath();ctx.arc(p.x,p.y,145*(1-p.abilityFlash/.32),0,TAU);ctx.stroke();}
+      if(p.abilityFlash>0){ctx.strokeStyle="#fff0a6";ctx.lineWidth=5;ctx.beginPath();ctx.arc(p.x,p.y,p.lastAbilityRadius*(1-p.abilityFlash/.32),0,TAU);ctx.stroke();}
       ctx.fillStyle="#203b35";ctx.fillRect(p.x-20,p.y-32,40,5);ctx.fillStyle="#ef8c9b";ctx.fillRect(p.x-20,p.y-32,40*(p.hp/p.maxHp),5);
       ctx.fillStyle="#26362c";ctx.font="bold 12px system-ui";ctx.textAlign="center";ctx.fillText(p.label,p.x,p.y-40);
     }
     ctx.restore();
     // Personal HUDs stay anchored to each player's joining corner.
-    ctx.fillStyle="#142622dd";ctx.fillRect(w-174,62,162,42);ctx.fillStyle="#fff0d9";ctx.font="bold 12px system-ui";ctx.textAlign="left";ctx.fillText("Jar fragments: "+jarFragments,w-164,79);ctx.fillText("Cats rescued: "+rescuedCats.size,w-164,94);
+    const progressX=Math.max(12,(w-162)/2);ctx.fillStyle="#142622dd";ctx.fillRect(progressX,62,162,42);ctx.fillStyle="#fff0d9";ctx.font="bold 12px system-ui";ctx.textAlign="left";ctx.fillText("Jar fragments: "+jarFragments,progressX+10,79);ctx.fillText("Cats rescued: "+rescuedCats.size,progressX+10,94);
     const active=activePlayers();ctx.font="bold 12px system-ui";ctx.textAlign="left";
     active.forEach(p=>{
       const x=p.slot===1?w-158:12;
