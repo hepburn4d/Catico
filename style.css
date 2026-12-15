@@ -78,16 +78,16 @@ h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.05;margin:10px 0 14px}
 @media(max-width:680px){.player-menu{width:calc(50vw - 18px);padding:10px;max-height:42vh}.player-menu.corner-0{top:62px;left:8px}.player-menu.corner-1{top:62px;right:8px}.player-menu.corner-2{bottom:78px;left:8px}.player-menu h2{font-size:.9rem}.player-menu p{font-size:.68rem}.player-menu .menu-cat,.player-menu .menu-class,.player-menu .menu-drop{padding:8px;font-size:.72rem}.topbar{padding:9px 10px}.brand{font-size:.7rem}.brand span{font-size:.5rem}.top-actions{gap:5px}.top-actions button,.top-actions #fps,.save-status{padding:7px;font-size:.65rem}.back{font-size:.7rem}.helpbar{justify-content:flex-start;gap:6px 13px;font-size:.65rem;bottom:27px;padding-bottom:12px}.join-options{grid-template-columns:1fr}.diagnostics{top:60px}.build-version{right:8px;bottom:3px;font-size:.56rem}}
 @media(orientation:portrait){.helpbar{max-width:100%;line-height:1.4}}
 
-/* Clear late-join instructions for the second local player. */
-.join-hint{display:none;position:absolute;z-index:3;bottom:76px;left:50%;right:auto;top:auto;transform:translateX(-50%);width:min(310px,calc(100vw - 28px));padding:11px 13px;border:1px solid #f4c96b;border-radius:8px;background:#142622ed;box-shadow:0 8px 24px #07110f66;color:#fff0d9;pointer-events:auto}
-.join-hint.visible{display:block}
-.join-hint strong,.join-hint span{display:block}
-.join-hint button{margin-top:8px;padding:7px 10px;border:1px solid #f4c96b;border-radius:6px;background:#f4c96b;color:#203b35;font-weight:900;font-size:.72rem}
-.join-hint strong{margin-bottom:5px;color:#f4c96b;font-size:.78rem;letter-spacing:.06em}
-.join-hint span{font-size:.72rem;line-height:1.55;color:#e2e8d8}
-.join-hint kbd{display:inline-block;min-width:18px;padding:1px 4px;margin:0 1px;border:1px solid #819b80;border-radius:4px;background:#203b35;color:#fff0d9;text-align:center}
-@media(max-width:680px){.join-hint{bottom:70px;top:auto;left:50%;right:auto;transform:translateX(-50%);width:min(270px,calc(100vw - 16px));padding:8px 10px}.join-hint strong{font-size:.7rem}.join-hint span{font-size:.65rem}}
-
+/* Subtle late-join prompts sit in the unused player corners. */
+.join-corner-hint{display:none;position:absolute;z-index:3;max-width:230px;padding:9px 11px;border:1px solid #d8e2c344;border-radius:8px;background:#14262299;color:#e2e8d8;pointer-events:none;opacity:.78;backdrop-filter:blur(2px)}
+.join-corner-hint.visible{display:block}
+.join-corner-hint span,.join-corner-hint small{display:block}
+.join-corner-hint span{font-size:.72rem;font-weight:750;letter-spacing:.01em}
+.join-corner-hint small{margin-top:4px;color:#c7d3bd;font-size:.62rem;line-height:1.35}
+.join-corner-hint.corner-0{top:76px;left:14px}
+.join-corner-hint.corner-1{top:76px;right:14px}
+.join-corner-hint.corner-2{bottom:88px;left:14px}
+@media(max-width:680px){.join-corner-hint{max-width:175px;padding:7px 8px}.join-corner-hint span{font-size:.63rem}.join-corner-hint small{font-size:.55rem}.join-corner-hint.corner-0{top:62px;left:8px}.join-corner-hint.corner-1{top:62px;right:8px}.join-corner-hint.corner-2{bottom:78px;left:8px}}
 
 /* v0.8.0 HUD layout: keep the playfield clear and the build label above the lower vignette. */
 .topbar{
@@ -131,7 +131,7 @@ h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.05;margin:10px 0 14px}
 @media(pointer:fine){.topbar{bottom:160px}}
 @media(pointer:coarse){.topbar{bottom:218px}}
 
-/* v0.13.0: independent player menus fade after 20 seconds of inactivity. */
+/* v0.15.0: independent player menus fade after 10 seconds of inactivity. */
 .player-menu{opacity:1;transform:translateY(0) scale(1);transition:opacity .75s ease,transform .75s ease}
 .player-menu.idle-faded{opacity:0;transform:translateY(8px) scale(.98);pointer-events:none}
 
