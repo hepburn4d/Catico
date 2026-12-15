@@ -73,3 +73,12 @@ h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.05;margin:10px 0 14px}
 @media(pointer:coarse) and (orientation:portrait){#rotate-prompt{display:block;position:absolute;z-index:7;left:50%;top:12px;transform:translateX(-50%);width:max-content;max-width:90%;padding:8px 12px;border-radius:8px;background:#142622dd;color:#fff0d9;font-size:.72rem;text-align:center;pointer-events:none}}
 @media(max-width:680px){.player-menu{width:calc(50vw - 18px);padding:10px;max-height:42vh}.player-menu.corner-0{top:62px;left:8px}.player-menu.corner-1{top:62px;right:8px}.player-menu.corner-2{bottom:78px;left:8px}.player-menu h2{font-size:.9rem}.player-menu p{font-size:.68rem}.player-menu .menu-cat,.player-menu .menu-class,.player-menu .menu-drop{padding:8px;font-size:.72rem}.topbar{padding:9px 10px}.brand{font-size:.7rem}.brand span{font-size:.5rem}.top-actions{gap:5px}.top-actions button,.top-actions #fps,.save-status{padding:7px;font-size:.65rem}.back{font-size:.7rem}.helpbar{justify-content:flex-start;gap:6px 13px;font-size:.65rem;bottom:27px;padding-bottom:12px}.join-options{grid-template-columns:1fr}.diagnostics{top:60px}.build-version{right:8px;bottom:3px;font-size:.56rem}}
 @media(orientation:portrait){.helpbar{max-width:100%;line-height:1.4}}
+
+/* Clear late-join instructions for the second local player. */
+.join-hint{display:none;position:absolute;z-index:3;top:76px;right:14px;width:min(310px,calc(100vw - 28px));padding:11px 13px;border:1px solid #f4c96b;border-radius:8px;background:#142622ed;box-shadow:0 8px 24px #07110f66;color:#fff0d9;pointer-events:none}
+.join-hint.visible{display:block}
+.join-hint strong,.join-hint span{display:block}
+.join-hint strong{margin-bottom:5px;color:#f4c96b;font-size:.78rem;letter-spacing:.06em}
+.join-hint span{font-size:.72rem;line-height:1.55;color:#e2e8d8}
+.join-hint kbd{display:inline-block;min-width:18px;padding:1px 4px;margin:0 1px;border:1px solid #819b80;border-radius:4px;background:#203b35;color:#fff0d9;text-align:center}
+@media(max-width:680px){.join-hint{top:62px;right:8px;width:min(270px,calc(100vw - 16px));padding:8px 10px}.join-hint strong{font-size:.7rem}.join-hint span{font-size:.65rem}}
