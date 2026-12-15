@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.32.0";
+  const BUILD_VERSION = "0.33.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -189,8 +189,8 @@
   const camera = {x:WORLD_START.x,y:WORLD_START.y,zoom:1};
   const playerColours = ["#f38bb5","#f4c96b","#8fd7d0","#b69ae8"];
   const groundTextureAtlas = new Image();
-  groundTextureAtlas.onload=()=>{for(const chunk of chunks.values())for(const tile of chunk.terrain)tile.texture=makePixelTerrainTexture(tile.type,tile.tileX,tile.tileY);};
-  groundTextureAtlas.src="assets/catico-ground-texture-atlas.png?v=0.32.0";
+  groundTextureAtlas.onload=()=>{buildGroundTextureCache();for(const chunk of chunks.values())for(const tile of chunk.terrain)tile.texture=getPixelTerrainTexture(tile.type,tile.tileX,tile.tileY);};
+  groundTextureAtlas.src="assets/catico-ground-texture-atlas.png?v=0.33.0";
   const natureAtlasSprite = new Image();
   natureAtlasSprite.src = "assets/catico-nature-atlas-clean.png?v=0.31.0";
   const catSoldierSprite = new Image();
@@ -325,7 +325,7 @@
       const type=worldTerrainAt(tileX,tileY),x=left+tx*TILE_SIZE,y=top+ty*TILE_SIZE;
       const region=makeRegionProfile(tileX,tileY);
       const assets=makeTileAssets(type,tileX,tileY,region,false);
-      chunk.terrain.push({tileX,tileY,x,y,type,region,texture:makePixelTerrainTexture(type,tileX,tileY),assets});
+      chunk.terrain.push({tileX,tileY,x,y,type,region,texture:getPixelTerrainTexture(type,tileX,tileY),assets});
       // Tree trunks are solid; keep the canopy pass visual-only so cats can walk around the tree.
       for(const asset of assets){if(asset.type==="tree"){const scale=asset.size;chunk.obstacles.push({x:x+asset.x-4*scale,y:y+asset.y-2*scale,w:14*scale,h:43*scale,terrain:"tree-trunk"});}}
       if(type==="mountain")chunk.obstacles.push({x:x+7,y:y+7,w:TILE_SIZE-14,h:TILE_SIZE-14,terrain:"mountain"});
@@ -1068,61 +1068,36 @@
     grass:[0,0],meadow:[1,0],forest:[2,0],beach:[3,0],desert:[0,1],
     "rocky-shore":[1,1],cliff:[1,1],mountain:[1,1],tundra:[2,1],ice:[3,1],snow:[3,1]
   };
-  function makePixelTerrainTexture(type,tileX,tileY){
-    const palette=TERRAIN_TEXTURE_PALETTES[type];if(!palette)return null;
-    const texture=document.createElement("canvas");
-    const atlasReady=groundTextureAtlas.complete&&groundTextureAtlas.naturalWidth>0;
-    texture.width=atlasReady?64:32;texture.height=atlasReady?64:32;
-    const textureCtx=texture.getContext("2d");
-    if(atlasReady){
-      const cell=TERRAIN_ATLAS_CELLS[type]||[0,0];
-      // Each 4x4 tile block samples a different transformed part of its biome panel.
-      // The transform is seeded by block coordinates, so neighbouring tiles join cleanly
-      // within each block and the same area is rebuilt identically after streaming.
-      const blockX=Math.floor(tileX/4),blockY=Math.floor(tileY/4);
-      const localX=((tileX%4)+4)%4,localY=((tileY%4)+4)%4;
-      const rotation=Math.floor(seededValue(blockX,blockY,0x7421)*4);
-      const flipX=seededValue(blockX,blockY,0x7422)<.5;
-      const flipY=seededValue(blockX,blockY,0x7423)<.5;
-      let tx=flipX?3-localX:localX,ty=flipY?3-localY:localY;
-      let sourceX=tx,sourceY=ty;
-      if(rotation===1){sourceX=ty;sourceY=3-tx;}
-      else if(rotation===2){sourceX=3-tx;sourceY=3-ty;}
-      else if(rotation===3){sourceX=3-ty;sourceY=tx;}
-      const sx=cell[0]*256+sourceX*64,sy=cell[1]*256+sourceY*64;
-      textureCtx.save();textureCtx.translate(32,32);textureCtx.rotate(rotation*Math.PI/2);
-      textureCtx.scale(flipX?-1:1,flipY?-1:1);
-      textureCtx.imageSmoothingEnabled=false;
-      textureCtx.drawImage(groundTextureAtlas,sx,sy,64,64,-32,-32,64,64);
-      textureCtx.restore();
-      // Light seeded surface grain varies each tile without overpowering the painted texture.
-      textureCtx.save();textureCtx.globalAlpha=.12;
-      for(let i=0;i<10;i++){
-        const px=Math.floor(seededValue(tileX*13+i,tileY*17,0x7431)*64);
-        const py=Math.floor(seededValue(tileX*19,tileY*23+i,0x7432)*64);
-        const colour=palette[1+Math.floor(seededValue(tileX+i,tileY-i,0x7433)*(palette.length-1))];
-        textureCtx.fillStyle=colour;textureCtx.fillRect(px,py,1+Math.floor(seededValue(tileX+i,tileY+i,0x7434)*2),1);
+  const groundTextureCache=new Map();
+  function buildGroundTextureCache(){
+    if(!groundTextureAtlas.complete||!groundTextureAtlas.naturalWidth)return;
+    groundTextureCache.clear();
+    for(const [type,cell] of Object.entries(TERRAIN_ATLAS_CELLS)){
+      const panelKey=cell[0]+","+cell[1];
+      if(groundTextureCache.has(panelKey))continue;
+      const variants=[];
+      for(let sy=0;sy<4;sy++)for(let sx=0;sx<4;sx++){
+        const texture=document.createElement("canvas");texture.width=64;texture.height=64;
+        const textureCtx=texture.getContext("2d");
+        textureCtx.imageSmoothingEnabled=false;
+        textureCtx.drawImage(groundTextureAtlas,cell[0]*256+sx*64,cell[1]*256+sy*64,64,64,0,0,64,64);
+        variants.push(texture);
       }
-      textureCtx.restore();
-      return texture;
+      groundTextureCache.set(panelKey,variants);
     }
-    // Procedural fallback is retained for the brief period before the atlas image loads.
-    textureCtx.fillStyle=palette[0];textureCtx.fillRect(0,0,32,32);
-    for(let patch=0;patch<18;patch++){
-      const px=Math.floor(seededValue(tileX*37+patch,tileY*29,0x7301)*32);
-      const py=Math.floor(seededValue(tileX*41,tileY*31+patch,0x7302)*32);
-      const width=2+Math.floor(seededValue(tileX+patch,tileY,0x7303)*5);
-      const height=2+Math.floor(seededValue(tileX,tileY+patch,0x7304)*4);
-      const colour=palette[1+Math.floor(seededValue(tileX*11+patch,tileY*7,0x7305)*(palette.length-1))];
-      textureCtx.fillStyle=colour;textureCtx.fillRect(px,py,width,height);
-    }
-    for(let i=0;i<115;i++){
-      const px=Math.floor(seededValue(tileX*97+i,tileY*53,0x7311)*32);
-      const py=Math.floor(seededValue(tileX*61,tileY*89+i,0x7312)*32);
-      const colour=palette[1+Math.floor(seededValue(tileX+i,tileY-i,0x7313)*(palette.length-1))];
-      textureCtx.fillStyle=colour;textureCtx.fillRect(px,py,1,1);
-    }
-    return texture;
+  }
+  function getPixelTerrainTexture(type,tileX,tileY){
+    const cell=TERRAIN_ATLAS_CELLS[type];if(!cell||!groundTextureAtlas.complete||!groundTextureAtlas.naturalWidth)return null;
+    const variants=groundTextureCache.get(cell[0]+","+cell[1]);if(!variants)return null;
+    const blockX=Math.floor(tileX/4),blockY=Math.floor(tileY/4);
+    const localX=((tileX%4)+4)%4,localY=((tileY%4)+4)%4;
+    const rotation=Math.floor(seededValue(blockX,blockY,0x7421)*4);
+    const flipX=seededValue(blockX,blockY,0x7422)<.5,flipY=seededValue(blockX,blockY,0x7423)<.5;
+    let sx=flipX?3-localX:localX,sy=flipY?3-localY:localY;
+    if(rotation===1){const old=sx;sx=sy;sy=3-old;}
+    else if(rotation===2){sx=3-sx;sy=3-sy;}
+    else if(rotation===3){const old=sx;sx=3-sy;sy=old;}
+    return variants[sy*4+sx]||null;
   }
   function drawGroundTexture(tile,x,y){
     if(!tile.texture)return;
@@ -1486,7 +1461,7 @@
     if(!running)return;
     const dt=Math.min((time-lastTime)/1000||0,.04);lastTime=time;
     pollGamepads();
-    const viewRadius=Math.max(canvas.clientWidth,canvas.clientHeight)/(2*camera.zoom)+CHUNK_SIZE*.55;
+    const viewRadius=Math.max(canvas.clientWidth,canvas.clientHeight)/(2*camera.zoom)+CHUNK_SIZE*.25;
     ensureChunksAround(camera.x,camera.y,viewRadius);
     refreshActiveChunks(camera.x,camera.y,viewRadius);
     updatePlayerMenuIdle(dt);updatePlayers(dt);updateCamera(dt);updatePartyLocation();draw(time);
