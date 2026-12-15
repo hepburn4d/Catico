@@ -2,6 +2,12 @@
 
 All notable project changes are recorded here.
 
+## 2026-12-15 – Steam Deck and controller test targets
+
+- Added Steam Deck browser testing as an explicit target alongside desktop Steam Big Picture.
+- Added tests for the Deck's built-in controls and a USB-connected Xbox controller as a separate local player.
+- Added a requirement to validate actual browser-exposed Gamepad API mappings, Steam Input behaviour, controller assignment and measured frame rate on the target hardware.
+
 ## 2026-12-15 – Performance and display preferences
 
 - Set 60 FPS as the target for the desktop browser/Steam Big Picture experience, with performance measured during testing.
