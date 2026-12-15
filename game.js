@@ -342,9 +342,9 @@
   startButton.addEventListener("click",()=>{playFromMenu();start();});
   addPlayer2Button.addEventListener("click",togglePendingKeyboardP2);
   document.getElementById("pause").addEventListener("click",()=>{
-    const player=findPlayer("keyboard1")||activePlayers()[0];
-    if(player&&player.joined)openPlayerMenu(player);
-    else openPlayerMenu(player||null);
+    const first=findPlayer("keyboard1");
+    const player=(first&&first.joined)?first:(activePlayers()[0]||first);
+    openPlayerMenu(player||null);
   });
   document.getElementById("fullscreen").addEventListener("click",async()=>{
     try{if(!document.fullscreenElement)await document.getElementById("game-shell").requestFullscreen();else await document.exitFullscreen();}catch(e){showToast("Fullscreen is not available in this browser.");}
@@ -356,11 +356,12 @@
     keys.add(e.code);
     if(e.code==="F3"&&!e.repeat)toggleDiagnostics();
     if(e.code==="Enter"&&!e.repeat&&!welcome.classList.contains("hidden")){playFromMenu();start();}
-    if(e.code==="Escape"&&!e.repeat&&welcome.classList.contains("hidden")){
-      const player=findPlayer("keyboard1")||activePlayers()[0];
+    if(e.code==="Escape"&&!e.repeat){
+      const first=findPlayer("keyboard1");
+      const player=(first&&first.joined)?first:activePlayers()[0];
       if(player&&player.joined)openPlayerMenu(player);
     }
-    if(e.code==="Backspace"&&!e.repeat&&welcome.classList.contains("hidden")){
+    if(e.code==="Backspace"&&!e.repeat){
       const player=findPlayer("keyboard2");if(player&&player.joined)openPlayerMenu(player);
     }
     if(e.code==="Digit2"&&!e.repeat){
