@@ -4,16 +4,16 @@ _Last updated: 2026-12-15_
 
 ## Current phase: First playable game foundation
 
-The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The former endless, chunk-generated landscape has now been replaced by a fixed, authored cylindrical atlas. Build v0.12.0 adds repeatable seed-based field details, waving grass and wildflowers, and moving water highlights. Build v0.11.0 expanded the atlas by another factor of ten in each dimension, added Player 1's exit option, clearer menu focus and analogue-stick navigation. The family has confirmed that three controllers work together on a PC. Build v0.8.0 added collision-aware party spawning and a cleaner HUD. Build v0.7.0 added visible Ranger/Mage projectiles and join-order player corners with three non-overlapping keyboard layouts. Build v0.6.2 replaced the abrupt co-op tether with a smooth slowdown curve. Build v0.6.1 added late-join guidance. Build v0.6.0 added the first exploration/reward loop: jar fragments, rescued cats, personal cat/class unlocks and distinct corrupted animals.
+The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The former endless, chunk-generated landscape has now been replaced by a fixed, authored cylindrical atlas. Build v0.13.0 adds denser long grass with foreground occlusion, seeded trees/bushes/rocks/reeds and winding paths, softly blended regional palettes and vegetation density, plus 20-second idle menu fading. Build v0.12.0 added repeatable seed-based field details, waving grass and wildflowers, and moving water highlights. Build v0.11.0 expanded the atlas by another factor of ten in each dimension, added Player 1's exit option, clearer menu focus and analogue-stick navigation. The family has confirmed that three controllers work together on a PC. Build v0.8.0 added collision-aware party spawning and a cleaner HUD. Build v0.7.0 added visible Ranger/Mage projectiles and join-order player corners with three non-overlapping keyboard layouts. Build v0.6.2 replaced the abrupt co-op tether with a smooth slowdown curve. Build v0.6.1 added late-join guidance. Build v0.6.0 added the first exploration/reward loop: jar fragments, rescued cats, personal cat/class unlocks and distinct corrupted animals.
 
 ## Agreed direction
 
 - Browser-based three-quarter top-down cat adventure, with the final visual target being colourful pixel art.
 - **Prototype art is deliberately temporary:** player cats are pink blocks without a direction marker; trees/obstacles are green or neutral blocks; enemies are red blocks; ground is a flat grass colour; items use distinct simple shapes.
 - Keep rendering separate from simulation so placeholder blocks can later be replaced by cat sprites and environment art without rewriting gameplay.
-- Target 60 FPS on desktop and Steam Deck; measure each target separately. Use the full available viewport while preserving world/sprite proportions and crisp pixel rendering.
+- Target 60 FPS on desktop/TV local play; measure on actual hardware. Use the full available viewport while preserving world/sprite proportions and crisp pixel rendering.
 - Provide player-selectable graphics preferences, including Performance/Quality presets and controls for optional effects and reduced motion.
-- First target is a browser launched through Steam Big Picture/SteamOS, with one to three local players using controllers. Steam Deck is an explicit test device: test built-in controls and a USB-connected Xbox controller, as well as desktop PC controllers.
+- Current focus is local-only desktop/TV play through a browser or Steam Big Picture/SteamOS, with one to three local players using controllers. Mobile and online play are deferred and should not shape near-term implementation.
 - Solo play and a target of up to three local players.
 - Camera: smooth solo player-follow; co-op centroid framing, controlled zoom-out, a maximum separation tether and proximity bonus.
 - All player characters are cats. Start with a ginger tabby; unlock other cat types by rescuing cats.
@@ -24,7 +24,7 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - Each player can independently open a compact menu; their cat is picked up while other players continue. Camera tracks active players only.
 - Each player has nine hearts/lives and chooses their own difficulty. Easy: ten-second timeout. Hard: permanent character death and a named grave.
 - The first player establishes the shared world; guests advance it while earning eligible personal unlock progress.
-- First-pass touchscreen input is implemented for solo/local testing; remote joining/WebRTC remains a later phase, after desktop local co-op is reliable.
+- Existing touchscreen scaffolding is retained but mobile play is deferred. Online joining/WebRTC is out of scope for the current project phase.
 - Main story: a cat breaks an ancient jar, releasing an evil that possesses animals but not cats. Recover jar fragments, repair the jar and recapture the evil.
 - Current implementation is vanilla JavaScript and browser Canvas with no external runtime dependency; Phaser remains an option only if a concrete need emerges.
 
@@ -59,6 +59,9 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [x] Add visible Ranger arrow and Mage orb projectiles; ranged damage is applied on projectile impact.\n- [x] Place joining and returning players at collision-free positions near the active party, with spacing between cats and a camera snap for the first solo drop-in.\n- [x] Remove the player-facing direction marker and reposition the wordmark, status controls and build label for a clearer playfield.
 - [x] Add a visible build version and cache-busted game asset URLs.
 - [x] Add a persistent world seed and deterministic grass/flower placement with animated field sway and flowing water highlights.
+- [x] Expand deterministic world dressing with dense long grass, foreground grass occlusion, trees, bushes, rocks, reeds and winding paths.
+- [x] Add smoothly blended regional colour palettes and vegetation density derived from the persistent world seed.
+- [x] Fade inactive personal menus after 20 seconds and restore them on that player's next input.
 - [x] Fix and verify Player 1 WASD/arrow movement in a browser-like input test.
 - [ ] Tune movement feel, collision, camera and attack balance through hands-on testing.
 - [x] Confirm three simultaneous controllers working on a desktop PC.
@@ -75,7 +78,11 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [ ] Replace placeholders with final pixel art only after mechanics are validated.
 - [ ] Verify the root Catico build on GitHub Pages.
 
-## Latest update: Seeded living terrain (v0.12.0)
+## Latest update: Living regions and local co-op focus (v0.13.0)
+
+The world now uses its saved seed to create softly changing regional tones and vegetation density, denser long grass, trees, bushes, rocks, reeds and organic winding paths. Foreground grass is selectively redrawn over nearby cats to create the sensation of moving through long grass. Assets are deterministic from tile coordinates and the world seed, so streamed sectors rebuild consistently. Personal menus fade after 20 seconds without input; the owning player can wake their own menu with a controller or keyboard action. The project focus is now local-only desktop/TV play; mobile and online work are deferred. Source-level JavaScript syntax validation passed; visual layout, menu timing and performance need hands-on browser/controller testing.
+
+## Previous update: Seeded living terrain (v0.12.0)
 
 The expanded atlas now has a repeatable environmental-detail layer. A saved world seed controls the placement of grass tufts and occasional wildflowers across grassland and meadow tiles; the same tiles regenerate the same details when sectors unload and reload. The field details sway with a subtle travelling breeze, while ocean and river tiles receive animated moving highlights. Animation is visual only and does not alter collision, terrain or gameplay. The renderer draws these details directly with Canvas, so no external art assets or dependencies were added. Source-level JavaScript syntax validation passed; visual appearance and frame-rate impact still need hands-on browser testing.
 
