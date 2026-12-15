@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#172c2a">
   <meta name="description" content="Catico — a family-made cat adventure. Explore, fight and play together.">
   <title>Catico — A Cat Adventure</title>
-  <link rel="stylesheet" href="style.css?v=0.6.0">
+  <link rel="stylesheet" href="style.css?v=0.6.1">
 </head>
 <body>
   <main id="game-shell">
@@ -41,6 +41,11 @@
       </div>
     </section>
     <div id="player-menus" aria-live="polite"></div>
+    <aside id="join-hint" class="join-hint" aria-live="polite">
+      <strong>PLAYER 2 — JOIN IN</strong>
+      <span>Controller: press any button on a second controller.</span>
+      <span>Keyboard: press <kbd>2</kbd> · move <kbd>IJKL</kbd> · Paw Power <kbd>U</kbd>.</span>
+    </aside>
     <div id="touch-controls" aria-label="Touch controls">
       <div id="touch-stick" aria-label="Movement joystick"><div id="touch-knob"></div></div>
       <button id="touch-menu" type="button">MENU</button>
@@ -58,9 +63,9 @@
       <span><b>Menu</b> P1 Esc · P2 Backspace</span>
       <span><b>Diagnostics</b> F3</span>
     </footer>
-    <div id="build-version" class="build-version">Catico v0.6.0</div>
+    <div id="build-version" class="build-version">Catico v0.6.1</div>
     <div id="toast" role="status" aria-live="polite"></div>
   </main>
-  <script src="game.js?v=0.6.0"></script>
+  <script src="game.js?v=0.6.1"></script>
 </body>
 </html>
