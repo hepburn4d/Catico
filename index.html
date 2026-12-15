@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#172c2a">
   <meta name="description" content="Catico — a family-made cat adventure. Explore, fight and play together.">
   <title>Catico — A Cat Adventure</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=0.3.0">
 </head>
 <body>
   <main id="game-shell">
@@ -15,21 +15,27 @@
       <div class="brand">CAT<strong>ICO</strong> <span>THE CAT ADVENTURE</span></div>
       <div class="top-actions">
         <span id="fps">-- FPS</span>
-        <button id="diagnostics-toggle" type="button">Diagnostics <kbd>D</kbd></button>
+        <button id="pause" type="button">Pause <kbd>Esc</kbd></button>
+        <button id="diagnostics-toggle" type="button">Diagnostics <kbd>F3</kbd></button>
         <button id="fullscreen" type="button">Fullscreen</button>
       </div>
     </header>
     <section id="welcome" class="overlay">
       <div class="panel welcome-panel">
         <p class="eyebrow">A LITTLE WORLD OF BIG ADVENTURES</p>
-        <h1>Welcome to <span>Catico</span></h1>
-        <p>The world needs its heroes — and they're cats. Join in, explore the arena and see how the first Catico adventure feels. Find the red critters: your cat attacks automatically when they get close.</p>
+        <h1 id="menu-title">Welcome to Catico</h1>
+        <p id="menu-description">Choose your cat and head out into the wild. This first adventure starts with a ginger tabby and Sword &amp; Shield.</p>
+        <div class="character-card">
+          <div class="character-preview" aria-hidden="true"><span></span></div>
+          <div><strong>Ginger Tabby</strong><span>Starter cat · Sword &amp; Shield</span><small>Your first brave adventurer.</small></div>
+        </div>
         <div class="join-options">
-          <div><strong>Keyboard</strong><span>Press Enter to join</span></div>
+          <div><strong>Player 1</strong><span>WASD or arrow keys</span></div>
           <div><strong>Controller</strong><span>Press any button to join</span></div>
         </div>
-        <p class="small">Up to three local players. Each controller joins independently when someone presses a button.</p>
-        <button id="start" class="primary" type="button">Join with keyboard</button>
+        <button id="start" class="primary" type="button">Play</button>
+        <button id="add-player2" class="secondary" type="button">Add keyboard Player 2</button>
+        <p class="small">Player 2 is a keyboard testing option: IJKL to move, U for ability. Press 2 to add them during play.</p>
       </div>
     </section>
     <aside id="diagnostics" class="diagnostics hidden">
@@ -38,13 +44,14 @@
       <div id="player-list"></div>
     </aside>
     <footer class="helpbar">
-      <span><b>Move</b> WASD / arrows / left stick</span>
-      <span><b>Ability</b> Space / A</span>
-      <span><b>Join</b> Enter / any controller button</span>
-      <span><b>Diagnostics</b> D</span>
+      <span><b>P1</b> WASD / arrows · Space</span>
+      <span><b>P2</b> IJKL · U · add with 2</span>
+      <span><b>Menu</b> Esc / Pause · P2 Backspace</span>
+      <span><b>Diagnostics</b> F3</span>
     </footer>
+    <div id="build-version" class="build-version">Catico v0.3.0</div>
     <div id="toast" role="status" aria-live="polite"></div>
   </main>
-  <script src="game.js"></script>
+  <script src="game.js?v=0.3.0"></script>
 </body>
 </html>
