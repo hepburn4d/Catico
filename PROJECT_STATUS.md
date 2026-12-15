@@ -24,7 +24,7 @@ The repository contains the responsive Coming Soon landing page and design found
 - In their menu, players can equip personally unlocked classes and found weapons.
 - Each player has nine hearts/lives and chooses their own difficulty. Easy: ten-second timeout after all hearts are lost. Hard: permanent character death and a named grave.
 - The first player establishes the shared world. Guests advance that world while also earning eligible personal unlock progress that persists in their own profile/world.
-- Future remote joining should investigate WebRTC peer-to-peer data channels, with the host authoritative for the shared world. A shareable QR/copy-paste offer-and-answer exchange could avoid a matchmaking server for an early experiment; a short join code would normally require signalling infrastructure. STUN/TURN connectivity limitations are acknowledged.
+- Remote joining/WebRTC and shareable world invitations are future ideas only; defer implementation until local co-op is reliable.
 - Main story: a cat breaks an ancient jar, releasing an evil that possesses animals but not cats. Recover jar fragments, repair the jar and recapture the evil. New Game+ repeats the jar-breaking opening.
 - Phaser 3 remains the provisional technology recommendation.
 
@@ -59,11 +59,11 @@ Build a small browser game with:
 - a safe outdoor starting area selected from a small set of layouts/spawn points;
 - solo camera following the player;
 - smooth movement and collision;
-- touch, keyboard and gamepad input;
+- gamepad input with independent player assignment, plus keyboard support for solo testing;
 - one basic enemy and one automatic attack;
 - an initial two-button attack/ability interaction.
 
-Then add a second player to validate the defining co-op experience: average-position camera, controlled zoom-out, maximum player separation and a proximity-based party bonus. Follow with independent drop-in/drop-out menus and verify the camera follows only active players.
+First make one controller feel good, then add a second player to validate the defining co-op experience: average-position camera, controlled zoom-out, maximum player separation and a proximity-based party bonus. Expand to three players, then add independent drop-in/drop-out menus and verify the camera follows only active players. Mobile and remote multiplayer remain out of scope for this milestone.
 
 ## Known limitations
 
@@ -72,4 +72,4 @@ Then add a second player to validate the defining co-op experience: average-posi
 - No browser/device testing has been performed.
 - Phaser 3 is a provisional recommendation, not yet installed or verified.
 - No combat, character progression, camera logic, co-op, player menus, difficulty/lives or save features are implemented.
-- The 20-class target, cat roster, personality system, Murder Mode gameplay role, online invitation/connection design and story details are design concepts to be refined.
+- The 20-class target, cat roster, personality system, Murder Mode gameplay role, future mobile/online support and story details are design concepts to be refined.
