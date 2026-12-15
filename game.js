@@ -10,7 +10,11 @@
   const fpsEl = document.getElementById("fps");
   const toastEl = document.getElementById("toast");
   const TAU = Math.PI * 2;
-  const WORLD = { width: 1800, height: 1200 };
+  const CHUNK_SIZE = 640;
+  const worldSeed = Math.floor(Math.random() * 0x7fffffff);
+  const chunks = new Map();
+  const obstacles = [];
+  const enemies = [];
   const MAX_PLAYERS = 3;
   const keys = new Set();
   let running = false;
@@ -22,24 +26,51 @@
   let gamepadSnapshot = [];
   let nextPlayerId = 1;
 
-  const obstacles = [
-    {x:260,y:190,w:150,h:90},{x:610,y:120,w:90,h:190},{x:980,y:210,w:190,h:85},
-    {x:1390,y:150,w:110,h:160},{x:180,y:590,w:110,h:180},{x:520,y:760,w:210,h:90},
-    {x:900,y:600,w:100,h:210},{x:1260,y:780,w:180,h:100},{x:1510,y:560,w:100,h:180},
-    {x:760,y:980,w:150,h:70},{x:1100,y:1040,w:90,h:70}
-  ];
   const players = [];
-  const enemies = [
-    makeEnemy(520,390),makeEnemy(1050,470),makeEnemy(1430,900),
-    makeEnemy(360,940),makeEnemy(1160,300),makeEnemy(820,350)
-  ];
-  const camera = {x:WORLD.width/2,y:WORLD.height/2,zoom:1};
+  const camera = {x:0,y:0,zoom:1};
   const playerColours = ["#f38bb5","#f4c96b","#8fd7d0"];
 
   function makeEnemy(x,y){return {x,y,r:18,hp:3,maxHp:3,speed:56,attackTimer:0,flash:0};}
+  function seededRandom(seed){
+    let state=seed>>>0;
+    return ()=>{state=(state+0x6D2B79F5)|0;let t=state;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};
+  }
+  function chunkSeed(cx,cy){
+    let h=worldSeed|0;h=Math.imul(h^Math.imul(cx|0,0x45d9f3b),0x45d9f3b);h=Math.imul(h^Math.imul(cy|0,0x119de1f3),0x45d9f3b);return h|0;
+  }
+  function ensureChunk(cx,cy){
+    const key=cx+","+cy;if(chunks.has(key))return;
+    const random=seededRandom(chunkSeed(cx,cy));
+    const chunk={obstacles:[],enemies:[]};
+    const left=cx*CHUNK_SIZE,top=cy*CHUNK_SIZE;
+    const obstacleCount=3+Math.floor(random()*3);
+    for(let i=0;i<obstacleCount;i++){
+      const w=72+Math.floor(random()*92),h=64+Math.floor(random()*100);
+      const x=left+48+Math.floor(random()*(CHUNK_SIZE-w-96));
+      const y=top+48+Math.floor(random()*(CHUNK_SIZE-h-96));
+      if(Math.hypot(x+w/2,y+h/2)<390)continue;
+      const candidate={x,y,w,h};
+      if(chunk.obstacles.some(o=>x<o.x+o.w+28&&x+w+28>o.x&&y<o.y+o.h+28&&y+h+28>o.y))continue;
+      chunk.obstacles.push(candidate);obstacles.push(candidate);
+    }
+    const enemyCount=1+Math.floor(random()*2);
+    for(let i=0;i<enemyCount;i++){
+      const x=left+80+Math.floor(random()*(CHUNK_SIZE-160));
+      const y=top+80+Math.floor(random()*(CHUNK_SIZE-160));
+      if(Math.hypot(x,y)<520)continue;
+      if(chunk.obstacles.some(o=>circleRect(x,y,30,o)))continue;
+      const enemy=makeEnemy(x,y);chunk.enemies.push(enemy);enemies.push(enemy);
+    }
+    chunks.set(key,chunk);
+  }
+  function ensureChunksAround(x,y,radius){
+    const minX=Math.floor((x-radius)/CHUNK_SIZE),maxX=Math.floor((x+radius)/CHUNK_SIZE);
+    const minY=Math.floor((y-radius)/CHUNK_SIZE),maxY=Math.floor((y+radius)/CHUNK_SIZE);
+    for(let cy=minY;cy<=maxY;cy++)for(let cx=minX;cx<=maxX;cx++)ensureChunk(cx,cy);
+  }
   function makePlayer(source, gamepadIndex=null){
     const index=players.length;
-    const p={id:nextPlayerId++,label:"Player "+(index+1),x:WORLD.width/2+(index-1)*54,y:WORLD.height/2,
+    const p={id:nextPlayerId++,label:"Player "+(index+1),x:(index-1)*54,y:0,
       vx:0,vy:0,faceX:1,faceY:0,r:15,speed:230,hp:5,maxHp:5,attackTimer:.2,abilityTimer:0,
       abilityFlash:0,hitTimer:0,source,gamepadIndex,colour:playerColours[index],joined:true};
     players.push(p);
@@ -67,9 +98,9 @@
   }
   function collides(x,y,r){return obstacles.some(o=>circleRect(x,y,r,o));}
   function moveWithCollision(entity,dx,dy){
-    const nx=clamp(entity.x+dx,entity.r,WORLD.width-entity.r);
+    const nx=entity.x+dx;
     if(!collides(nx,entity.y,entity.r))entity.x=nx;
-    const ny=clamp(entity.y+dy,entity.r,WORLD.height-entity.r);
+    const ny=entity.y+dy;
     if(!collides(entity.x,ny,entity.r))entity.y=ny;
   }
   function activePlayers(){return players.filter(p=>p.joined);}
@@ -123,13 +154,14 @@
         for(const e of enemies){if(e.hp>0&&Math.hypot(e.x-p.x,e.y-p.y)<145){e.hp-=2;e.flash=.3;}}
         showToast(p.label+" used a paw-power burst!");
       }
-      if(p.hp<=0){p.hp=p.maxHp;p.x=WORLD.width/2;p.y=WORLD.height/2;showToast(p.label+" caught their breath and rejoined!");}
+      if(p.hp<=0){p.hp=p.maxHp;p.x=players[0]?.x??0;p.y=players[0]?.y??0;showToast(p.label+" caught their breath and rejoined!");}
     }
     for(const e of enemies){
       if(e.hp<=0)continue;
       e.flash=Math.max(0,e.flash-dt);e.attackTimer-=dt;
       const target=closestPlayer(e.x,e.y);if(!target)continue;
       const dx=target.x-e.x,dy=target.y-e.y,d=Math.hypot(dx,dy)||1;
+      if(d>900)continue;
       if(d>34){const step=e.speed*dt;const nx=e.x+dx/d*step,ny=e.y+dy/d*step;if(!collides(nx,e.y,e.r))e.x=nx;if(!collides(e.x,ny,e.r))e.y=ny;}
       if(d<39&&e.attackTimer<=0&&target.hitTimer<=0){target.hp--;target.hitTimer=.8;e.attackTimer=1.1;showToast(target.label+" was bonked!");}
     }
@@ -144,19 +176,19 @@
     const smooth=1-Math.pow(.001,dt);
     camera.x+=(cx-camera.x)*smooth;camera.y+=(cy-camera.y)*smooth;camera.zoom+=(targetZoom-camera.zoom)*smooth;
     const vw=canvas.clientWidth/camera.zoom,vh=canvas.clientHeight/camera.zoom;
-    camera.x=clamp(camera.x,vw/2,WORLD.width-vw/2);camera.y=clamp(camera.y,vh/2,WORLD.height-vh/2);
+    // The world has no outer edge: the camera follows the party freely.
   }
 
   function draw(){
     const w=canvas.clientWidth,h=canvas.clientHeight;
     ctx.clearRect(0,0,w,h);ctx.fillStyle="#83c66d";ctx.fillRect(0,0,w,h);
     const zoom=camera.zoom;ctx.save();ctx.translate(w/2,h/2);ctx.scale(zoom,zoom);ctx.translate(-camera.x,-camera.y);
-    ctx.fillStyle="#8dcc75";ctx.fillRect(0,0,WORLD.width,WORLD.height);
-    // Subtle ground grid makes movement and camera response easier to judge.
+    ctx.fillStyle="#8dcc75";
+    const left=Math.floor((camera.x-w/(2*zoom))/48)*48-48;
+    const right=camera.x+w/(2*zoom)+48,top=Math.floor((camera.y-h/(2*zoom))/48)*48-48,bottom=camera.y+h/(2*zoom)+48;
     ctx.strokeStyle="#6fb65e55";ctx.lineWidth=1;
-    for(let x=0;x<=WORLD.width;x+=48){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,WORLD.height);ctx.stroke();}
-    for(let y=0;y<=WORLD.height;y+=48){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(WORLD.width,y);ctx.stroke();}
-    ctx.strokeStyle="#d9e8a766";ctx.lineWidth=5;ctx.strokeRect(0,0,WORLD.width,WORLD.height);
+    for(let x=left;x<=right;x+=48){ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bottom);ctx.stroke();}
+    for(let y=top;y<=bottom;y+=48){ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();}
     for(const o of obstacles){
       ctx.fillStyle="#397c4c";ctx.fillRect(o.x,o.y,o.w,o.h);
       ctx.fillStyle="#58a45a";ctx.fillRect(o.x+7,o.y+7,o.w-14,o.h-14);
@@ -217,7 +249,10 @@
   function loop(time){
     if(!running)return;
     const dt=Math.min((time-lastTime)/1000||0,.04);lastTime=time;
-    pollGamepads();updatePlayers(dt);updateCamera(dt);draw();
+    pollGamepads();
+    const viewRadius=Math.max(canvas.clientWidth,canvas.clientHeight)/(2*camera.zoom)+CHUNK_SIZE;
+    ensureChunksAround(camera.x,camera.y,viewRadius);
+    updatePlayers(dt);updateCamera(dt);draw();
     fpsFrames++;fpsTimer+=dt;if(fpsTimer>=.5){fps=Math.round(fpsFrames/fpsTimer);fpsFrames=0;fpsTimer=0;fpsEl.textContent=fps+" FPS";}
     if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)toastEl.classList.remove("show");}
     requestAnimationFrame(loop);
