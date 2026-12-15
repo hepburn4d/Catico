@@ -10,7 +10,7 @@
 - Validation: JavaScript syntax and source-level checks; live browser/controller animation testing remains outstanding.
 
 
-## v0.22.0 — Save menu, exploration toggles and automatic combat modes
+## v0.21.0 — Save menu, exploration toggles and automatic combat modes
 
 - Replaced the wordy title screen with Continue (only when a character save exists), New Game and Exit Game.
 - Continue resumes the last saved character; New Game clears local world and player-profile saves for fresh testing.
