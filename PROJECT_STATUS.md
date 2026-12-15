@@ -1,10 +1,10 @@
-# Project Status
+# Catico — Project Status
 
 _Last updated: 2026-12-15_
 
-## Current phase: Placeholder-first mechanics prototype
+## Current phase: First playable game foundation
 
-The repository contains the responsive Coming Soon landing page plus a first playable mechanics sandbox in `prototype/`. The sandbox uses placeholder shapes and browser Canvas to test movement, collision, camera response, local input and basic combat. It is an early experiment and has not yet been tested on target hardware.
+The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas.
 
 ## Agreed direction
 
@@ -41,7 +41,7 @@ The repository contains the responsive Coming Soon landing page plus a first pla
 - [x] Agree placeholder-first development and separation of rendering from mechanics.
 - [x] Set 60 FPS as the target, full-viewport responsive presentation and configurable graphics preferences.
 - [ ] Confirm GitHub Pages deployment settings and verify the public page.
-- [x] Add a standalone browser mechanics sandbox at `prototype/` without disturbing the Coming Soon page.
+- [x] Move the playable Catico experience to the repository root and remove the separate prototype area.
 - [x] Implement placeholder arena, eight-direction keyboard/gamepad movement and obstacle collision.
 - [x] Implement controller press-to-join, independent gamepad assignment and diagnostics.
 - [x] Add solo-follow and early co-op centroid/zoom/tether camera behaviour for up to three players.
@@ -56,9 +56,9 @@ The repository contains the responsive Coming Soon landing page plus a first pla
 - [ ] Prototype nine-heart HUD, per-player difficulty, Easy timeout and Hard permadeath/grave.
 - [ ] Add character selection and local save support.
 - [ ] Replace placeholders with final pixel art only after mechanics are validated.
-- [ ] Publish first playable build on GitHub Pages.
+- [ ] Verify the root Catico build on GitHub Pages.
 
-## Next milestone: Hands-on sandbox testing
+## Next milestone: Hands-on Catico testing
 
 Use the prototype to answer four practical questions before expanding the game:
 
@@ -73,9 +73,9 @@ After feedback, tune movement, collision, attack balance and camera behaviour. O
 
 ## Known limitations
 
-- The main landing page remains a static Coming Soon page; the separate mechanics sandbox is playable but experimental.
+- Catico is the main playable site at the repository root; it is an early mechanics build.
 - GitHub Pages settings and public deployment have not been verified.
-- The prototype has not yet been manually tested in a browser, Steam Big Picture/SteamOS, Steam Deck or with a USB Xbox controller. Its displayed FPS is an in-game estimate, not a verified performance result.
+- The current Catico build has not yet been manually tested in a browser, Steam Big Picture/SteamOS, Steam Deck or with a USB Xbox controller. Its displayed FPS is an in-game estimate, not a verified performance result.
 - The sandbox currently uses browser Canvas with no external runtime dependency. Phaser 3 remains a provisional option for the fuller game and has not been installed or verified.
-- The sandbox has only basic prototype combat and camera/co-op logic. Character progression, player menus, difficulty/lives, save features and the full game systems are not implemented.
+- The current build has only basic combat and camera/co-op logic. Character progression, player menus, difficulty/lives, save features and the full game systems are not implemented.
 - The final cat roster, classes, personalities, story details and future mobile/online support remain design concepts to refine.
