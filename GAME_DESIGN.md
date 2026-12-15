@@ -83,7 +83,7 @@ This is a starting brainstorm, not a locked roster. Class balance, unlock condit
 
 Keep the controls deliberately simple:
 
-- **Movement:** virtual joystick on touch, left stick/D-pad on gamepad, WASD/arrow keys for keyboard Player 1 and IJKL for a second keyboard test player.
+- **Movement:** virtual joystick on touch, left stick/D-pad on gamepad, and keyboard layouts allocated in order of availability: WASD, IJKL, then TFGH. Keyboard layouts belong to input sources, not fixed player numbers, so a keyboard player can join after one or two controllers.
 - **Button 1:** changes/selects the current attack type or attack mode.
 - **Button 2:** changes/selects or activates an ability option.
 
@@ -96,9 +96,15 @@ Combat takes inspiration from the approachable automatic-attack loop of Vampire 
 - The character automatically attacks eligible enemies when they are in range and the attack is ready.
 - Class and equipped attack mode determine target selection, range, cadence, projectile/melee behaviour and effects.
 - Players focus on positioning, movement, choosing attack modes and managing abilities rather than repeatedly pressing an attack button.
-- Attacks must be visually readable, satisfying and understandable on a small screen.
+- Attacks must be visually readable, satisfying and understandable on a small screen. Ranged attacks should show a projectile travelling from the cat to its target, with damage applied on impact rather than immediately when the attack is selected.
 
 This is inspiration for the auto-attack mechanic only; the game, characters, art, progression and content are original.
+
+### Prototype implementation: ranged projectiles and local player joining
+
+The first ranged implementations are Ranger (a fast arrow) and Mage (a slower glowing orb). Their projectiles track the target while travelling and only apply damage when they arrive. Sword & Shield remains a direct close-range attack. These are placeholder visual effects and first-pass speeds, not final class art or balance.
+
+Local player corner slots are assigned in join order, regardless of whether a player joins by controller, keyboard or touch. Each player retains that corner when opening their independent menu. Keyboard layouts are allocated to the next available keyboard participant: WASD / Space / Escape, IJKL / U / Backspace, then TFGH / R / Y. This allows a keyboard player using WASD to join after two controllers without conflicting with another keyboard player.
 
 ## 7. Solo and co-op camera
 
