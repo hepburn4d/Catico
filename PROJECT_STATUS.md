@@ -119,7 +119,7 @@ After feedback, tune movement, collision, attack balance and camera behaviour. T
 
 - Added collectible jar fragments and stranded-cat rescues to deterministic world chunks. Pickups are automatically collected by proximity.
 - Persisted collected fragment IDs, rescued-cat records and total fragments in the world save.
-- Added four playable cat types, with rescued breeds unlocked in each participating active player's personal profile.
+- Added five playable cat types (Ginger Tabby plus four rescued breeds), unlocked in each participating active player's personal profile.
 - Added Sword & Shield, Ranger (3 fragments) and Mage (6 fragments), with different attack range, cadence, damage and Paw Power tuning.
 - Added three possessed-animal enemy variants: rabbit, fox and boar, with distinct speed/health/size and placeholder silhouettes.
 - Expanded each player's menu to cycle their personally unlocked cat and class. Cat choice changes placeholder colour.
