@@ -121,7 +121,7 @@
     if(index===undefined)index=players.length;
     const savedProfile=loadedProfiles?.players?.[index]||null;
     const p={id:nextPlayerId++,slot:index,label:"Player "+(index+1),x:Number.isFinite(savedProfile?.x)?savedProfile.x:0,y:Number.isFinite(savedProfile?.y)?savedProfile.y:0,
-      vx:0,vy:0,faceX:1,faceY:0,r:15,speed:230,hp:9,maxHp:9,attackTimer:.2,abilityTimer:0,
+      vx:0,vy:0,faceX:1,faceY:0,r:15,speed:230,hp:Number.isFinite(savedProfile?.hp)?Math.max(1,Math.min(9,savedProfile.hp)):9,maxHp:9,attackTimer:.2,abilityTimer:0,
       abilityFlash:0,hitTimer:0,source,gamepadIndex,colour:playerColours[index%playerColours.length],
       joined,menuOpen:!joined,menuFocus:savedProfile?.characterSelected?1:0,characterSelected:!!savedProfile?.characterSelected,
       hasSavedPosition:Number.isFinite(savedProfile?.x)&&Number.isFinite(savedProfile?.y),difficulty:savedProfile?.difficulty||"normal",
