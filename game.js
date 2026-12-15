@@ -128,7 +128,7 @@
     drop.textContent="Drop into the world";
     drop.addEventListener("click",()=>closePlayerMenu(player));
     panel.append(title,desc,hearts,cat,drop);
-    panel._catButton=cat;panel._dropButton=drop;panel._hearts=hearts;
+    panel._title=title;panel._catButton=cat;panel._dropButton=drop;panel._hearts=hearts;
     playerMenusEl.appendChild(panel);
     return panel;
   }
@@ -142,6 +142,7 @@
       let panel=Array.from(playerMenusEl.children).find(n=>Number(n.dataset.playerId)===p.id);
       if(!panel)panel=createPlayerMenu(p);
       panel.className="player-menu corner-"+Math.min(p.slot,2);
+      panel._title.textContent=p.label+" · Choose your cat";
       panel._hearts.textContent="Hearts: "+ "♥ ".repeat(p.hp)+"♡ ".repeat(Math.max(0,p.maxHp-p.hp));
       panel._catButton.classList.toggle("selected",p.characterSelected);
       panel._catButton.setAttribute("aria-pressed",String(p.characterSelected));
