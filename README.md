@@ -35,9 +35,9 @@ The root page is the live Catico game. This first playable build is intentionall
 - There is no fixed arena edge: keep walking and the camera follows into newly generated areas.
 - The opening area is kept clear so players can get moving before meeting enemies.
 
-The current build includes individual player menus with cat/class selection, a persistent exploration loop with collectible jar fragments and rescued cats, three combat classes, four playable cat types including the starter, three corrupted animal enemy variants, independent player profiles and world saves, keyboard/controller/touchscreen controls, and the existing local co-op camera and combat foundation. The build number is shown at the bottom of the screen.
+The current build includes individual player menus with cat/class selection, a persistent exploration loop with collectible jar fragments and rescued cats, three combat classes, five playable cat types including the starter, three corrupted animal enemy variants, independent player profiles and world saves, keyboard/controller/touchscreen controls, and the existing local co-op camera and combat foundation. The build number is shown at the bottom of the screen.
 
-This is an early playable foundation, not the full RPG yet. The world seed, discovered chunks and defeated enemy spawns now persist locally, but most world state and story progression are not yet implemented. Player profiles locally retain position, hearts and starter selection; cloud sync and cross-device progression are not implemented. The prototype roster currently includes Ginger Tabby plus unlockable Tuxedo, Calico, Black Cat and Siamese cats, and Sword & Shield, Ranger and Mage classes. Ranger unlocks after three jar fragments and Mage after six. This is an initial progression slice, not the full target roster of around 20 classes. Equipment, missions, bosses, the full lives/difficulty system, all 20 planned classes, cloud saves and online play are not implemented. The current implementation uses browser Canvas and has no external runtime dependencies. We can decide whether to move to Phaser or keep the lightweight custom renderer as the game grows.
+This is an early playable foundation, not the full RPG yet. The world seed, discovered chunks and defeated enemy spawns now persist locally, but most world state and story progression are not yet implemented. Player profiles locally retain position, hearts, unlocked cats/classes and selected cat/class; cloud sync and cross-device progression are not implemented. The prototype roster currently includes Ginger Tabby plus unlockable Tuxedo, Calico, Black Cat and Siamese cats, and Sword & Shield, Ranger and Mage classes. Ranger unlocks after three jar fragments and Mage after six. This is an initial progression slice, not the full target roster of around 20 classes. Equipment, missions, bosses, the full lives/difficulty system, all 20 planned classes, cloud saves and online play are not implemented. The current implementation uses browser Canvas and has no external runtime dependencies. We can decide whether to move to Phaser or keep the lightweight custom renderer as the game grows.
 
 ## The story we're building towards
 
@@ -109,3 +109,8 @@ On a phone or tablet with a touchscreen, choose **Join on this touchscreen**. Us
 - Added possessed rabbit, fox and boar enemies with different speed, size and health, plus distinct placeholder silhouettes.
 
 All artwork remains original placeholder geometry. Rescue and fragment spawn rates, unlock thresholds and class balance are first-pass tuning values.
+
+
+### Pack Bond co-op bonus
+
+When two or more active cats stay within 220 world units of an ally, they build a positive Pack Bond. At close range this gives up to 10% more attack/ability damage and up to 10% faster attack and ability recovery. A subtle ring and **PACK BOND** HUD label show when the bonus is active. There is no penalty for separating; the bonus simply fades away.
