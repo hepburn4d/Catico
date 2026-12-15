@@ -4,7 +4,7 @@ _Last updated: 2026-12-15_
 
 ## 1. High concept
 
-An original browser-based, top-down pixel-art action RPG about cats saving the world from an ancient evil accidentally released when a cat knocks a mysterious jar from a shelf.
+An original browser-based, three-quarter top-down pixel-art action RPG about cats saving the world from an ancient evil accidentally released when a cat knocks a mysterious jar from a shelf.
 
 Cats are immune to the evil's possession of animals. Players explore, rescue cats, unlock cat types and classes, recover scattered jar fragments, repair the jar and capture the evil. The tone should be adventurous, funny, warm and occasionally chaotic.
 
@@ -130,6 +130,15 @@ Being near teammates should make the group stronger and reward cooperation. Poss
 The bonus should encourage staying together without making brief exploration or repositioning feel like punishment. Exact radius, scaling and chosen bonuses are open for balancing.
 
 ## 8. Bosses, chaos and cat personalities
+
+### Expressive cat visuals and Murder Mode
+
+The visual perspective is a **slightly angled three-quarter top-down view**, rather than a directly overhead view. The camera should still make navigation and the surrounding world easy to read, while the character sprite is oriented so players can see the cat's face and expressions during normal play.
+
+Cats should have clearly visible eyes, ears, muzzle and tail. Their eyes should be capable of expressive animation. One deliberately dramatic visual state is **Murder Mode**: the pupils dilate until the eyes appear almost entirely black, potentially accompanied by a lowered head, focused posture or twitching tail. This is currently a visual/gameplay concept, not a confirmed combat mechanic. It may later become a temporary combat state, personality quirk or class ability; its trigger, duration and gameplay effects are undecided.
+
+The world, characters, enemies and interface should share a consistent, colourful pixel-art style. Prioritise readable silhouettes, expressive sprite animation and strong contrast at phone-sized resolutions. Idle details such as blinking, ear twitches and tail movement can bring cats to life without obscuring gameplay.
+
 
 Bosses should have memorable mechanics that play with feline instincts, not just larger health bars.
 
@@ -297,7 +306,8 @@ Local saves should preserve unlocked cat types, classes, character identities/pe
 
 ## 20. Art, audio and licensing
 
-- Establish a consistent original pixel-art style.
+- Establish a consistent original pixel-art style with a slightly angled three-quarter top-down perspective that keeps cat faces visible.
+- Give cats expressive faces and animated eyes, ears and tails; Murder Mode's fully dilated pupils are a visual concept whose gameplay role remains undecided.
 - Create original cat sprites, animations, environments, enemies, bosses and interface artwork.
 - Record third-party assets and licences in ASSET_CREDITS.md.
 - Use free/open-source tools and dependencies.
@@ -306,6 +316,8 @@ Local saves should preserve unlocked cat types, classes, character identities/pe
 ## 21. Open design questions
 
 - Final game title, world name, evil's identity and lore.
+- Exact camera angle, sprite orientation and how much of each cat's face is visible during movement.
+- Whether Murder Mode becomes a gameplay state, personality quirk or class ability, and what triggers/effects it has.
 - Exact cat roster, passive bonuses and rescue structure.
 - Which of the 20 classes make the first release and their unlock conditions.
 - Precise two-button interaction model.
