@@ -1,5 +1,15 @@
 # Catico — Changelog
 
+## v0.4.0 – Independent player corner menus
+
+- Replaced the shared centre-screen menu and global Pause button with independent per-player menus anchored around the screen edges.
+- Controller join opens that controller's menu; its own Gamepad menu/Start button toggles only that player, and its primary button navigates and confirms.
+- Keyboard Player 1 uses Escape and keyboard Player 2 uses Backspace to open only their own menu.
+- Added independent menu navigation, character selection and drop-in action for each player.
+- Cats visibly drop into the world from their menu corner; personal hearts HUDs stay anchored to each player's corner.
+- Updated controls and project documentation.
+
+
 All notable project changes are recorded here.
 
 ## v0.3.0 – Character menu, keyboard co-op and idle world
