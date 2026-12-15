@@ -2,6 +2,17 @@
 
 All notable project changes are recorded here.
 
+## v0.3.0 – Character menu, keyboard co-op and idle world
+
+- Added a visible Catico v0.3.0 build label and versioned asset URLs for easier build identification.
+- Added a starter Ginger Tabby / Sword & Shield character menu; Play drops the character into the world.
+- Added independent player pick-up and return: Player 1 uses Escape or Pause, and keyboard Player 2 uses Backspace. Other players remain in the world.
+- Added keyboard Player 2 for testing: press 2 to join, move with IJKL and use the ability with U. Player 1 uses WASD/arrows and Space.
+- Fixed keyboard input handling and moved diagnostics to F3 so D remains a movement key.
+- Enemies now wander slowly when no active player is close enough to pursue.
+- Updated README, project status and game design to reflect the new controls and behaviour.
+
+
 ## 2026-12-15 – Endless procedural world
 
 - Replaced the fixed rectangular test arena with a chunk-generated landscape that expands as the camera moves.
