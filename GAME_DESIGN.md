@@ -8,7 +8,7 @@ An original browser-based, three-quarter top-down pixel-art action RPG about cat
 
 Cats are immune to the evil's possession of animals. Players explore, rescue cats, unlock cat types and classes, recover scattered jar fragments, repair the jar and capture the evil. The tone should be adventurous, funny, warm and occasionally chaotic.
 
-The first target is a browser game launched through Steam Big Picture or SteamOS Gaming Mode, played on one computer with one to three local players using separate controllers. The **Steam Deck is an explicit target test device**, using both its built-in controls and an external USB Xbox controller. Also test a desktop PC with controllers. Design the architecture and presentation so mobile/tablet support and remote play can be added later without rebuilding the game.
+The first target is a browser game launched through Steam Big Picture or SteamOS Gaming Mode, played on one computer with one to four local players using separate controllers. The **Steam Deck is an explicit target test device**, using both its built-in controls and an external USB Xbox controller. Also test a desktop PC with controllers. Design the architecture and presentation so mobile/tablet support and remote play can be added later without rebuilding the game.
 
 ## 2. Design pillars
 
@@ -495,3 +495,8 @@ Starting the adventure creates Player 1 and opens the existing personal cat/clas
 - Keep the palette consistent: deep teal/blue-green surfaces, cream text, muted green secondary text, warm gold for primary actions and small accents, coral for warnings or active debug states.
 - Use cyan/mint as the interaction and selection colour. A selected menu item must not gain a gold outline or glow that competes with the gold panel/action trim.
 - God mode is a reversible toggle, available from the HUD button, keyboard G and controller Y. The HUD label and pressed state must always reflect the current mode.
+
+
+## Four-player screen layout and map (v0.19.0)
+
+Four local players occupy the four screen corners. The world map is fully revealed and sits at the top centre, with HUD controls centred beneath it. The fourth keyboard layout uses the numeric keypad.
