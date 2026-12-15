@@ -4,13 +4,13 @@
 
 The atlas is a fixed cylindrical 2D world, represented as an equirectangular map.
 
-- World size: 8,192 × 4,096 world units.
+- World size: 16,384 × 8,192 world units.
 - Tile size: 64 × 64 world units.
-- World-unit coordinates: X0000–X8191 (wraps east/west), Y0000–Y4095 (north to south). These are the exact coordinates displayed in-game.
+- World-unit coordinates: X00000–X16383 (wraps east/west), Y0000–Y8191 (north to south). These are the exact coordinates displayed in-game.
 - Sector size: 512 × 512 world units (8 × 8 tiles).
-- Sector coordinates: Q00-00 through Q15-07.
-- Sector X wraps from Q15 back to Q00. Sector Y does not wrap.
-- The current starting area is centred near world position X4096, Y2048, sector Q08-04.
+- Sector coordinates: Q00-00 through Q31-15.
+- Sector X wraps from Q31 back to Q00. Sector Y does not wrap.
+- The current starting area is centred near world position X8192, Y4096, sector Q16-08.
 
 ## Reporting a change
 
@@ -36,7 +36,9 @@ Permanent geography is authored in `world-map.js`. Its shapes use normalised coo
 For a tile-level change, convert its tile coordinate to the tile centre:
 - `worldX = (X + 0.5) * 64`
 - `worldY = (Y + 0.5) * 64`
-- `normalisedX = worldX / 8192`
-- `normalisedY = worldY / 4096`
+- `normalisedX = worldX / 16384`
+- `normalisedY = worldY / 8192`
+
+For v0.10.0 exploration testing, players can cross all terrain types. Enemies still treat water and mountains as obstacles and idle when local steering cannot find a clear step. This is temporary and will be revisited when traversal abilities and full pathfinding are designed.
 
 The atlas is currently a first-pass authored geography, not a geographically accurate Earth map. Coastlines, river drainage, climate transitions, mountain elevation and region content will be refined as we explore and playtest.
