@@ -87,7 +87,7 @@ Keep the controls deliberately simple:
 - **Button 1:** changes/selects the current attack type or attack mode.
 - **Button 2:** changes/selects or activates an ability option.
 
-The v0.22.0 action mapping is A jump, B focused single-target attack, Y multi-target Mob Burst and X class-specific special. For map testing, G toggles god mode (ignores water/mountain collision), as do controller Select/Back (standard Gamepad button 8) and the clickable HUD button. Holding keyboard B applies 5× movement speed. Menus and interactions should remain simple and accessible.
+The v0.20.0 action mapping is A jump, B focused single-target attack, Y multi-target Mob Burst and X class-specific special. For map testing, G toggles god mode (ignores water/mountain collision), as do controller Select/Back (standard Gamepad button 8) and the clickable HUD button. Holding keyboard B applies 5× movement speed. Menus and interactions should remain simple and accessible.
 
 ### Automatic combat
 
@@ -502,7 +502,7 @@ Starting the adventure creates Player 1 and opens the existing personal cat/clas
 Four local players occupy the four screen corners. The world map is fully revealed and sits at the top centre, with HUD controls centred beneath it. The fourth keyboard layout uses the numeric keypad.
 \n\n## 28. Four-button action combat (v0.20.0)\n\nThe controller face buttons now provide distinct, easy-to-learn actions while automatic class attacks continue in the background. **A** performs a short visual jump. **B** targets the nearest nearby enemy and delivers a high-damage focused strike to one target. **Y** performs a wider Mob Burst that can hit multiple enemies for modest damage. **X** activates a more powerful class-specific special: Sword & Shield uses Pawquake, Ranger fires a three-target volley, and Mage releases an Arcane Nova. Each action is edge-triggered; mob and special actions have cooldowns. These first-pass values and visuals are intended for family playtesting and balance feedback.\n\nWild enemy encounters are generated deterministically when land sectors are first loaded. Their stable IDs are saved on defeat, preserving the exploration reward loop across revisits. The controller Select/Back button is reserved for god mode so Y can remain a combat action; keyboard G and the clickable HUD toggle are unchanged.\n
  
-## 29. Save menu, proximity combat and exploration toggles (v0.22.0)
+## 29. Save menu, proximity combat and exploration toggles (v0.21.0)
 
 The title screen presents only Continue, New Game and Exit Game. Continue is visible only when a character profile has a valid saved position and resumes that character directly in the world. New Game clears local world and player-profile saves before reloading into a fresh test world. God mode is toggled by controller right bumper (Gamepad button 5); 5× exploration speed is toggled by right trigger (button 7). Keyboard G remains a god-mode toggle and keyboard B remains a hold-to-speed shortcut.
 
