@@ -1,5 +1,14 @@
 # Catico — Changelog
 
+## v0.27.0 — First sound effects and nature ambience
+
+- Added crisp synthesised clicks for interface buttons and menu navigation.
+- Added a short rising tone when a player jumps.
+- Added optional looping breeze/leaf-rustle ambience and occasional synthetic birdsong while adventuring.
+- Added a SOUND: ON/OFF control in the top bar; preference is remembered locally.
+- Generated all sounds with the browser Web Audio API; no external audio files, services or dependencies added.
+- Validation: JavaScript syntax and source-level integration checks passed; live browser playback, device audio and mix-level testing remain outstanding.
+
 ## v0.26.0 — Walk-behind trees and bushes
 
 - Added depth-aware vegetation rendering using the ground-level base of each tree or bush as its visual anchor.
