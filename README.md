@@ -4,9 +4,9 @@ A family-made, desktop-first browser-based cat adventure. The finished game is i
 
 ## Website and prototype status
 
-The current GitHub Pages entry point is [index.html](index.html), a responsive **Coming Soon** landing page. The playable game has not yet been implemented.
+The current GitHub Pages entry point is [index.html](index.html), a responsive **Coming Soon** landing page. A first mechanics sandbox is available at [prototype/](prototype/). It is an experiment, not the first full game build.
 
-Our first playable build will use deliberately simple placeholder graphics: pink blocks for cats, green blocks for trees and obstacles, red blocks for enemies, and a flat grass-coloured arena. We will focus on movement, collision, camera behaviour, controller support and combat mechanics before investing time in finished pixel art. The placeholder renderer will be kept separate from the game simulation so proper sprites can be added later without rewriting mechanics.
+The sandbox uses deliberately simple placeholder graphics: pink blocks for cats, green blocks for trees and obstacles, red blocks for enemies, and a flat grass-coloured arena. We will focus on movement, collision, camera behaviour, controller support and combat mechanics before investing time in finished pixel art. The placeholder renderer will be kept separate from the game simulation so proper sprites can be added later without rewriting mechanics.
 
 ## The story
 
