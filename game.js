@@ -99,7 +99,7 @@
     }else index=[0,1,2].find(slot=>!players.some(p=>p.slot===slot));
     if(index===undefined)index=players.length;
     const p={id:nextPlayerId++,slot:index,label:"Player "+(index+1),x:0,y:0,
-      vx:0,vy:0,faceX:1,faceY:0,r:15,speed:230,hp:5,maxHp:5,attackTimer:.2,abilityTimer:0,
+      vx:0,vy:0,faceX:1,faceY:0,r:15,speed:230,hp:9,maxHp:9,attackTimer:.2,abilityTimer:0,
       abilityFlash:0,hitTimer:0,source,gamepadIndex,colour:playerColours[index%playerColours.length],
       joined,menuOpen:!joined,menuFocus:0,characterSelected:false,dropTimer:0,dropFrom:null,
       menuPrevConfirm:false,menuPrevPause:false,menuPrevUp:false,menuPrevDown:false};
