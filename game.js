@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.7.0";
+  const BUILD_VERSION = "0.8.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -257,14 +257,12 @@
     if(!player||!player.menuOpen||!player.characterSelected)return;
     const others=activePlayers().filter(p=>p!==player);
     unlockClassesForPlayer(player,false);
-    player.menuOpen=false;player.joined=true;
-    if(others.length){
-      player.x=others.reduce((s,p)=>s+p.x,0)/others.length;
-      player.y=others.reduce((s,p)=>s+p.y,0)/others.length;
-    }else if(!player.hasSavedPosition){
-      player.x=camera.x;player.y=camera.y;
-    }
-    player.hasSavedPosition=false;
+    const anchorX=others.length?others.reduce((sum,p)=>sum+p.x,0)/others.length:(player.hasSavedPosition?player.x:camera.x);
+    const anchorY=others.length?others.reduce((sum,p)=>sum+p.y,0)/others.length:(player.hasSavedPosition?player.y:camera.y);
+    const spawn=findSafeSpawn(player,anchorX,anchorY,others);
+    player.x=spawn.x;player.y=spawn.y;player.vx=0;player.vy=0;
+    player.menuOpen=false;player.joined=true;player.hasSavedPosition=false;
+    if(!others.length){camera.x=player.x;camera.y=player.y;camera.zoom=1;}
     const w=canvas.clientWidth,h=canvas.clientHeight;
     player.dropFrom={x:player.slot===1?w-28:28,y:player.slot===2?h-90:88};
     player.dropTimer=.7;
@@ -386,6 +384,33 @@
     const dx=x-nx,dy=y-ny;return dx*dx+dy*dy<r*r;
   }
   function collides(x,y,r){return obstacles.some(o=>circleRect(x,y,r,o));}
+  function findSafeSpawn(player,anchorX,anchorY,others){
+    const loadRadius=CHUNK_SIZE*2;
+    ensureChunksAround(anchorX,anchorY,loadRadius);
+    refreshActiveChunks(anchorX,anchorY,loadRadius);
+    const isSafe=(x,y)=>!collides(x,y,player.r+5)
+      &&others.every(other=>Math.hypot(x-other.x,y-other.y)>=player.r+other.r+18)
+      &&!enemies.some(enemy=>enemy.hp>0&&Math.hypot(x-enemy.x,y-enemy.y)<player.r+enemy.r+28);
+    if(!others.length&&isSafe(anchorX,anchorY))return {x:anchorX,y:anchorY};
+    const preferred=player.slot===1?0:player.slot===2?Math.PI/2:Math.PI;
+    const radii=[56,80,104,128,160,192,224,256,300,360,420,480];
+    for(const radius of radii){
+      for(let i=0;i<24;i++){
+        const angle=preferred+i*(Math.PI*2/24);
+        const x=anchorX+Math.cos(angle)*radius,y=anchorY+Math.sin(angle)*radius;
+        if(isSafe(x,y))return {x,y};
+      }
+    }
+    // Very dense terrain is unlikely, but keep expanding rather than dropping a cat into an obstacle.
+    for(let radius=540;radius<=1200;radius+=80){
+      for(let i=0;i<32;i++){
+        const angle=preferred+i*(Math.PI*2/32);
+        const x=anchorX+Math.cos(angle)*radius,y=anchorY+Math.sin(angle)*radius;
+        if(isSafe(x,y))return {x,y};
+      }
+    }
+    return {x:anchorX+Math.cos(preferred)*1280,y:anchorY+Math.sin(preferred)*1280};
+  }
   function moveWithCollision(entity,dx,dy){
     const nx=entity.x+dx;
     if(!collides(nx,entity.y,entity.r))entity.x=nx;
@@ -566,7 +591,6 @@
       ctx.fillStyle="#315d42";ctx.beginPath();ctx.ellipse(p.x,p.y+17,18,7,0,0,TAU);ctx.fill();
       ctx.fillStyle=p.hitTimer>0?"#ffffff":getCatType(p.selectedCatId).colour;ctx.fillRect(p.x-p.r,p.y-p.r,p.r*2,p.r*2);
       ctx.fillStyle="#604d43";ctx.fillRect(p.x-10,p.y-10,7,7);ctx.fillRect(p.x+4,p.y-10,7,7);
-      ctx.fillStyle="#26362c";ctx.beginPath();ctx.moveTo(p.x+p.faceX*23,p.y+p.faceY*23);ctx.lineTo(p.x+p.faceX*9-p.faceY*6,p.y+p.faceY*9+p.faceX*6);ctx.lineTo(p.x+p.faceX*9+p.faceY*6,p.y+p.faceY*9-p.faceX*6);ctx.closePath();ctx.fill();
       if(p.abilityFlash>0){ctx.strokeStyle="#fff0a6";ctx.lineWidth=5;ctx.beginPath();ctx.arc(p.x,p.y,p.lastAbilityRadius*(1-p.abilityFlash/.32),0,TAU);ctx.stroke();}
       ctx.fillStyle="#203b35";ctx.fillRect(p.x-20,p.y-32,40,5);ctx.fillStyle="#ef8c9b";ctx.fillRect(p.x-20,p.y-32,40*(p.hp/p.maxHp),5);
       ctx.fillStyle="#26362c";ctx.font="bold 12px system-ui";ctx.textAlign="center";ctx.fillText(p.label,p.x,p.y-40);
@@ -587,8 +611,10 @@
     for(const p of active){
       if(p.dropTimer<=0||!p.dropFrom)continue;
       const t=1-p.dropTimer/.7,ease=1-Math.pow(1-t,3);
-      const x=p.dropFrom.x+(w/2-p.dropFrom.x)*ease;
-      const y=p.dropFrom.y+(h/2-p.dropFrom.y)*ease-24*Math.sin(t*Math.PI);
+      const targetX=w/2+(p.x-camera.x)*camera.zoom;
+      const targetY=h/2+(p.y-camera.y)*camera.zoom;
+      const x=p.dropFrom.x+(targetX-p.dropFrom.x)*ease;
+      const y=p.dropFrom.y+(targetY-p.dropFrom.y)*ease-24*Math.sin(t*Math.PI);
       ctx.fillStyle="#315d4288";ctx.beginPath();ctx.ellipse(x,y+18,18,7,0,0,TAU);ctx.fill();
       ctx.fillStyle=getCatType(p.selectedCatId).colour;ctx.fillRect(x-15,y-15,30,30);
       ctx.fillStyle="#604d43";ctx.fillRect(x-10,y-10,7,7);ctx.fillRect(x+4,y-10,7,7);
