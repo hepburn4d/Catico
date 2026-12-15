@@ -2,7 +2,7 @@
 
 **Catico** is a family-made browser game about cats saving the world. The long-term vision is a colourful three-quarter top-down pixel-art action RPG for solo play and local co-op with up to four players.
 
-The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.22.1**; its version is also shown at the bottom of the game screen. This patch fixes a render-loop error that stopped movement and controller input after the previous HUD update:
+The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.23.0**; its version is also shown at the bottom of the game screen. This build introduces the authored Pawhaven starting island, named sub-zones and an archipelago atlas while retaining the existing world scale:
 
 **https://hepburn4d.github.io/Catico/**
 
@@ -145,3 +145,9 @@ New and returning cats now spawn at a clear position near the active party. The 
 
 The placeholder direction arrow has been removed from cats. The top-left Catico wordmark is hidden during play; FPS, save status, diagnostics and fullscreen controls sit at the bottom-right. The build number is centred along the bottom edge and layered above the lower screen shading.
 \n\n## v0.20.0 — Enemies and four-button combat\n\n- Added deterministic wild enemy encounters to newly explored land sectors, alongside the authored encounters. Defeated wild enemies remain defeated in the local world save.\n- Added controller actions: **A** jumps, **B** focuses a single nearby enemy for a stronger hit, **Y** releases a lower-damage area burst, and **X** triggers a class-specific special.\n- Added visible jump, focused slash/target lock, expanding mob pulse, Ranger triple-shot, Mage Arcane Nova and Sword & Shield Pawquake effects.\n- Controller **Select/Back** (Gamepad button 8) now toggles god mode; keyboard G and the clickable HUD toggle remain unchanged.\n- Added matching keyboard action bindings for all four player layouts.\n- Validation: source-level checks of action mappings and deterministic encounter IDs passed. Live browser/controller testing remains outstanding.\n
+
+## Pawhaven and the archipelago
+
+The atlas remains **163,840 × 81,920 world units** (320 × 160 sectors) with east-west wraparound. Its geography is now authored as separated island groups rather than continuous polar ice shelves. Pawhaven Isle surrounds the original starting coordinate (X81920, Y40960) and contains named areas: Whiskerwick Village, Mushroomwood, Northwatch Hills, Sunwhisker Meadows, Lighthouse Headland and Pawprint Coast. The Old Lighthouse, Hollowroot Burrow, Shipwreck Cove and Gullrock Islet are recorded as authored landmark locations. Entering a named Pawhaven area displays its name.
+
+This is the first geography pass, not yet the complete sailing campaign. Other islands remain separated by ocean; ship ownership, sailing, village growth, dungeon interiors and airship travel are future implementation milestones. Existing player profiles are retained. If a saved position now falls in ocean, a river or impassable mountain terrain, that character safely returns to the Pawhaven starting point while retaining their unlocks.
