@@ -4,12 +4,12 @@ _Last updated: 2026-12-15_
 
 ## Current phase: First playable game foundation
 
-The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The fixed test arena has been replaced with an endless, chunk-generated landscape. Build v0.7.0 adds visible Ranger/Mage projectiles and join-order player corners with three non-overlapping keyboard layouts. Build v0.6.2 replaced the abrupt co-op tether with a smooth slowdown curve. Build v0.6.1 added late-join guidance. Build v0.6.0 added the first exploration/reward loop: jar fragments, rescued cats, personal cat/class unlocks and distinct corrupted animals.
+The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The fixed test arena has been replaced with an endless, chunk-generated landscape. Build v0.8.0 adds collision-aware party spawning and a cleaner HUD. Build v0.7.0 added visible Ranger/Mage projectiles and join-order player corners with three non-overlapping keyboard layouts. Build v0.6.2 replaced the abrupt co-op tether with a smooth slowdown curve. Build v0.6.1 added late-join guidance. Build v0.6.0 added the first exploration/reward loop: jar fragments, rescued cats, personal cat/class unlocks and distinct corrupted animals.
 
 ## Agreed direction
 
 - Browser-based three-quarter top-down cat adventure, with the final visual target being colourful pixel art.
-- **Prototype art is deliberately temporary:** player cats are pink blocks with a direction marker; trees/obstacles are green or neutral blocks; enemies are red blocks; ground is a flat grass colour; items use distinct simple shapes.
+- **Prototype art is deliberately temporary:** player cats are pink blocks without a direction marker; trees/obstacles are green or neutral blocks; enemies are red blocks; ground is a flat grass colour; items use distinct simple shapes.
 - Keep rendering separate from simulation so placeholder blocks can later be replaced by cat sprites and environment art without rewriting gameplay.
 - Target 60 FPS on desktop and Steam Deck; measure each target separately. Use the full available viewport while preserving world/sprite proportions and crisp pixel rendering.
 - Provide player-selectable graphics preferences, including Performance/Quality presets and controls for optional effects and reduced motion.
@@ -56,7 +56,7 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [x] Allow players to pick up their own character into the menu without pausing other players.
 - [x] Add up to three distinct keyboard layouts for local testing (WASD, IJKL and TFGH), assigned to the next available keyboard player.
 - [x] Assign player corner menus by join order, independent of keyboard/controller/touch input source.
-- [x] Add visible Ranger arrow and Mage orb projectiles; ranged damage is applied on projectile impact.
+- [x] Add visible Ranger arrow and Mage orb projectiles; ranged damage is applied on projectile impact.\n- [x] Place joining and returning players at collision-free positions near the active party, with spacing between cats and a camera snap for the first solo drop-in.\n- [x] Remove the player-facing direction marker and reposition the wordmark, status controls and build label for a clearer playfield.
 - [x] Add a visible build version and cache-busted game asset URLs.
 - [x] Fix and verify Player 1 WASD/arrow movement in a browser-like input test.
 - [ ] Tune movement feel, collision, camera and attack balance through hands-on testing.
@@ -152,3 +152,10 @@ After that, continue the exploration/rescue loop, test touch controls on a phone
 - Added three possessed-animal enemy variants: rabbit, fox and boar, with distinct speed/health/size and placeholder silhouettes.
 - Expanded each player's menu to cycle their personally unlocked cat and class. Cat choice changes placeholder colour.
 - Validation: JavaScript syntax and simulated save/load tests for fragments, rescued cat unlocks and persistent world state passed. Physical browser/controller/mobile testing remains outstanding.
+
+
+## Latest update: Safe party spawning and HUD layout (v0.8.0)
+
+Joining and returning players are now placed near the active party using a search for a safe position. The search loads nearby generated chunks and avoids obstacles, enemies and other active players. This prevents players from landing inside terrain or directly on top of a teammate. When the first player drops in, the camera snaps to that player's spawn position instead of panning from a stale camera origin. The drop animation ends at the player's actual screen position.
+
+The directional triangle has been removed from the placeholder cats. The top-left Catico wordmark is hidden; FPS, save status, diagnostics and fullscreen controls have moved to the bottom-right. The build label is centred along the bottom edge with a higher display layer so it remains visible above the lower screen shading.
