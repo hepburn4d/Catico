@@ -18,7 +18,10 @@ The repository contains the responsive Coming Soon landing page and design found
 - Movement plus two primary buttons; characters automatically attack eligible enemies. Buttons manage attack modes and ability options/activation.
 - Bosses may use playful cat-themed mechanics such as laser-pointer distraction and catnip effects.
 - Characters receive generated personalities with quirks discovered through play.
-- A compact party menu lets players select characters; Done drops them into the world. Opening the menu picks that player's cat up while the world continues running.
+- Each player can independently open a compact menu; their cat is picked up, while other players continue. Camera tracks only active players.
+- In their menu, players can equip personally unlocked classes and found weapons.
+- Each player has nine hearts/lives and chooses their own difficulty. Easy: ten-second timeout after all hearts are lost. Hard: permanent character death and a named grave.
+- The first player establishes the shared world. Guests advance that world while also earning eligible personal unlock progress that persists in their own profile/world.
 - Main story: a cat breaks an ancient jar, releasing an evil that possesses animals but not cats. Recover jar fragments, repair the jar and recapture the evil. New Game+ repeats the jar-breaking opening.
 - Phaser 3 remains the provisional technology recommendation.
 
@@ -30,6 +33,8 @@ The repository contains the responsive Coming Soon landing page and design found
 - [x] Add responsive Coming Soon landing page at `index.html`.
 - [x] Capture cat-based races, unlockable classes and jar campaign premise.
 - [x] Capture solo/co-op camera, party cohesion and menu/drop-in concepts.
+- [x] Capture independent player menus, shared-world ownership and portable personal progression.
+- [x] Capture nine-heart lives system and per-player Easy/Hard consequences.
 - [ ] Confirm GitHub Pages deployment settings and verify the public page.
 - [ ] Implement game shell and first playable outdoor area.
 - [ ] Implement solo movement, collision and following camera.
@@ -37,6 +42,9 @@ The repository contains the responsive Coming Soon landing page and design found
 - [ ] Prototype automatic attacks and the two-button combat interface.
 - [ ] Add second-player input and co-op camera/tether/cohesion.
 - [ ] Test on phone, tablet and PC with an 8BitDo controller.
+- [ ] Implement individual player menus, class/weapon loadouts and active-player camera tracking.
+- [ ] Design and implement host-owned world saves plus portable player profiles.
+- [ ] Prototype nine-heart HUD, per-player difficulty, Easy timeout and Hard permadeath/grave.
 - [ ] Add character selection and local save support.
 - [ ] Publish first playable build on GitHub Pages.
 
@@ -52,7 +60,7 @@ Build a small browser game with:
 - one basic enemy and one automatic attack;
 - an initial two-button attack/ability interaction.
 
-Then add a second player to validate the defining co-op experience: average-position camera, controlled zoom-out, maximum player separation and a proximity-based party bonus.
+Then add a second player to validate the defining co-op experience: average-position camera, controlled zoom-out, maximum player separation and a proximity-based party bonus. Follow with independent drop-in/drop-out menus and verify the camera follows only active players.
 
 ## Known limitations
 
@@ -60,5 +68,5 @@ Then add a second player to validate the defining co-op experience: average-posi
 - GitHub Pages settings and public deployment have not been verified.
 - No browser/device testing has been performed.
 - Phaser 3 is a provisional recommendation, not yet installed or verified.
-- No combat, character progression, camera logic, co-op or save features are implemented.
+- No combat, character progression, camera logic, co-op, player menus, difficulty/lives or save features are implemented.
 - The 20-class target, cat roster, personality system and story details are design concepts to be refined.
