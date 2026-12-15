@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.15.0";
+  const BUILD_VERSION = "0.16.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -112,6 +112,8 @@
   const players = [];
   const camera = {x:WORLD_START.x,y:WORLD_START.y,zoom:1};
   const playerColours = ["#f38bb5","#f4c96b","#8fd7d0"];
+  const catSoldierSprite = new Image();
+  catSoldierSprite.src = "assets/cat-soldier.svg?v=0.16.0";
 
   function makeEnemy(x,y,kind="possessed-rabbit"){const spec=kind==="possessed-fox"?{hp:2,speed:82,r:15}:kind==="possessed-boar"?{hp:6,speed:39,r:22}:{hp:3,speed:56,r:18};return {x:wrapX(x),y,kind,r:spec.r,hp:spec.hp,maxHp:spec.hp,speed:spec.speed,attackTimer:0,flash:0,wanderX:1,wanderY:0,wanderTimer:2,aiState:"wandering",idleTimer:0};}
   function wrapX(x){return ((x%WORLD_WIDTH)+WORLD_WIDTH)%WORLD_WIDTH;}
@@ -1020,8 +1022,17 @@
       if(p.dropTimer>0)continue;
       const px=nearestWorldX(p.x,camera.x);
       ctx.fillStyle="#315d42";ctx.beginPath();ctx.ellipse(px,p.y+17,18,7,0,0,TAU);ctx.fill();
-      ctx.fillStyle=p.hitTimer>0?"#ffffff":getCatType(p.selectedCatId).colour;ctx.fillRect(px-p.r,p.y-p.r,p.r*2,p.r*2);
-      ctx.fillStyle="#604d43";ctx.fillRect(px-10,p.y-10,7,7);ctx.fillRect(px+4,p.y-10,7,7);
+      if(catSoldierSprite.complete&&catSoldierSprite.naturalWidth>0){
+        const frame=Math.abs(p.faceX)>Math.abs(p.faceY)?2:(p.faceY<0?1:0);
+        ctx.save();
+        if(frame===2&&p.faceX<0){ctx.translate(px*2,0);ctx.scale(-1,1);}
+        if(p.hitTimer>0)ctx.globalAlpha=.72;
+        ctx.drawImage(catSoldierSprite,frame*64,0,64,64,px-24,p.y-30,48,48);
+        ctx.restore();
+      }else{
+        ctx.fillStyle=p.hitTimer>0?"#ffffff":getCatType(p.selectedCatId).colour;ctx.fillRect(px-p.r,p.y-p.r,p.r*2,p.r*2);
+        ctx.fillStyle="#604d43";ctx.fillRect(px-10,p.y-10,7,7);ctx.fillRect(px+4,p.y-10,7,7);
+      }
       if(p.abilityFlash>0){ctx.strokeStyle="#fff0a6";ctx.lineWidth=5;ctx.beginPath();ctx.arc(px,p.y,p.lastAbilityRadius*(1-p.abilityFlash/.32),0,TAU);ctx.stroke();}
       ctx.fillStyle="#203b35";ctx.fillRect(px-20,p.y-32,40,5);ctx.fillStyle="#ef8c9b";ctx.fillRect(px-20,p.y-32,40*(p.hp/p.maxHp),5);
       ctx.fillStyle="#26362c";ctx.font="bold 12px system-ui";ctx.textAlign="center";ctx.fillText(p.label,px,p.y-40);
