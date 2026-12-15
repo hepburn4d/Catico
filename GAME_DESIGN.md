@@ -1,4 +1,4 @@
-# Game Design – The Cat Adventure (working title)
+# Catico — Game Design
 
 _Last updated: 2026-12-15_
 
@@ -276,11 +276,11 @@ Random starting placement must be fair: spawn players together in a safe, naviga
 7. Recover jar fragments, defeat bosses and open new regions.
 8. Grow stronger and progress towards repairing the jar and recapturing the evil.
 
-## 16. First playable slice: placeholder-first prototype
+## 16. First playable slice: placeholder-first foundation
 
 The first implementation is a **mechanics prototype**, not an art-production milestone. Use simple coloured geometry and debug visuals until movement, collision, camera behaviour and the combat loop feel right. Do not spend time commissioning or polishing character/environment art yet.
 
-- A Phaser-powered browser game shell that runs as a static site and can be launched through Steam Big Picture.
+- A browser game shell that runs as a static site and can be launched through Steam Big Picture. The first implementation uses browser Canvas with no external runtime dependencies; Phaser remains an option to evaluate later.
 - One player represented by a pink square/rounded rectangle, standing in for the ginger tabby. Add a small directional marker so facing and movement are easy to read.
 - Trees, rocks and other solid obstacles represented by simple green or neutral-coloured blocks with clearly defined collision bounds.
 - A flat grass-coloured ground, optionally with a subtle grid or tile pattern to help judge movement.
@@ -294,11 +294,11 @@ The first implementation is a **mechanics prototype**, not an art-production mil
 
 First make one controller feel good. Then add a second player and validate the co-op centroid camera, zoom limit, player tether and cohesion feedback. Expand to three players after the two-player experience is stable. Add complex menus, progression and save systems later.
 
-The first slice is successful when a player can join, move naturally around obstacles, understand collision and camera response, and see a basic automatic attack work reliably. The prototype should aim to sustain 60 FPS on the target desktop setup; record frame-time performance during testing. The placeholder visuals must make positions, facing, collision and attack ranges obvious; visual beauty is not a success criterion at this stage.
+The first slice is successful when a player can join, move naturally around obstacles, understand collision and camera response, and see a basic automatic attack work reliably. The game should aim to sustain 60 FPS on the target desktop setup; record frame-time performance during testing. The placeholder visuals must make positions, facing, collision and attack ranges obvious; visual beauty is not a success criterion at this stage.
 
 ## 17. Technical direction
 
-Provisional recommendation: Phaser 3 with JavaScript and browser-native APIs, hosted as static files on GitHub Pages. The first target is desktop browser play with local gamepads; keep input adapters platform-neutral for later touch and remote play.
+Current implementation: vanilla JavaScript and browser Canvas with browser-native APIs, hosted as static files on GitHub Pages. Phaser 3 remains an option to evaluate if its scene, animation or asset-management features become valuable; do not add it without a concrete benefit. The first target is desktop browser play with local gamepads; keep input adapters platform-neutral for later touch and remote play.
 
 Keep the simulation independent from how things are drawn. A cat should be a player entity with position, movement, collision and combat state; the placeholder renderer should simply draw that entity as a pink block. Later, a sprite renderer can draw an animated cat from the same state without changing the movement or combat rules.
 
