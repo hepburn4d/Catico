@@ -238,3 +238,23 @@ button:focus-visible{
 #toast{border:2px solid var(--line);border-radius:2px;background:#14272bf2;color:var(--ink);box-shadow:3px 3px 0 var(--shadow)}
 .join-corner-hint{border-radius:2px;background:#14272bdc;border-color:#527078}
 .build-version{border-radius:2px}
+
+
+/* v0.18.0 — keep chosen items distinct from the warm gold panel/action trim. */
+.player-menu .menu-cat.selected,
+.player-menu .menu-class.selected{
+  border:2px solid var(--focus)!important;
+  background:#244e50!important;
+  color:#f4f0df!important;
+  box-shadow:inset 0 0 0 1px #76e3d244,2px 2px 0 var(--shadow)!important;
+}
+.player-menu button.menu-focused,
+.title-option.menu-focused{
+  outline:2px solid var(--focus);
+  outline-offset:3px;
+  box-shadow:0 0 0 1px var(--deep),0 0 0 4px #76e3d266,3px 3px 0 var(--shadow)!important;
+}
+.player-menu .menu-cat.selected.menu-focused,
+.player-menu .menu-class.selected.menu-focused{
+  background:#2c6260!important;
+}
