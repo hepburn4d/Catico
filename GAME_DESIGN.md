@@ -294,7 +294,7 @@ The first implementation is a **mechanics prototype**, not an art-production mil
 
 First make one controller feel good. Then add a second player and validate the co-op centroid camera, zoom limit, player tether and cohesion feedback. Expand to three players after the two-player experience is stable. Add complex menus, progression and save systems later.
 
-The first slice is successful when a player can join, move naturally around obstacles, understand collision and camera response, and see a basic automatic attack work reliably. The placeholder visuals must make positions, facing, collision and attack ranges obvious; visual beauty is not a success criterion at this stage.
+The first slice is successful when a player can join, move naturally around obstacles, understand collision and camera response, and see a basic automatic attack work reliably. The prototype should aim to sustain 60 FPS on the target desktop setup; record frame-time performance during testing. The placeholder visuals must make positions, facing, collision and attack ranges obvious; visual beauty is not a success criterion at this stage.
 
 ## 17. Technical direction
 
@@ -318,6 +318,17 @@ Keep clear boundaries between:
 
 Expose useful prototype values such as movement speed, acceleration, collision size, camera smoothing, zoom limits, tether distance, attack range and cooldown as easy-to-tune configuration values rather than burying them in rendering code. Add simple on-screen diagnostics for position, velocity, active controllers and relevant collision/attack state where helpful.
 
+### Performance, display and graphics preferences
+
+- Target a stable **60 frames per second** on the intended desktop PC/browser/Steam Big Picture setup. Treat this as a measured performance goal, not a guarantee for every device.
+- Keep simulation timing predictable (prefer a fixed or otherwise stable update step) and separate game-state updates from rendering where appropriate. Avoid unnecessary per-frame allocations and expensive visual effects.
+- Use the full available game viewport and adapt the camera/world view to the current window size and aspect ratio. Do not stretch the game world or sprites to fill the screen; preserve proportions and keep important HUD elements inside safe screen margins.
+- Support browser full-screen presentation when requested by the player, while respecting browser user-gesture requirements and providing a clear way to exit.
+- Keep pixel-art rendering crisp. Prefer integer scaling when practical; when the available screen dimensions require fractional scaling, preserve aspect ratio and avoid smoothing/blurring pixel textures where possible. Camera zoom and co-op framing must work with this scaling approach.
+- Provide graphics preferences rather than assuming every player wants the same visual quality. Start with simple **Performance** and **Quality** presets, then offer individual toggles where useful.
+- Candidate options include particles/effect density, shadows, screen shake, extra lighting/glow and other decorative effects. Core gameplay cues must remain visible at every setting.
+- Include a reduced-motion option and ensure visual settings do not change gameplay balance or hide critical information. Save preferences locally per browser/profile where appropriate.
+
 Use browser storage for local saves when progression is introduced. Keep dependencies free/open-source, document their licences and avoid paid services. Confirm the Phaser version and dependency/licence details when implementation begins.
 
 ## 18. Accessibility and usability
@@ -326,6 +337,7 @@ Use browser storage for local saves when progression is introduced. Keep depende
 - Readable text and simple menus.
 - Avoid relying on colour alone.
 - Smooth camera movement and configurable visual intensity where practical.
+- Target 60 FPS on the desktop setup, use the full viewport without distorting the world, and provide performance/quality graphics preferences plus reduced-motion controls.
 - Personality and boss disruptions should be brief, telegraphed and recoverable.
 - Support solo play and do not require a second player to progress.
 - Test the intended Steam Big Picture + browser launch path with multiple controllers, including 8BitDo models.
