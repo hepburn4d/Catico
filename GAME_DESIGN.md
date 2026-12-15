@@ -2,7 +2,7 @@
 
 _Last updated: 2026-12-15_
 
-## 36. Audio foundation
+## 41. Ground texture atlas\n\nThe ground atlas at `assets/catico-ground-texture-atlas.png` contains eight terrain panels mapped to grass, meadow, forest floor, beach, desert, rocky ground, tundra and snow. Rocky shore, cliff and mountain share the rocky panel; ice uses snow. Each biome is sampled as 64-pixel source cells arranged into seeded 4×4 blocks with deterministic rotation and mirroring. A small seeded grain overlay adds tile-level variation. The block transform preserves coherent neighbouring source cells, and coordinate-based seeding keeps streamed terrain stable. The previous procedural texture generator remains as an image-loading fallback.\n\n## 36. Audio foundation
 
 The initial sound layer uses original browser-generated audio rather than external files: short interface clicks, a soft upward jump tone, and an optional nature ambience built from filtered wind/rustle noise with occasional birdsong. A persistent in-game sound toggle controls all audio. Future sound design can replace or extend these prototypes with authored effects and regional ambience.
 
