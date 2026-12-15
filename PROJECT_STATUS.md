@@ -4,7 +4,7 @@ _Last updated: 2026-12-15_
 
 ## Current phase: First playable game foundation
 
-The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The fixed test arena has been replaced with an endless, chunk-generated landscape. Build v0.3.0 adds a starter character menu, independent player pick-up/return, a second keyboard player and idle enemy wandering.
+The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The fixed test arena has been replaced with an endless, chunk-generated landscape. Build v0.4.0 adds a starter character menu, independent player pick-up/return, a second keyboard player and idle enemy wandering.
 
 ## Agreed direction
 
@@ -65,7 +65,7 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 
 ## Next milestone: Validate the new menu and local co-op controls
 
-Open the character menu, press Play, move Player 1 with WASD, add Player 2 with 2 and move them with IJKL. Pick up one player with Escape/Pause or Backspace and confirm the other can continue. Pick up everyone and watch enemies amble around. Also confirm the build label at the bottom says v0.3.0.
+Open the character menu, press Play, move Player 1 with WASD, add Player 2 with 2 and move them with IJKL. Pick up one player with Escape/Pause or Backspace and confirm the other can continue. Pick up everyone and watch enemies amble around. Also confirm the build label at the bottom says v0.4.0.
 
 Use Catico to answer these practical questions before expanding the game:
 
@@ -87,3 +87,13 @@ After feedback, tune movement, collision, attack balance and camera behaviour. T
 - The current game uses browser Canvas with no external runtime dependency. Procedural chunks are generated for the current session only; world persistence and save/load are not implemented. Phaser 3 remains a provisional option for the fuller game and has not been installed or verified.
 - The current build has only a starter character menu and basic combat/camera/co-op logic. Full character/class selection, loadouts, difficulty/lives, save features and the wider RPG systems are not implemented.
 - The final cat roster, classes, personalities, story details and future mobile/online support remain design concepts to refine.
+
+
+### v0.4.0 — Independent corner menus
+
+- Replaced the single shared pause overlay with separate per-player corner menus.
+- Controllers join into their own menu; Gamepad button 9 toggles only that controller's menu and button 0 confirms menu choices.
+- Keyboard Player 1 uses Escape / WASD and Space; keyboard Player 2 uses Backspace / IJKL and U.
+- Added corner-anchored personal HUDs and hearts; cats animate into the world from their menu corner.
+- Removed the global Pause button to avoid pausing the wrong player.
+- Validation: JavaScript syntax and interaction simulation to be completed for this build; real browser/controller testing remains outstanding.
