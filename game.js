@@ -374,7 +374,7 @@
       player.menuPrevSpeed=!!gp?.buttons[7]?.pressed;
     }
     camera.x=player.x;camera.y=player.y;
-    welcome.classList.add("hidden");godModeButton.hidden=false;
+    welcome.classList.add("hidden");document.getElementById("game-shell").classList.remove("title-screen");godModeButton.hidden=false;
     ensureChunksAround(player.x,player.y,CHUNK_SIZE*2);refreshActiveChunks(player.x,player.y,CHUNK_SIZE*2);
     updateJoinHint();renderPlayerMenus();start();showToast("Welcome back!");
   }
@@ -392,7 +392,7 @@
         player.menuPrevUp=!!gp?.buttons[12]?.pressed||(gp?.axes[1]||0)<-.55;
         player.menuPrevDown=!!gp?.buttons[13]?.pressed||(gp?.axes[1]||0)>.55;
       }
-      welcome.classList.add("hidden");
+      welcome.classList.add("hidden");document.getElementById("game-shell").classList.remove("title-screen");
       godModeButton.hidden=false;
       updateJoinHint();
       renderPlayerMenus();
