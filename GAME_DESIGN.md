@@ -143,7 +143,7 @@ The visual perspective is a **slightly angled three-quarter top-down view**, rat
 
 Cats should have clearly visible eyes, ears, muzzle and tail. Their eyes should be capable of expressive animation. One deliberately dramatic visual state is **Murder Mode**: the pupils dilate until the eyes appear almost entirely black, potentially accompanied by a lowered head, focused posture or twitching tail. This is currently a visual/gameplay concept, not a confirmed combat mechanic. It may later become a temporary combat state, personality quirk or class ability; its trigger, duration and gameplay effects are undecided.
 
-The world, characters, enemies and interface should share a consistent, colourful pixel-art style. Prioritise readable silhouettes, expressive sprite animation and strong contrast at phone-sized resolutions. Idle details such as blinking, ear twitches and tail movement can bring cats to life without obscuring gameplay.
+The world, characters, enemies and interface should share a consistent, colourful pixel-art style. The first player sprite is a grey tabby soldier with silver armour, gold trim, a red scarf-cape, sword and paw-emblem shield. It currently has front, back and side-facing views; left-facing movement mirrors the side view. Prioritise readable silhouettes, expressive sprite animation and strong contrast. Idle details such as blinking, ear twitches and tail movement can bring cats to life without obscuring gameplay.
 
 Bosses should have memorable mechanics that play with feline instincts, not just larger health bars.
 
