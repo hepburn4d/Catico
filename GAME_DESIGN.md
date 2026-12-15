@@ -416,3 +416,8 @@ Rescuing a cat unlocks its type in the personal profiles of the active local par
 Jar fragments provide the first class unlock path: Sword & Shield is the starter, Ranger unlocks at three fragments, and Mage at six. Unlocks are recorded per player profile. Sword & Shield is a balanced close-range class, Ranger has longer auto-attack reach and a wider/less damaging Paw Power burst, and Mage attacks more slowly but deals greater damage. These are deliberately provisional balance values.
 
 Corrupted animals now include possessed rabbits, foxes and boars. Their first-pass differences are speed, health and collision size, with distinct placeholder silhouettes. This is a mechanics foundation; final art, deeper AI, enemy attacks and region-specific encounters remain future work.
+
+
+### Pack Bond first implementation (v0.6.0)
+
+When two or more active party members are within 220 world units of an ally, each gains a proximity-scaled Pack Bond. At maximum closeness it grants up to 10% additional attack/ability damage and up to 10% faster attack and ability recovery. A subtle ring around the cat and a PACK BOND HUD label provide feedback. The effect fades smoothly with distance and never slows, weakens or otherwise penalises separated players. Combined abilities and additional proximity effects remain future work.
