@@ -409,7 +409,7 @@
       titlePrevUp=!!joiningPad.buttons[12]?.pressed||(joiningPad.axes[1]||0)<-.55;
       titlePrevDown=!!joiningPad.buttons[13]?.pressed||(joiningPad.axes[1]||0)>.55;
       titlePrevBack=!!joiningPad.buttons[1]?.pressed;
-      showToast("Controller ready — choose Start Adventure");
+      showToast("Controller ready — choose an option");
       return;
     }
     const gp=pads.find(pad=>pad&&pad.index===titleControllerIndex);
@@ -635,7 +635,7 @@
   function triggerFocusAttack(player){
     if(player.focusCooldown>0)return;
     const target=nearestEnemies(player,560)[0];
-    if(!target){showToast(player.label+" — no enemy in range");return;}
+    if(!target){player.focusCooldown=.2;return;}
     player.focusCooldown=.78;player.targetEnemy=target;player.targetLockTimer=.9;
     const dx=shortestWorldDx(target.x,player.x),dy=target.y-player.y,d=Math.hypot(dx,dy)||1;
     player.faceX=dx/d;player.faceY=dy/d;
@@ -645,7 +645,7 @@
   function triggerMobAbility(player){
     if(player.abilityTimer>0)return;
     const radius=290,targets=enemies.filter(target=>target.hp>0&&Math.hypot(shortestWorldDx(target.x,player.x),target.y-player.y)<=radius);
-    if(!targets.length)return;
+    if(!targets.length){player.abilityTimer=.25;return;}
     player.abilityTimer=3.8;player.abilityFlash=.42;player.lastAbilityRadius=radius;
     for(const target of targets)damageEnemy(target,.9*(1+.1*player.bondBonus));
     combatEffects.push({type:"mob",x:player.x,y:player.y,radius,life:.55,maxLife:.55});
@@ -653,7 +653,7 @@
   function triggerSpecialPower(player){
     if(player.specialCooldown>0)return;
     const targets=nearestEnemies(player,560),classId=player.selectedClassId;
-    if(!targets.length)return;
+    if(!targets.length){player.specialCooldown=.3;return;}
     player.specialCooldown=6.2;
     if(classId==="ranger"){
       targets.slice(0,3).forEach(target=>launchProjectile(player,target,{projectile:"arrow",projectileSpeed:620},2.2));
