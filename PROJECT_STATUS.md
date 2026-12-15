@@ -4,7 +4,7 @@ _Last updated: 2026-12-15_
 
 ## Current phase: First playable game foundation
 
-The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The former endless, chunk-generated landscape has now been replaced by a fixed, authored cylindrical atlas. Build v0.10.0 doubles the atlas width and height, temporarily lets players cross water and mountains, and gives blocked enemies an idle state. Build v0.8.0 added collision-aware party spawning and a cleaner HUD. Build v0.7.0 added visible Ranger/Mage projectiles and join-order player corners with three non-overlapping keyboard layouts. Build v0.6.2 replaced the abrupt co-op tether with a smooth slowdown curve. Build v0.6.1 added late-join guidance. Build v0.6.0 added the first exploration/reward loop: jar fragments, rescued cats, personal cat/class unlocks and distinct corrupted animals.
+The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The former endless, chunk-generated landscape has now been replaced by a fixed, authored cylindrical atlas. Build v0.11.0 expands the atlas by another factor of ten in each dimension, adds Player 1's exit option, clearer menu focus and analogue-stick navigation. The family has confirmed that three controllers work together on a PC. Build v0.8.0 added collision-aware party spawning and a cleaner HUD. Build v0.7.0 added visible Ranger/Mage projectiles and join-order player corners with three non-overlapping keyboard layouts. Build v0.6.2 replaced the abrupt co-op tether with a smooth slowdown curve. Build v0.6.1 added late-join guidance. Build v0.6.0 added the first exploration/reward loop: jar fragments, rescued cats, personal cat/class unlocks and distinct corrupted animals.
 
 ## Agreed direction
 
@@ -60,7 +60,8 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [x] Add a visible build version and cache-busted game asset URLs.
 - [x] Fix and verify Player 1 WASD/arrow movement in a browser-like input test.
 - [ ] Tune movement feel, collision, camera and attack balance through hands-on testing.
-- [ ] Expand local play to three controllers and test through Steam Big Picture/SteamOS.
+- [x] Confirm three simultaneous controllers working on a desktop PC.
+- [ ] Test three-controller play through Steam Big Picture/SteamOS.
 - [ ] Test Steam Deck built-in controls in the browser.
 - [ ] Test a USB-connected Xbox controller on Steam Deck as a separate player alongside built-in controls.
 - [ ] Record browser/SteamOS mode, Gamepad API mappings, input assignment and measured frame rate for each test setup.
@@ -101,7 +102,7 @@ After that, continue the exploration/rescue loop, test touch controls on a phone
 
 - Catico is the main playable site at the repository root; it is an early mechanics build.
 - GitHub Pages settings and public deployment have not been verified.
-- The current Catico build has not yet been manually tested in a browser, Steam Big Picture/SteamOS, Steam Deck or with a USB Xbox controller. Its displayed FPS is an in-game estimate, not a verified performance result.
+- The family has manually confirmed three simultaneous controllers on a desktop PC. Browser exit behaviour, analogue menu navigation on physical controllers, Steam Big Picture/SteamOS, Steam Deck and USB Xbox plus Deck controller testing remain outstanding. Its displayed FPS is an in-game estimate, not a verified performance result.
 - The current game uses browser Canvas with no external runtime dependency. The fixed atlas identity, explored sector coordinates, defeated authored enemy spawns, collected fragments and rescued cats are saved locally. Most other world events and story progression are not yet persisted. Phaser 3 remains a provisional option for the fuller game and has not been installed or verified.
 - The current build has a small first-pass unlockable roster and simple combat/camera/co-op logic. The full target cat/class roster, equipment/loadouts, difficulty/lives consequences, quests, bosses, region gates, cloud saves and the wider RPG systems are not implemented.
 - The final cat roster, classes, personalities, story details and future mobile/online support remain design concepts to refine.
@@ -161,14 +162,14 @@ Joining and returning players are now placed near the active party using a searc
 The directional triangle has been removed from the placeholder cats. The top-left Catico wordmark is hidden; FPS, save status, diagnostics and fullscreen controls have moved to the bottom-right. The build label is centred along the bottom edge with a higher display layer so it remains visible above the lower screen shading.
 
 
-## Latest update: Expanded atlas and exploration testing (v0.10.0)
+## Latest update: Co-op menus and giant atlas (v0.11.0)
 
-The endless seeded landscape was replaced with a fixed cylindrical world in v0.9.0 and expanded to 16,384 × 8,192 world units in v0.10.0. Longitude wraps east/west; latitude is bounded by the polar edges. The authored atlas in `world-map.js` defines continent outlines, mountain regions, deserts, forests and river paths. The first pass uses climate bands to create polar ice, tundra, temperate land and warmer central regions. For exploration testing in v0.10.0, players can cross all terrain including water and mountains. Enemies still collide with these obstacles, attempt a small set of nearby steering directions around them, and enter a timed idle state when no viable local step is available.
+The fixed cylindrical world reached 16,384 × 8,192 world units in v0.10.0 and is now 163,840 × 81,920 world units in v0.11.0 (100 times the previous area). Longitude wraps east/west; latitude is bounded by the polar edges. The authored atlas in `world-map.js` defines continent outlines, mountain regions, deserts, forests and river paths. The first pass uses climate bands to create polar ice, tundra, temperate land and warmer central regions. For exploration testing in v0.10.0, players can cross all terrain including water and mountains. Enemies still collide with these obstacles, attempt a small set of nearby steering directions around them, and enter a timed idle state when no viable local step is available.
 
-The world is divided into 32 × 16 sectors. Each sector contains 8 × 8 terrain tiles and is reconstructed from fixed map data when needed. Sectors outside the active party/camera radius are unloaded from the active sector cache. Authored fragments, rescued cats and enemy encounters are tied to fixed world coordinates.
+The world is divided into 320 × 160 sectors. Each sector contains 8 × 8 terrain tiles and is reconstructed from fixed map data when needed. Sectors outside the active party/camera radius are unloaded from the active sector cache. Authored fragments, rescued cats and enemy encounters are tied to fixed world coordinates.
 
-A compact whole-world minimap is displayed in the lower-right, with fog over unexplored sectors, a starting-area marker, party markers and a live world-unit coordinate plus sector ID. Coordinates are X00000–X16383 and Y0000–Y8191; sectors are Q00-00 through Q31-15. Press F4 to toggle sector grid labels in the playfield.
+A compact whole-world minimap is displayed in the lower-right, with a cached coarse fog overlay, a starting-area marker, party markers and a live world-unit coordinate plus sector ID. Its raster overview is deliberately kept low-resolution for performance; interactive zoom is a later task. Coordinates are X000000–X163839 and Y000000–Y081919; sectors are Q000-000 through Q319-159. Press F4 to toggle sector grid labels in the playfield.
 
 Existing player unlock/profile data is retained. On migration from the v0.9.0 atlas, saved player coordinates are scaled to their corresponding positions in the larger world, exploration fog is reset for the expanded sector grid, and the old atlas world record is backed up under `catico.world.atlas.v1`. The expanded atlas uses a new save identity.
 
-Validation for this milestone: JavaScript and atlas-data syntax parsing and source-level checks passed. Real browser, wrap-around, map readability, mobile HUD and controller testing remain outstanding.
+Validation for this milestone: JavaScript and atlas-data syntax parsing and source-level checks passed. The family has tested three simultaneous controllers successfully on a PC. Browser exit behaviour, analogue-stick navigation on physical devices, wrap-around, mobile HUD and Steam Deck testing remain outstanding.
