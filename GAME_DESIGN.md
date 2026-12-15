@@ -463,3 +463,20 @@ The fixed atlas uses a persistent per-world seed for repeatable natural decorati
 Field details use a subtle travelling breeze rather than moving in unison. Ocean and river tiles receive looping animated highlights to suggest water movement. These effects are decorative only: they do not change terrain classification, collision, encounters, navigation or save progression. The first implementation is drawn procedurally with the existing Canvas renderer and adds no external assets or dependencies.
 
 Future seeded decoration can extend to trees, rocks, reeds, shoreline plants and region-specific landmarks. Static placement should remain deterministic, while animation remains a lightweight presentation effect. Performance and reduced-motion options should be considered as the visual layer grows.
+
+
+## 24. Local-only development focus
+
+The current project phase is focused on solo and local same-device co-op for desktop/TV play, using one to three controllers and keyboard support where useful. Mobile and online play are deliberately out of scope for near-term development. Existing touch scaffolding may remain in the code, but it should not drive design or implementation priorities until the family chooses to revisit those platforms.
+
+## 25. Seeded regions and environmental dressing
+
+Each world has a persistent unique seed. Region-scale noise derived from that seed creates gradual shifts in ground tint, vegetation density and environmental character. The existing authored geography (forest, meadow, grassland, desert, tundra, mountains and water) remains the broad guide; seeded regional variation adds local identity without abruptly changing the underlying biome.
+
+Environmental decoration is deterministic from the world seed and tile coordinates. The current layer includes denser waving long grass, occasional wildflowers, trees, bushes, rocks, river reeds and winding footpaths. Some grass tufts are rendered again in a foreground pass over nearby cats, creating the impression of wading through tall grass. This is a visual depth effect only; decoration does not yet block movement or alter combat.
+
+Paths are intended to feel like natural foot trails rather than a rigid road grid. Their placement, vegetation and palette transition gradually across the world. Future regional dressing can add settlements, fences, fields, ruins, bridges and culturally distinct landmarks, with each region using a coherent visual vocabulary.
+
+## 26. Personal menu idle fade
+
+A player whose cat is safely in their personal menu sees that menu fade away after 20 seconds without interaction. Their cat remains out of the world and safe. The player's own controller or keyboard menu input restores the panel; the first input used to wake a faded menu should not accidentally activate a menu choice or drop the cat into the world. Other players continue uninterrupted.
