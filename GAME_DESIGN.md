@@ -590,3 +590,16 @@ The existing atlas footprint will contain Pawhaven and the later island groups. 
 - Treat all Pawhaven names, provisional landmark names and planning coordinates as editable creative decisions until the island layout is reviewed visually.
 - Build the first playable slice on Pawhaven before attempting the full archipelago, active sailing, ship upgrades or airship flight.
 
+
+
+## 33. Authored Pawhaven geography (v0.23.0)
+
+The fixed atlas now uses a first authored archipelago geography pass while retaining its existing **163,840 × 81,920** world dimensions, 320 × 160 sector grid, east-west wraparound and north/south bounds. The former continuous polar ice shelves have been replaced with separate northern and southern ice-island chains. The existing major landmasses remain separated island groups so the world scale and broad distribution of authored content are preserved.
+
+Pawhaven Isle is the central starting island, centred around the unchanged **X81920, Y40960** starting coordinate. Its irregular coastline is refined to a more detailed island silhouette with an approximately 30,000 × 25,000-unit footprint. A compact Mushroomwood forest patch and a small Northwatch rocky ridge establish its first environmental identities. A small offshore Gullrock Islet is authored just east of Pawhaven.
+
+Authored Pawhaven zones now have stable IDs and display names: Whiskerwick Village, Mushroomwood, Northwatch Hills, Sunwhisker Meadows, Lighthouse Headland and Pawprint Coast. Entering a named zone displays a short location toast. Island metadata identifies the major island groups and their intended future access type; these access labels are descriptive data only and do not yet enforce sailing or flight restrictions.
+
+Landmark coordinates are authored for Whiskerwick Village, Hollowroot Burrow, Northwatch Lookout, the Old Lighthouse, Shipwreck Cove and Gullrock Islet. The village and lighthouse appear as small markers on the existing full-world minimap. The dungeon, shipwreck and islet remain unmarked/hidden at this stage. These are location data only: no building interiors, dungeon gameplay, shipwreck interaction, sailing or village growth have been implemented yet.
+
+The world save identity advances to `catico-atlas-v4`. Existing v1/v2/v3 fixed-atlas saves remain recognised, preserving collected fragments, rescued cats and defeated enemy IDs. Existing player profile positions are retained where the new geography still provides walkable land; a saved position now in ocean, river or impassable mountain terrain safely falls back to the Pawhaven starting point without losing the character's unlocks. No atlas dimensions or sector sizes change.
