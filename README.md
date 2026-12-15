@@ -31,6 +31,10 @@ The first target is a desktop browser launched through Steam Big Picture as a no
 
 The world is established by its host, while every player keeps an individual profile and unlock progression. Each player's menu and difficulty are independent. The solo camera follows the player; local co-op centres the camera between active players, zooms out within a limit and keeps the party within a maximum separation.
 
+## Performance and display
+
+The desktop target is 60 FPS, with the game adapting to the full available screen while preserving the proportions and clarity of its pixel graphics. Graphics preferences will let players favour performance or visual quality and adjust optional effects such as particles and screen shake. These are targets for the planned game; they are not implemented or tested yet.
+
 ## Project status
 
 We are at the placeholder-first mechanics prototype planning stage; the playable game has not yet been implemented. See [GAME_DESIGN.md](GAME_DESIGN.md) for the current design and [PROJECT_STATUS.md](PROJECT_STATUS.md) for the next implementation milestone.
