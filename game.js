@@ -149,7 +149,7 @@
       const sy=(tileY+oy+.5)/WORLD_TILES_Y;
       if(tileY+oy<0||tileY+oy>=WORLD_TILES_Y||!window.CATICO_WORLD.land.some(poly=>pointInPolygon(sx,sy,poly))){shoreline=true;break;}
     }
-    if(shoreline){const shore=seededValue(tileX,tileY,0x5a0e);return shore<.5?"beach":shore<.8?"cliff":"rocky-shore";}
+    if(shoreline){const shore=regionNoise(tileX,tileY,0x5a0e,12);return shore<.5?"beach":shore<.8?"cliff":"rocky-shore";}
     if(window.CATICO_WORLD.mountains.some(poly=>pointInPolygon(nx,ny,poly)))return "mountain";
     if(window.CATICO_WORLD.deserts.some(poly=>pointInPolygon(nx,ny,poly)))return "desert";
     if(window.CATICO_WORLD.rivers.some(path=>path.some((p,i)=>i>0&&distanceToSegment(nx,ny,path[i-1],p)<.006)))return "river";
