@@ -2,7 +2,7 @@
 
 **Catico** is a family-made browser game about cats saving the world. The long-term vision is a colourful three-quarter top-down pixel-art action RPG for solo play and local co-op with up to three players.
 
-The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.17.0**; its version is also shown at the bottom of the game screen:
+The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.18.0**; its version is also shown at the bottom of the game screen:
 
 **https://hepburn4d.github.io/Catico/**
 
