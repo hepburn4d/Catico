@@ -35,9 +35,9 @@ The root page is the live Catico game. This first playable build is intentionall
 - There is no fixed arena edge: keep walking and the camera follows into newly generated areas.
 - The opening area is kept clear so players can get moving before meeting enemies.
 
-The current build includes a starter character menu, independent pick-up/return menus, independent per-player corner menus and hearts HUDs, two-player keyboard controls, Gamepad API input, obstacle collision, an endless procedurally generated placeholder world, a solo-follow camera, early co-op camera zoom and separation behaviour, enemies that chase active players or wander slowly when nobody is nearby, automatic close-range attacks and a cooldown area ability. The build number is shown at the bottom of the screen.
+The current build includes a starter character menu, independent per-player corner menus and hearts HUDs, two-player keyboard controls, Gamepad API input, optional touchscreen movement and ability controls, local world/player saves, obstacle collision, an endless procedurally generated placeholder world, a solo-follow camera, early co-op camera zoom and separation behaviour, enemies that chase active players or wander slowly when nobody is nearby, automatic close-range attacks and a cooldown area ability. The build number is shown at the bottom of the screen.
 
-This is an early playable foundation, not the full RPG yet. The procedural world is generated locally in deterministic chunks for the current session; it is not yet saved, and its terrain/obstacle variety is deliberately simple. The character menu currently offers only the starter Ginger Tabby and Sword & Shield; it is not yet a full roster or class-selection system. Equipment, progression, missions, saves, bosses, the full lives/difficulty system and online play are not implemented. The current implementation uses browser Canvas and has no external runtime dependencies. We can decide whether to move to Phaser or keep the lightweight custom renderer as the game grows.
+This is an early playable foundation, not the full RPG yet. The world seed, discovered chunks and defeated enemy spawns now persist locally, but most world state and story progression are not yet implemented. Player profiles locally retain position, hearts and starter selection; cloud sync and cross-device progression are not implemented. The character menu currently offers only the starter Ginger Tabby and Sword & Shield; it is not yet a full roster or class-selection system. Equipment, missions, bosses, the full lives/difficulty system and online play are not implemented. The current implementation uses browser Canvas and has no external runtime dependencies. We can decide whether to move to Phaser or keep the lightweight custom renderer as the game grows.
 
 ## The story we're building towards
 
@@ -58,7 +58,7 @@ A cat knocks an ancient jar off a shelf and accidentally releases an ancient evi
 
 The first target is desktop browser play through Steam Big Picture/SteamOS, with the Steam Deck as an explicit test device. We intend to test its built-in controls and a USB-connected Xbox controller as separate players, as well as desktop controllers such as 8BitDo.
 
-The target is 60 FPS on desktop and Steam Deck, measured on the actual hardware. The game should use the available viewport without stretching the world or sprites. Mobile touch and remote multiplayer are later phases, after local co-op is reliable.
+The target is 60 FPS on desktop and Steam Deck, measured on the actual hardware. The game should use the available viewport without stretching the world or sprites. First-pass mobile touch controls are now available for solo testing; remote multiplayer remains a later phase, after local co-op is reliable.
 
 ## Project documentation
 
@@ -78,9 +78,9 @@ The target is 60 FPS on desktop and Steam Deck, measured on the actual hardware.
 - Do not add a formal project licence without an explicit decision.
 
 
-## v0.5.0 — Saving and mobile controls
+## v0.4.0 — Independent player corners
 
-Each player now has an independent menu anchored to their own screen corner. Controllers join with any button, use the menu/Start button (Gamepad button 9) to pick up or return their own cat, and use A / the primary button to select and drop in. Keyboard Player 1 uses Escape and keyboard Player 2 uses Backspace; their movement keys also navigate their own menu. Player HUDs, including each cat's nine hearts, stay in each player's corner. A cat visibly drops in from the corner where its menu was shown.
+Each player has an independent menu anchored to their own screen corner. Controllers join with any button, use the menu/Start button (Gamepad button 9) to pick up or return their own cat, and use A / the primary button to select and drop in. Keyboard Player 1 uses Escape and keyboard Player 2 uses Backspace; their movement keys also navigate their own menu. Player HUDs, including each cat's nine hearts, stay in each player's corner. A cat visibly drops in from the corner where its menu was shown.
 
 
 ## v0.5.0 — Persistent worlds and touch controls
@@ -92,3 +92,8 @@ Each player now has an independent menu anchored to their own screen corner. Con
 - Added an optional touchscreen player with a virtual movement stick, a Paw Power button and a personal menu button. Touch controls appear when a touchscreen player joins. A portrait hint recommends landscape orientation.
 
 Saves are local to the browser/device. They are not cloud-synchronised or shared between devices yet. Clearing browser site data can remove them.
+
+
+### Touchscreen controls
+
+On a phone or tablet with a touchscreen, choose **Join on this touchscreen**. Use the virtual joystick at the lower left to move, **Paw Power** at the lower right to use the ability, and **Menu** above it to pick up or return your cat. Landscape orientation is recommended. Keyboard and controller controls remain available.
