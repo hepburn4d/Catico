@@ -612,14 +612,27 @@
 
   let showCoordinateGrid=false;
   const minimapCanvas=document.createElement("canvas");
-  minimapCanvas.width=WORLD_TILES_X;minimapCanvas.height=WORLD_TILES_Y;
+  minimapCanvas.width=256;minimapCanvas.height=128;
   const minimapCtx=minimapCanvas.getContext("2d");
+  const minimapFogCanvas=document.createElement("canvas");minimapFogCanvas.width=256;minimapFogCanvas.height=128;
+  const minimapFogCtx=minimapFogCanvas.getContext("2d");
   const TERRAIN_COLOURS={ocean:"#285b79",river:"#4e9db4",ice:"#e5f2ee",tundra:"#a9c2b5",snow:"#d8e2d0",mountain:"#747a78",desert:"#d7b66e",forest:"#39734d",grass:"#86bd69",meadow:"#a3c878"};
   function buildMinimap(){
-    for(let ty=0;ty<WORLD_TILES_Y;ty++)for(let tx=0;tx<WORLD_TILES_X;tx++){
-      minimapCtx.fillStyle=TERRAIN_COLOURS[worldTerrainAt(tx,ty)]||"#86bd69";
+    for(let ty=0;ty<minimapCanvas.height;ty++)for(let tx=0;tx<minimapCanvas.width;tx++){
+      const tileX=Math.min(WORLD_TILES_X-1,Math.floor((tx+.5)*WORLD_TILES_X/minimapCanvas.width));
+      const tileY=Math.min(WORLD_TILES_Y-1,Math.floor((ty+.5)*WORLD_TILES_Y/minimapCanvas.height));
+      minimapCtx.fillStyle=TERRAIN_COLOURS[worldTerrainAt(tileX,tileY)]||"#86bd69";
       minimapCtx.fillRect(tx,ty,1,1);
     }
+  }
+  function buildMinimapFog(){
+    minimapFogCtx.fillStyle="#10231fbb";minimapFogCtx.fillRect(0,0,minimapFogCanvas.width,minimapFogCanvas.height);
+    minimapFogCtx.globalCompositeOperation="destination-out";
+    for(const key of discoveredChunks){
+      const parts=key.split(",");const sx=Number(parts[0]),sy=Number(parts[1]);
+      minimapFogCtx.fillRect(sx*minimapFogCanvas.width/WORLD_SECTORS_X,sy*minimapFogCanvas.height/WORLD_SECTORS_Y,minimapFogCanvas.width/WORLD_SECTORS_X+.5,minimapFogCanvas.height/WORLD_SECTORS_Y+.5);
+    }
+    minimapFogCtx.globalCompositeOperation="source-over";minimapFogDirty=false;
   }
   buildMinimap();
   function drawWorldTerrain(){
@@ -652,11 +665,9 @@
     const x=w-158,y=h-(matchMedia("(pointer: coarse)").matches?210:92),mw=144,mh=72;
     ctx.save();ctx.fillStyle="#10231feF";ctx.fillRect(x-5,y-20,mw+10,mh+30);
     ctx.drawImage(minimapCanvas,x,y,mw,mh);
-    // Hide unexplored sectors while retaining a clear outline of the planet.
-    for(let sy=0;sy<WORLD_SECTORS_Y;sy++)for(let sx=0;sx<WORLD_SECTORS_X;sx++){
-      if(discoveredChunks.has(sx+","+sy))continue;
-      ctx.fillStyle="#10231fbb";ctx.fillRect(x+sx*mw/WORLD_SECTORS_X,y+sy*mh/WORLD_SECTORS_Y,mw/WORLD_SECTORS_X+.2,mh/WORLD_SECTORS_Y+.2);
-    }
+    // Cached low-resolution fog avoids work over tens of thousands of sectors every frame.
+    if(minimapFogDirty)buildMinimapFog();
+    ctx.drawImage(minimapFogCanvas,x,y,mw,mh);
     ctx.strokeStyle="#dce8d0";ctx.lineWidth=1;ctx.strokeRect(x,y,mw,mh);
     // Starting camp marker.
     ctx.fillStyle="#ffe28b";ctx.fillRect(x+WORLD_START.x/WORLD_WIDTH*mw-2,y+WORLD_START.y/WORLD_HEIGHT*mh-2,4,4);
