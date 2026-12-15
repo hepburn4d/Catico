@@ -5,6 +5,8 @@ All notable project changes are recorded here.
 ## 2026-12-15 – Cat adventure design refinement
 
 - Refined the visual direction to a slightly angled three-quarter top-down pixel-art perspective so cat faces and expressions remain visible.
+- Set landscape as the primary mobile/tablet orientation, with left-side movement, right-side actions and a portrait rotate prompt.
+- Added a future server-light online-play direction to investigate WebRTC peer-to-peer connections and QR/copy-paste world invitations, noting signalling and TURN relay caveats.
 - Added expressive cat animation direction and the fully dilated-eye 'Murder Mode' visual concept; its gameplay role remains open.
 
 - Reframed player races as cat types, starting with a ginger tabby and unlocking further cats through rescues.
