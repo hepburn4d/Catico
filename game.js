@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.6.2";
+  const BUILD_VERSION = "0.7.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -48,8 +48,8 @@
   ];
   const CLASS_TYPES = [
     {id:"sword-shield",name:"Sword & Shield",unlockAt:0,range:105,interval:.72,damage:1,abilityRadius:145,abilityDamage:2,cooldown:3.2},
-    {id:"ranger",name:"Ranger",unlockAt:3,range:180,interval:.92,damage:1,abilityRadius:205,abilityDamage:1,cooldown:2.8},
-    {id:"mage",name:"Mage",unlockAt:6,range:150,interval:1.05,damage:2,abilityRadius:175,abilityDamage:2,cooldown:3.8}
+    {id:"ranger",name:"Ranger",unlockAt:3,range:180,interval:.92,damage:1,projectile:"arrow",projectileSpeed:500,abilityRadius:205,abilityDamage:1,cooldown:2.8},
+    {id:"mage",name:"Mage",unlockAt:6,range:150,interval:1.05,damage:2,projectile:"orb",projectileSpeed:360,abilityRadius:175,abilityDamage:2,cooldown:3.8}
   ];
   const discoveredChunks = new Set(Array.isArray(loadedWorldSave?.discoveredChunks)?loadedWorldSave.discoveredChunks:[]);
   let saveTimer = 0;
@@ -59,6 +59,8 @@
   const obstacles = [];
   const enemies = [];
   const pickups = [];
+  const projectiles = [];
+  const projectileImpacts = [];
   const MAX_PLAYERS = 3;
   const keys = new Set();
   let running = false;
@@ -168,17 +170,8 @@
     showToast(player.label+" chose "+next.name);
   }
   function makePlayer(source, gamepadIndex=null, joined=false){
-    let index;
-    const preferred=source==="keyboard1"?0:source==="keyboard2"?1:null;
-    if(preferred!==null){
-      const occupant=players.find(p=>p.slot===preferred);
-      if(occupant){
-        const free=[2,1,0].find(slot=>!players.some(p=>p!==occupant&&p.slot===slot));
-        if(free!==undefined){occupant.slot=free;occupant.label="Player "+(free+1);}
-      }
-      index=preferred;
-    }else index=[0,1,2].find(slot=>!players.some(p=>p.slot===slot));
-    if(index===undefined)index=players.length;
+    const index=[0,1,2].find(slot=>!players.some(p=>p.slot===slot));
+    if(index===undefined)return null;
     const savedProfile=loadedProfiles?.players?.[index]||null;
     const p={id:nextPlayerId++,slot:index,label:"Player "+(index+1),x:Number.isFinite(savedProfile?.x)?savedProfile.x:0,y:Number.isFinite(savedProfile?.y)?savedProfile.y:0,
       vx:0,vy:0,faceX:1,faceY:0,r:15,speed:230,hp:Number.isFinite(savedProfile?.hp)?Math.max(1,Math.min(9,savedProfile.hp)):9,maxHp:9,attackTimer:.2,abilityTimer:0,
@@ -199,15 +192,13 @@
   function findPlayer(source){return players.find(p=>p.source===source)||null;}
   function updateJoinHint(){
     if(!joinHintEl)return;
-    const playerOneHasJoined=players.length>0;
-    const playerTwoSlotTaken=players.some(p=>p.slot===1);
-    joinHintEl.classList.toggle("visible",playerOneHasJoined&&!playerTwoSlotTaken&&players.length<MAX_PLAYERS);
+    joinHintEl.classList.toggle("visible",players.length>0&&players.length<MAX_PLAYERS);
   }
   function updateMenu(){
     menuTitle.textContent="Welcome to Catico";
     menuDescription.textContent="Explore to find lost jar fragments and rescue cats. Fragments unlock new classes; rescued cats join your personal roster.";
     startButton.textContent="Join as Player 1";
-    addPlayer2Button.textContent="Join as keyboard Player 2";
+    addPlayer2Button.textContent="Join another keyboard player";
   }
   function createPlayerMenu(player){
     const panel=document.createElement("section");
@@ -297,14 +288,20 @@
   }
   function joinKeyboardPlayer(source){
     let player=findPlayer(source);
-    if(player){if(!player.joined)openPlayerMenu(player);return player;}
+    if(player){if(!player.joined)openPlayerMenu(player);else showToast(player.label+" is already in the adventure");return player;}
     if(players.length>=MAX_PLAYERS){showToast("The party is full");return null;}
     player=makePlayer(source,null,false);
+    if(!player)return null;
     welcome.classList.add("hidden");
     renderPlayerMenus();
     start();
-    showToast(player.label+" joined — choose your cat");
+    showToast(player.label+" joined on keyboard — choose your cat");
     return player;
+  }
+  function joinNextKeyboardPlayer(){
+    const source=["keyboard1","keyboard2","keyboard3"].find(layout=>!players.some(p=>p.source===layout));
+    if(!source){showToast("All three keyboard layouts are in use");return null;}
+    return joinKeyboardPlayer(source);
   }
   function saveGame(){
     try{
@@ -352,6 +349,24 @@
     enemy.hp=Math.max(0,enemy.hp-amount);enemy.flash=.2;
     if(enemy.hp<=0&&enemy.spawnId){defeatedEnemyIds.add(enemy.spawnId);saveGame();}
   }
+  function launchProjectile(player,target,combat){
+    projectiles.push({x:player.x+player.faceX*12,y:player.y+player.faceY*12-5,target,targetX:target.x,targetY:target.y,
+      speed:combat.projectileSpeed||400,damage:combat.damage*(1+.1*player.bondBonus),kind:combat.projectile,life:2.5});
+  }
+  function updateProjectiles(dt){
+    for(let i=projectiles.length-1;i>=0;i--){
+      const shot=projectiles[i],target=shot.target;
+      if(target&&target.hp>0){shot.targetX=target.x;shot.targetY=target.y;}
+      const dx=shot.targetX-shot.x,dy=shot.targetY-shot.y,d=Math.hypot(dx,dy),step=shot.speed*dt;
+      if(d<=step+(target?.r||8)){
+        shot.x=shot.targetX;shot.y=shot.targetY;
+        if(target&&target.hp>0){damageEnemy(target,shot.damage);projectileImpacts.push({x:shot.x,y:shot.y,kind:shot.kind,life:.24});}
+        projectiles.splice(i,1);
+      }else if(d>0){shot.x+=dx/d*step;shot.y+=dy/d*step;shot.life-=dt;if(shot.life<=0)projectiles.splice(i,1);}
+      else projectiles.splice(i,1);
+    }
+    for(let i=projectileImpacts.length-1;i>=0;i--){projectileImpacts[i].life-=dt;if(projectileImpacts[i].life<=0)projectileImpacts.splice(i,1);}
+  }
   function showToast(message){
     toastEl.textContent=message;toastEl.classList.add("show");toastTimer=2.2;
   }
@@ -392,6 +407,11 @@
       const x=(keys.has("KeyL")?1:0)-(keys.has("KeyJ")?1:0);
       const y=(keys.has("KeyK")?1:0)-(keys.has("KeyI")?1:0);
       return {x,y,ability:keys.has("KeyU")};
+    }
+    if(p.source==="keyboard3"){
+      const x=(keys.has("KeyH")?1:0)-(keys.has("KeyF")?1:0);
+      const y=(keys.has("KeyG")?1:0)-(keys.has("KeyT")?1:0);
+      return {x,y,ability:keys.has("KeyR")};
     }
     if(p.source==="touch")return {x:touchInput.x,y:touchInput.y,ability:touchInput.ability};
     const gp=gamepadSnapshot.find(g=>g&&g.index===p.gamepadIndex);
@@ -442,8 +462,10 @@
       if(p.attackTimer<=0){
         const target=enemies.filter(e=>e.hp>0).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];
         if(target&&Math.hypot(target.x-p.x,target.y-p.y)<combat.range){
-          damageEnemy(target,combat.damage*(1+.1*p.bondBonus));p.attackTimer=combat.interval*(1-.1*p.bondBonus);
-          showToast(p.label+" attacked with "+combat.name+"!");
+          if(combat.projectile)launchProjectile(p,target,combat);
+          else damageEnemy(target,combat.damage*(1+.1*p.bondBonus));
+          p.attackTimer=combat.interval*(1-.1*p.bondBonus);
+          if(combat.projectile)showToast(p.label+" fired "+combat.name+"!");
         }else p.attackTimer=.12;
       }
       if(input.ability&&p.abilityTimer<=0){
@@ -453,6 +475,7 @@
       }
       if(p.hp<=0){p.hp=p.maxHp;p.x=players[0]?.x??0;p.y=players[0]?.y??0;showToast(p.label+" caught their breath and rejoined!");}
     }
+    updateProjectiles(dt);
     collectPickups();
     for(const e of enemies){
       if(e.hp<=0)continue;
@@ -521,6 +544,21 @@
       }
       ctx.fillStyle="#24352c";ctx.fillRect(e.x-19,e.y-29,38,5);
       ctx.fillStyle="#f4c96b";ctx.fillRect(e.x-19,e.y-29,38*(e.hp/e.maxHp),5);
+    }
+    for(const shot of projectiles){
+      ctx.save();
+      if(shot.kind==="arrow"){
+        const target=shot.target,angle=Math.atan2((target&&target.hp>0?target.y:shot.targetY)-shot.y,(target&&target.hp>0?target.x:shot.targetX)-shot.x);
+        ctx.translate(shot.x,shot.y);ctx.rotate(angle);ctx.strokeStyle="#f5e5b1";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-9,0);ctx.lineTo(8,0);ctx.stroke();
+        ctx.fillStyle="#fff0a6";ctx.beginPath();ctx.moveTo(11,0);ctx.lineTo(4,-4);ctx.lineTo(4,4);ctx.closePath();ctx.fill();
+      }else{
+        ctx.fillStyle="#b9a2ff";ctx.strokeStyle="#f2eaff";ctx.lineWidth=2;ctx.beginPath();ctx.arc(shot.x,shot.y,7,0,TAU);ctx.fill();ctx.stroke();
+        ctx.fillStyle="#f5eaff";ctx.beginPath();ctx.arc(shot.x-2,shot.y-2,2,0,TAU);ctx.fill();
+      }
+      ctx.restore();
+    }
+    for(const burst of projectileImpacts){
+      const t=1-burst.life/.24;ctx.strokeStyle=burst.kind==="orb"?"#d8c8ff":"#fff0a6";ctx.lineWidth=3*(1-t)+1;ctx.beginPath();ctx.arc(burst.x,burst.y,5+t*13,0,TAU);ctx.stroke();
     }
     for(const p of activePlayers()){
       if(p.dropTimer>0)continue;
@@ -610,7 +648,7 @@
       gamepadsEl.appendChild(row);
     });
     playerListEl.innerHTML="";
-    players.forEach(p=>{const row=document.createElement("div");row.className="player-row";const device=p.source==="keyboard1"?"Keyboard WASD":p.source==="keyboard2"?"Keyboard IJKL":"Gamepad index "+p.gamepadIndex;row.textContent=p.label+" — "+device+" · "+getCatType(p.selectedCatId).name+" / "+getClassType(p.selectedClassId).name+" · "+(p.joined?"In world":"In menu")+" · "+p.hp+"/"+p.maxHp+" hearts";playerListEl.appendChild(row);});
+    players.forEach(p=>{const row=document.createElement("div");row.className="player-row";const device=p.source==="keyboard1"?"Keyboard WASD":p.source==="keyboard2"?"Keyboard IJKL":p.source==="keyboard3"?"Keyboard TFGH":p.source==="touch"?"Touchscreen":"Gamepad index "+p.gamepadIndex;row.textContent=p.label+" — "+device+" · "+getCatType(p.selectedCatId).name+" / "+getClassType(p.selectedClassId).name+" · "+(p.joined?"In world":"In menu")+" · "+p.hp+"/"+p.maxHp+" hearts";playerListEl.appendChild(row);});
   }
 
   function loop(time){
@@ -650,13 +688,13 @@
     const releaseAbility=()=>{touchInput.ability=false;};
     touchAbility.addEventListener("pointerup",releaseAbility);touchAbility.addEventListener("pointercancel",releaseAbility);touchAbility.addEventListener("lostpointercapture",releaseAbility);
   }
-  addPlayer2Button.addEventListener("click",()=>joinKeyboardPlayer("keyboard2"));
+  addPlayer2Button.addEventListener("click",joinNextKeyboardPlayer);
   document.getElementById("fullscreen").addEventListener("click",async()=>{
     try{if(!document.fullscreenElement)await document.getElementById("game-shell").requestFullscreen();else await document.exitFullscreen();}catch(e){showToast("Fullscreen is not available in this browser.");}
   });
   document.getElementById("diagnostics-toggle").addEventListener("click",toggleDiagnostics);
   window.addEventListener("keydown",e=>{
-    const controls=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","KeyW","KeyA","KeyS","KeyD","KeyI","KeyJ","KeyK","KeyL","KeyU","Backspace"];
+    const controls=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","KeyW","KeyA","KeyS","KeyD","KeyI","KeyJ","KeyK","KeyL","KeyU","KeyT","KeyF","KeyG","KeyH","KeyR","KeyY","Backspace"];
     if(controls.includes(e.code)||e.code==="Escape")e.preventDefault();
     const wasDown=keys.has(e.code);keys.add(e.code);
     if(e.code==="F3"&&!e.repeat)toggleDiagnostics();
@@ -666,8 +704,9 @@
     }
     if(e.code==="Escape"&&!e.repeat)togglePlayerMenu(findPlayer("keyboard1"));
     if(e.code==="Backspace"&&!e.repeat)togglePlayerMenu(findPlayer("keyboard2"));
-    if(e.code==="Digit2"&&!e.repeat)joinKeyboardPlayer("keyboard2");
-    const p1=findPlayer("keyboard1"),p2=findPlayer("keyboard2");
+    if(e.code==="KeyY"&&!e.repeat)togglePlayerMenu(findPlayer("keyboard3"));
+    if((e.code==="Digit2"||e.code==="Digit3")&&!e.repeat)joinNextKeyboardPlayer();
+    const p1=findPlayer("keyboard1"),p2=findPlayer("keyboard2"),p3=findPlayer("keyboard3");
     if(p1?.menuOpen&&!wasDown){
       if(e.code==="ArrowUp"||e.code==="KeyW")moveMenuFocus(p1,-1);
       if(e.code==="ArrowDown"||e.code==="KeyS")moveMenuFocus(p1,1);
@@ -677,6 +716,11 @@
       if(e.code==="KeyI")moveMenuFocus(p2,-1);
       if(e.code==="KeyK")moveMenuFocus(p2,1);
       if(e.code==="KeyU")activateMenuFocus(p2);
+    }
+    if(p3?.menuOpen&&!wasDown){
+      if(e.code==="KeyT")moveMenuFocus(p3,-1);
+      if(e.code==="KeyG")moveMenuFocus(p3,1);
+      if(e.code==="KeyR")activateMenuFocus(p3);
     }
   },true);
   window.addEventListener("keyup",e=>keys.delete(e.code),true);
