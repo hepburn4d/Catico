@@ -1,5 +1,16 @@
 # Catico — Changelog
 
+## v0.19.0 – Four-player co-op and lighter world rendering
+
+- Increased the local party limit to four and added a bottom-right player/menu/join-hint area.
+- Added a fourth keyboard layout using the numeric keypad and the 4 key to join.
+- Moved the full-world minimap to the top centre and placed HUD controls beneath it.
+- Removed minimap fog rendering and stopped recording explored chunks in saves.
+- Reduced the chunk preloading margin and culled off-screen terrain tiles and decorative assets before drawing.
+- Made tree trunks and canopies substantially taller.
+- Updated build and cache versions and project documentation.
+- Validation: JavaScript syntax and source-level checks to be run; visual browser, performance and four-controller testing remain required.
+
 ## v0.18.0 – Cyan selection language and pixel-console polish
 
 - Kept god mode as a clearly labelled, clickable ON/OFF HUD toggle, with keyboard G and controller Y support.
