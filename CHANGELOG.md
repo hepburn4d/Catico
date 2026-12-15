@@ -1,5 +1,15 @@
 # Catico — Changelog
 
+## v0.8.0 – Safe spawning and HUD polish
+
+- Added collision-aware spawn selection near the active party, checking nearby terrain, enemies and other players before placing a joining/returning cat.
+- Reused a solo player's saved position only when it is clear, and snapped the camera to the first player's spawn to prevent a long pan from the old camera origin.
+- Matched the drop-in animation endpoint to the cat's actual world position.
+- Removed the directional triangle from the placeholder cat.
+- Hid the upper-left Catico wordmark, moved FPS/save/diagnostics/fullscreen controls to the bottom-right and centred the build number at the bottom above screen shading.
+- Updated README, project status and game design documentation.
+- Validation: JavaScript syntax and static checks passed; real browser, terrain collision and multiplayer spawn testing remain outstanding.
+
 ## v0.7.0 – Ranged attacks and flexible three-player joining
 
 - Added visible Ranger arrows and Mage orbs that travel towards enemies and apply damage on impact, with a brief hit effect.
