@@ -199,7 +199,7 @@
     menuTitle.textContent="Welcome to Catico";
     menuDescription.textContent="Explore to find lost jar fragments and rescue cats. Fragments unlock new classes; rescued cats join your personal roster.";
     startButton.textContent="Join as Player 1";
-    addPlayer2Button.textContent="Join another keyboard player";
+    addPlayer2Button.textContent="Join on keyboard";
   }
   function createPlayerMenu(player){
     const panel=document.createElement("section");
