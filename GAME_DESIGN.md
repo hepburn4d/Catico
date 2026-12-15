@@ -8,7 +8,7 @@ An original browser-based, three-quarter top-down pixel-art action RPG about cat
 
 Cats are immune to the evil's possession of animals. Players explore, rescue cats, unlock cat types and classes, recover scattered jar fragments, repair the jar and capture the evil. The tone should be adventurous, funny, warm and occasionally chaotic.
 
-The game must be fun solo and support up to three players in local co-op, with a future option for friends to join a host's world from their own devices. It should run on phones, tablets and PCs, with landscape as the primary play orientation and touch, keyboard and gamepad controls.
+The first target is a desktop browser game played on one computer, with one to three local players using separate controllers. Design the architecture and presentation so mobile/tablet support and remote play can be added later without rebuilding the game.
 
 ## 2. Design pillars
 
@@ -297,7 +297,7 @@ The first slice is successful when a player can select the ginger tabby, enter a
 
 ## 17. Technical direction
 
-Provisional recommendation: Phaser 3 with JavaScript and browser-native APIs, hosted as static files on GitHub Pages.
+Provisional recommendation: Phaser 3 with JavaScript and browser-native APIs, hosted as static files on GitHub Pages. The first target is desktop browser play with local gamepads; keep input adapters platform-neutral for later touch and remote play.
 
 Keep clear boundaries between:
 - rendering, scenes, world and camera;
