@@ -4,7 +4,7 @@ _Last updated: 2026-12-15_
 
 ## Current phase: First playable game foundation
 
-The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The fixed test arena has been replaced with an endless, chunk-generated landscape. Build v0.6.1 adds a clear late-join prompt for Player 2. Build v0.6.0 added the first exploration/reward loop: jar fragments, rescued cats, personal cat/class unlocks and distinct corrupted animals.
+The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The fixed test arena has been replaced with an endless, chunk-generated landscape. Build v0.6.2 replaces the abrupt co-op tether with a smooth slowdown curve. Build v0.6.1 added a clear late-join prompt for Player 2. Build v0.6.0 added the first exploration/reward loop: jar fragments, rescued cats, personal cat/class unlocks and distinct corrupted animals.
 
 ## Agreed direction
 
@@ -46,6 +46,7 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [x] Implement controller press-to-join, independent gamepad assignment and diagnostics.
 - [x] Show clear late-join instructions for Player 2 after Player 1 has entered the game.
 - [x] Add solo-follow and early co-op centroid/zoom/tether camera behaviour for up to three players.
+- [x] Ease outward player movement smoothly from 420 units to a full stop at the 620-unit co-op tether limit.
 - [x] Add enemy pursuit, automatic close-range attacks, a simple cooldown ability and slow idle wandering when no players are nearby.
 - [x] Add the starter Ginger Tabby / Sword & Shield selection and drop-in flow.
 - [x] Add separate screen-corner menus for each player, independent controller pause, keyboard-specific menu controls and corner-anchored hearts HUDs.
@@ -70,7 +71,11 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [ ] Replace placeholders with final pixel art only after mechanics are validated.
 - [ ] Verify the root Catico build on GitHub Pages.
 
-## Latest update: Player 2 join guidance (v0.6.1)
+## Latest update: Smooth co-op tether (v0.6.2)
+
+The co-op tether now eases movement away from teammates rather than applying a sudden speed reduction. The slowdown begins at 420 world units from the other active player's/players' average position and follows a smoothstep curve to a complete stop at 620. Movement back towards the party remains unrestricted. The curve is a first-pass tuning choice for hands-on testing.
+
+## Previous update: Player 2 join guidance (v0.6.1)
 
 A small prompt now appears in the opposite screen corner once Player 1 has joined. It explains that a second controller can press any button to join, or keyboard Player 2 can press **2** and then use **IJKL** to move and **U** for Paw Power. The prompt disappears when Player 2 takes the slot. This improves discoverability without changing the existing input assignment logic.
 
@@ -118,6 +123,14 @@ After feedback, tune movement, collision, attack balance and camera behaviour. T
 - Added a touchscreen join option, virtual joystick, ability button and personal menu button. Touch controls are shown only for a joined touchscreen player on coarse-pointer devices.
 - Added a portrait-orientation hint recommending landscape.
 - Validation: JavaScript syntax passed. Simulated storage round-trip (world seed, defeated enemies, player position and hearts) and touch pointer input passed. Real browser and physical device testing remain outstanding.
+
+
+### v0.6.2 — Smooth co-op tether
+
+- Replaced the abrupt 12% movement clamp with a smoothstep slowdown for outward movement.
+- Slowdown starts at 420 world units and reaches zero outward movement at 620 units.
+- Movement towards the party is never slowed by the tether.
+- Validation: JavaScript syntax and numerical curve checks passed; hands-on multiplayer/controller testing remains outstanding.
 
 
 ### v0.6.1 — Player 2 join guidance
