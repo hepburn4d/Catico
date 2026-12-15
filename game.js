@@ -1108,7 +1108,7 @@
       if(!gp||justJoined.has(p.id))continue;
       const anyActivity=gp.buttons.some(b=>b&&b.pressed)||gp.axes.some(axis=>Math.abs(axis)>.22);
       if(p.menuOpen&&anyActivity){
-        if(wakeFadedMenu(p)){p.menuPrevConfirm=!!gp.buttons[0]?.pressed;p.menuPrevPause=!!gp.buttons[9]?.pressed;continue;}
+        if(wakeFadedMenu(p)){p.menuPrevConfirm=!!gp.buttons[0]?.pressed;p.menuPrevPause=!!gp.buttons[9]?.pressed;p.menuPrevGod=!!gp.buttons[3]?.pressed;continue;}
         resetPlayerMenuIdle(p);
       }
       const confirm=!!gp.buttons[0]?.pressed;
