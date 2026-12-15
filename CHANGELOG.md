@@ -1,5 +1,14 @@
 # Catico — Changelog
 
+## v0.10.0 – Expanded atlas and open-terrain testing
+
+- Doubled the fixed cylindrical atlas width and height to 16,384 × 8,192 world units (four times the area), with 32 × 16 streamed sectors.
+- Scaled authored encounter coordinates and moved the starting meadow to X8192, Y4096 while retaining the same normalised geography.
+- Temporarily allow players to cross oceans, rivers and mountains for easier exploration and bug testing; terrain visuals and enemy collision remain intact.
+- Added lightweight enemy steering around obstacles. Enemies with no viable nearby movement step enter a timed idle state, shown by a small sleep marker, before retrying.
+- Migrated v0.9.0 world saves and player positions to the larger atlas, retained progression, reset explored-sector fog for the expanded grid, and backed up the old atlas save locally.
+- Validation: source-level JavaScript syntax and migration checks passed; real browser, device and controller testing remain outstanding.
+
 ## v0.9.0 – Fixed atlas world and map interface
 
 - Replaced endless seeded chunk terrain with a fixed 8,192 × 4,096 cylindrical world represented by an authored equirectangular atlas.
