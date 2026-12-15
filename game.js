@@ -1,6 +1,7 @@
 (() => {
   "use strict";
 
+  const BUILD_VERSION = "0.3.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -16,7 +17,6 @@
   const fpsEl = document.getElementById("fps");
   const toastEl = document.getElementById("toast");
   const TAU = Math.PI * 2;
-  const BUILD_VERSION = "0.3.0";
   const CHUNK_SIZE = 640;
   const worldSeed = Math.floor(Math.random() * 0x7fffffff);
   const chunks = new Map();
@@ -302,6 +302,7 @@
       const pressed=gp.buttons.some(b=>b&&b.pressed);
       if(pressed&&players.length<MAX_PLAYERS){
         makePlayer("gamepad",gp.index);assigned.add(gp.index);
+        menuPlayerId=null;welcome.classList.add("hidden");
       }
     }
     renderDiagnostics(pads);
