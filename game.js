@@ -184,7 +184,6 @@
     const targetZoom=active.length===1?1:clamp(1-spread/1050,.66,1);
     const smooth=1-Math.pow(.001,dt);
     camera.x+=(cx-camera.x)*smooth;camera.y+=(cy-camera.y)*smooth;camera.zoom+=(targetZoom-camera.zoom)*smooth;
-    const vw=canvas.clientWidth/camera.zoom,vh=canvas.clientHeight/camera.zoom;
     // The world has no outer edge: the camera follows the party freely.
   }
 
