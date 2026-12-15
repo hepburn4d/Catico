@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.20.0";
+  const BUILD_VERSION = "0.21.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -18,7 +18,7 @@
   const menuTitle = document.getElementById("menu-title");
   const menuDescription = document.getElementById("menu-description");
   const startButton = document.getElementById("start");
-  const titleSettingsButton = document.getElementById("title-settings");
+  const continueButton = document.getElementById("continue");
   const titleExitButton = document.getElementById("title-exit");
   const titleMainOptions = document.getElementById("title-main-options");
   const titleSettingsPanel = document.getElementById("title-settings-panel");
@@ -94,6 +94,7 @@
   const keys = new Set();
   let running = false;
   let godMode = false;
+  let speedMode = false;
   let lastTime = 0;
   let fpsFrames = 0;
   let fpsTimer = 0;
@@ -114,7 +115,7 @@
   const camera = {x:WORLD_START.x,y:WORLD_START.y,zoom:1};
   const playerColours = ["#f38bb5","#f4c96b","#8fd7d0","#b69ae8"];
   const catSoldierSprite = new Image();
-  catSoldierSprite.src = "assets/cat-soldier.svg?v=0.16.0";
+  catSoldierSprite.src = "assets/cat-soldier.svg?v=0.21.0";
 
   function makeEnemy(x,y,kind="possessed-rabbit"){const spec=kind==="possessed-fox"?{hp:2,speed:82,r:15}:kind==="possessed-boar"?{hp:6,speed:39,r:22}:{hp:3,speed:56,r:18};return {x:wrapX(x),y,kind,r:spec.r,hp:spec.hp,maxHp:spec.hp,speed:spec.speed,attackTimer:0,flash:0,wanderX:1,wanderY:0,wanderTimer:2,aiState:"wandering",idleTimer:0};}
   function wrapX(x){return ((x%WORLD_WIDTH)+WORLD_WIDTH)%WORLD_WIDTH;}
@@ -316,7 +317,7 @@
       selectedCatId:savedProfile?.selectedCatId||"ginger-tabby",selectedClassId:savedProfile?.selectedClassId||"sword-shield",
       hasSavedPosition:isFixedWorldSave&&Number.isFinite(savedProfile?.x)&&Number.isFinite(savedProfile?.y),difficulty:savedProfile?.difficulty||"normal",
       dropTimer:0,dropFrom:null,
-      menuPrevConfirm:false,menuPrevPause:false,menuPrevUp:false,menuPrevDown:false,menuPrevGod:false};
+      menuPrevConfirm:false,menuPrevPause:false,menuPrevUp:false,menuPrevDown:false,menuPrevGod:false,menuPrevSpeed:false,combatMode:savedProfile?.combatMode||null};
     players.push(p);
     unlockClassesForPlayer(p,false);
     updateJoinHint();
@@ -332,47 +333,52 @@
     }
   }
   function updateMenu(){
-    menuTitle.textContent="Welcome to Catico";
-    menuDescription.textContent="A cosy little world, a big adventure. Gather your party, choose your cats and set off when you're ready.";
-    startButton.textContent="Start Adventure";
-    titleSettingsButton.textContent="Settings & Controls";
+    continueButton.hidden=!hasUsableSave;
+    startButton.textContent="New Game";
     titleExitButton.textContent="Exit Game";
     updateTitleFocus();
   }
-  function titleFocusButtons(){
-    return titleSettingsOpen
-      ?[settingsFullscreenButton,settingsDiagnosticsButton,settingsBackButton]
-      :[startButton,titleSettingsButton,titleExitButton];
-  }
+  function titleFocusButtons(){return Array.from(titleMainOptions.querySelectorAll("button")).filter(button=>!button.hidden);}
   function updateTitleFocus(){
     const buttons=titleFocusButtons();
-    const focus=titleSettingsOpen?settingsMenuFocus:titleMenuFocus;
-    buttons.forEach((button,index)=>button.classList.toggle("menu-focused",index===focus));
+    if(titleMenuFocus>=buttons.length)titleMenuFocus=Math.max(0,buttons.length-1);
+    buttons.forEach((button,index)=>button.classList.toggle("menu-focused",index===titleMenuFocus));
   }
   function moveTitleFocus(direction){
-    if(titleSettingsOpen)settingsMenuFocus=(settingsMenuFocus+direction+3)%3;
-    else titleMenuFocus=(titleMenuFocus+direction+3)%3;
-    updateTitleFocus();
-  }
-  function openTitleSettings(){
-    titleSettingsOpen=true;titleSettingsPanel.classList.remove("hidden");titleMainOptions.classList.add("hidden");
-    settingsMenuFocus=0;updateTitleFocus();
-  }
-  function closeTitleSettings(){
-    titleSettingsOpen=false;titleSettingsPanel.classList.add("hidden");titleMainOptions.classList.remove("hidden");
+    const count=titleFocusButtons().length;
+    titleMenuFocus=(titleMenuFocus+direction+count)%count;
     updateTitleFocus();
   }
   function activateTitleOption(source="keyboard1",gamepadIndex=null){
-    if(titleSettingsOpen){
-      if(settingsMenuFocus===0)toggleFullscreen();
-      else if(settingsMenuFocus===1)toggleDiagnostics();
-      else closeTitleSettings();
-      return;
-    }
-    if(titleMenuFocus===0)startAdventure(source,gamepadIndex);
-    else if(titleMenuFocus===1)openTitleSettings();
-    else attemptExitGame();
+    const button=titleFocusButtons()[titleMenuFocus];
+    if(button===continueButton)continueAdventure(source,gamepadIndex);
+    else if(button===startButton)newGame();
+    else if(button===titleExitButton)attemptExitGame();
   }
+  function newGame(){
+    try{
+      for(const key of Object.keys(localStorage))if(key.startsWith("catico.world.")||key.startsWith("catico.profiles."))localStorage.removeItem(key);
+    }catch(e){showToast("Could not clear the local save in this browser.");return;}
+    location.reload();
+  }
+  function continueAdventure(source="keyboard1",gamepadIndex=null){
+    if(!hasUsableSave)return;
+    const player=makePlayer(source,gamepadIndex,true);
+    if(!player)return;
+    player.joined=true;player.menuOpen=false;player.characterSelected=true;
+    if(gamepadIndex!==null){
+      const gp=Array.from(navigator.getGamepads?navigator.getGamepads():[]).find(pad=>pad&&pad.index===gamepadIndex);
+      player.menuPrevConfirm=!!gp?.buttons[0]?.pressed;
+      player.menuPrevPause=!!gp?.buttons[9]?.pressed;
+      player.menuPrevGod=!!gp?.buttons[5]?.pressed;
+      player.menuPrevSpeed=!!gp?.buttons[7]?.pressed;
+    }
+    camera.x=player.x;camera.y=player.y;
+    welcome.classList.add("hidden");godModeButton.hidden=false;
+    ensureChunksAround(player.x,player.y,CHUNK_SIZE*2);refreshActiveChunks(player.x,player.y,CHUNK_SIZE*2);
+    updateJoinHint();renderPlayerMenus();start();showToast("Welcome back!");
+  }
+  const hasUsableSave=!!(loadedProfiles?.players&&Object.values(loadedProfiles.players).some(profile=>profile&&profile.characterSelected&&Number.isFinite(profile.x)&&Number.isFinite(profile.y)));
   function startAdventure(source="keyboard1",gamepadIndex=null){
     if(!welcome.classList.contains("hidden")) {
       const player=makePlayer(source,gamepadIndex,false);
@@ -381,6 +387,8 @@
         const gp=Array.from(navigator.getGamepads?navigator.getGamepads():[]).find(pad=>pad&&pad.index===gamepadIndex);
         player.menuPrevConfirm=!!gp?.buttons[0]?.pressed;
         player.menuPrevPause=!!gp?.buttons[9]?.pressed;
+        player.menuPrevGod=!!gp?.buttons[5]?.pressed;
+        player.menuPrevSpeed=!!gp?.buttons[7]?.pressed;
         player.menuPrevUp=!!gp?.buttons[12]?.pressed||(gp?.axes[1]||0)<-.55;
         player.menuPrevDown=!!gp?.buttons[13]?.pressed||(gp?.axes[1]||0)>.55;
       }
@@ -558,7 +566,7 @@
       for(const p of players){
         profilePlayers[p.slot]={x:p.x,y:p.y,hp:p.hp,maxHp:p.maxHp,characterSelected:p.characterSelected,
           unlockedCats:p.unlockedCats,unlockedClasses:p.unlockedClasses,selectedCatId:p.selectedCatId,selectedClassId:p.selectedClassId,
-          difficulty:p.difficulty||"normal"};
+          combatMode:p.combatMode,difficulty:p.difficulty||"normal"};
       }
       localStorage.setItem(WORLD_SAVE_KEY,JSON.stringify(world));
       localStorage.setItem(PROFILE_SAVE_KEY,JSON.stringify({version:1,players:profilePlayers,savedAt:Date.now()}));
@@ -635,17 +643,17 @@
   }
   function triggerMobAbility(player){
     if(player.abilityTimer>0)return;
-    const radius=290;player.abilityTimer=3.8;player.abilityFlash=.42;player.lastAbilityRadius=radius;
-    let hitCount=0;
-    for(const target of enemies)if(target.hp>0&&Math.hypot(shortestWorldDx(target.x,player.x),target.y-player.y)<=radius){
-      damageEnemy(target,.9*(1+.1*player.bondBonus));hitCount++;
-    }
+    const radius=290,targets=enemies.filter(target=>target.hp>0&&Math.hypot(shortestWorldDx(target.x,player.x),target.y-player.y)<=radius);
+    if(!targets.length)return;
+    player.abilityTimer=3.8;player.abilityFlash=.42;player.lastAbilityRadius=radius;
+    for(const target of targets)damageEnemy(target,.9*(1+.1*player.bondBonus));
     combatEffects.push({type:"mob",x:player.x,y:player.y,radius,life:.55,maxLife:.55});
-    showToast(player.label+" used Mob Burst · "+hitCount+" enemies hit");
   }
   function triggerSpecialPower(player){
     if(player.specialCooldown>0)return;
-    const targets=nearestEnemies(player,560),classId=player.selectedClassId;player.specialCooldown=6.2;
+    const targets=nearestEnemies(player,560),classId=player.selectedClassId;
+    if(!targets.length)return;
+    player.specialCooldown=6.2;
     if(classId==="ranger"){
       targets.slice(0,3).forEach(target=>launchProjectile(player,target,{projectile:"arrow",projectileSpeed:620},2.2));
       combatEffects.push({type:"volley",x:player.x,y:player.y,life:.55,maxLife:.55});
@@ -808,7 +816,7 @@
       let x=input.x,y=input.y;
       const length=Math.hypot(x,y);if(length>1){x/=length;y/=length;}
       if(length>.08){p.faceX=x;p.faceY=y;}
-      const speedMultiplier=keys.has("KeyB")?5:1;
+      const speedMultiplier=(speedMode||keys.has("KeyB"))?5:1;
       let dx=x*p.speed*dt*speedMultiplier,dy=y*p.speed*dt*speedMultiplier;
       // A smooth team tether: only movement away from allies is eased,
       // leaving movement back towards the party completely unrestricted.
@@ -838,19 +846,24 @@
       p.jumpTimer=Math.max(0,p.jumpTimer-dt);p.focusCooldown=Math.max(0,p.focusCooldown-dt);p.specialCooldown=Math.max(0,p.specialCooldown-dt);p.targetLockTimer=Math.max(0,p.targetLockTimer-dt);
       const actions={jump:!!input.jump,focus:!!input.focus,mob:!!input.mob,special:!!input.special};
       if(actions.jump&&!p.actionPrev.jump)triggerJump(p);
-      if(actions.focus&&!p.actionPrev.focus)triggerFocusAttack(p);
-      if(actions.mob&&!p.actionPrev.mob)triggerMobAbility(p);
-      if(actions.special&&!p.actionPrev.special)triggerSpecialPower(p);
+      if(actions.focus&&!p.actionPrev.focus)p.combatMode=p.combatMode==="focus"?null:"focus";
+      if(actions.mob&&!p.actionPrev.mob)p.combatMode=p.combatMode==="mob"?null:"mob";
+      if(actions.special&&!p.actionPrev.special)p.combatMode=p.combatMode==="special"?null:"special";
       p.actionPrev=actions;
       if(p.targetLockTimer<=0||!p.targetEnemy||p.targetEnemy.hp<=0)p.targetEnemy=null;
       const combat=getClassType(p.selectedClassId);
-      if(p.attackTimer<=0){
-        const target=enemies.filter(e=>e.hp>0).sort((a,b)=>Math.hypot(shortestWorldDx(a.x,p.x),a.y-p.y)-Math.hypot(shortestWorldDx(b.x,p.x),b.y-p.y))[0];
-        if(target&&Math.hypot(shortestWorldDx(target.x,p.x),target.y-p.y)<combat.range){
+      if(p.combatMode==="focus"){
+        if(p.focusCooldown<=0)triggerFocusAttack(p);
+      }else if(p.combatMode==="mob"){
+        if(p.abilityTimer<=0)triggerMobAbility(p);
+      }else if(p.combatMode==="special"){
+        if(p.specialCooldown<=0)triggerSpecialPower(p);
+      }else if(p.attackTimer<=0){
+        const target=nearestEnemies(p,combat.range)[0];
+        if(target){
           if(combat.projectile)launchProjectile(p,target,combat);
           else damageEnemy(target,combat.damage*(1+.1*p.bondBonus));
           p.attackTimer=combat.interval*(1-.1*p.bondBonus);
-          // The visible projectile provides feedback without repeatedly covering the screen with combat toasts.
         }else p.attackTimer=.12;
       }
       if(p.hp<=0){p.hp=p.maxHp;p.x=players[0]?.x??0;p.y=players[0]?.y??0;showToast(p.label+" caught their breath and rejoined!");}
@@ -863,7 +876,8 @@
       e.flash=Math.max(0,e.flash-dt);e.attackTimer-=dt;
       const target=closestPlayer(e.x,e.y);
       const dx=target?shortestWorldDx(target.x,e.x):0,dy=target?target.y-e.y:0,d=target?Math.hypot(dx,dy):Infinity;
-      if(target&&d<=900){
+      const aggroRange=e.aiState==="chasing"?512:256;
+      if(target&&d<=aggroRange){
         if(e.idleTimer>0)e.idleTimer=Math.max(0,e.idleTimer-dt);
         else if(d>34)moveEnemyToward(e,target,dt,dx,dy,d);
         else e.aiState="chasing";
@@ -1139,25 +1153,17 @@
         const tx=nearestWorldX(p.targetEnemy.x,camera.x);ctx.strokeStyle="#ffdf76";ctx.lineWidth=3;ctx.setLineDash([5,4]);
         ctx.beginPath();ctx.arc(tx,p.targetEnemy.y,p.targetEnemy.r+10,0,TAU);ctx.stroke();ctx.setLineDash([]);
       }
-      ctx.fillStyle="#203b35";ctx.fillRect(px-20,p.y-32,40,5);ctx.fillStyle="#ef8c9b";ctx.fillRect(px-20,p.y-32,40*(p.hp/p.maxHp),5);
-      ctx.fillStyle="#26362c";ctx.font="bold 12px system-ui";ctx.textAlign="center";ctx.fillText(p.label,px,p.y-40);
+      ctx.fillStyle="#203b35";ctx.fillRect(px-20,p.y-32,40,5);ctx.fillStyle=p.colour;ctx.fillRect(px-20,p.y-32,40*(p.hp/p.maxHp),5);
+      const modeIcon=p.combatMode==="focus"?"Ⅰ":p.combatMode==="mob"?"✹":p.combatMode==="special"?"✦":"·";
+      ctx.fillStyle="#142622dd";ctx.fillRect(px-9,p.y-24,18,12);ctx.fillStyle="#fff0d9";ctx.font="bold 10px monospace";ctx.textAlign="center";ctx.fillText(modeIcon,px,p.y-15);
     }
     ctx.restore();
     // Personal HUDs stay anchored to each player's joining corner.
-    const progressX=Math.max(12,(w-162)/2);ctx.fillStyle="#142622dd";ctx.fillRect(progressX,62,162,42);ctx.fillStyle="#fff0d9";ctx.font="bold 12px system-ui";ctx.textAlign="left";ctx.fillText("Jar fragments: "+jarFragments,progressX+10,79);ctx.fillText("Cats rescued: "+rescuedCats.size,progressX+10,94);
-    if(godMode||keys.has("KeyB")){
-      ctx.fillStyle="#142622dd";ctx.fillRect(12,112,Math.min(250,w-24),24);
-      ctx.fillStyle="#ffe28b";ctx.font="bold 11px system-ui";ctx.textAlign="left";
-      ctx.fillText((godMode?"GOD MODE  ":"")+(keys.has("KeyB")?"5× SPEED":"").trim(),20,128);
-    }
+    const progressX=Math.max(12,(w-220)/2),progressY=h-62;ctx.fillStyle="#142622ee";ctx.fillRect(progressX,progressY,220,42);ctx.fillStyle="#fff0d9";ctx.font="bold 11px monospace";ctx.textAlign="center";ctx.fillText("FRAGMENTS "+jarFragments+"   CATS "+rescuedCats.size,w/2,progressY+16);
+    ctx.fillStyle="#ffe28b";ctx.fillText((godMode?"GOD ":"")+(speedMode||keys.has("KeyB")?"5× SPEED":""),w/2,progressY+32);
     const active=activePlayers();ctx.font="bold 12px system-ui";ctx.textAlign="left";
     active.forEach(p=>{
-      const x=p.slot===1||p.slot===3?w-158:12;
-      const y=p.slot===2||p.slot===3?h-58:94;
-      ctx.fillStyle="#142622dd";ctx.fillRect(x,y,146,40);
-      ctx.fillStyle=p.colour;ctx.fillRect(x+8,y+9,8,22);
-      ctx.fillStyle="#fff0d9";ctx.fillText(p.label,x+23,y+16);
-      ctx.fillStyle="#f38b9b";ctx.fillText("♥ ".repeat(p.hp)+"♡ ".repeat(Math.max(0,p.maxHp-p.hp)),x+23,y+31);
+      // Player health and combat mode are displayed directly above each character.
     });
     // A newly selected cat visibly drops in from the same corner as its menu.
     for(const p of active){
@@ -1192,7 +1198,7 @@
       const pressed=gp.buttons.some(b=>b&&b.pressed);
       if(pressed&&players.length<MAX_PLAYERS){
         const p=makePlayer("gamepad",gp.index,false);
-        p.menuOpen=true;p.menuPrevConfirm=!!gp.buttons[0]?.pressed;p.menuPrevPause=!!gp.buttons[9]?.pressed;p.menuPrevGod=!!gp.buttons[8]?.pressed;
+        p.menuOpen=true;p.menuPrevConfirm=!!gp.buttons[0]?.pressed;p.menuPrevPause=!!gp.buttons[9]?.pressed;p.menuPrevGod=!!gp.buttons[5]?.pressed;p.menuPrevSpeed=!!gp.buttons[7]?.pressed;
         assigned.add(gp.index);justJoined.add(p.id);
         renderPlayerMenus();
         showToast(p.label+" joined — choose your cat");
@@ -1203,13 +1209,16 @@
       if(!gp||justJoined.has(p.id))continue;
       const anyActivity=gp.buttons.some(b=>b&&b.pressed)||gp.axes.some(axis=>Math.abs(axis)>.22);
       if(p.menuOpen&&anyActivity){
-        if(wakeFadedMenu(p)){p.menuPrevConfirm=!!gp.buttons[0]?.pressed;p.menuPrevPause=!!gp.buttons[9]?.pressed;p.menuPrevGod=!!gp.buttons[8]?.pressed;continue;}
+        if(wakeFadedMenu(p)){p.menuPrevConfirm=!!gp.buttons[0]?.pressed;p.menuPrevPause=!!gp.buttons[9]?.pressed;p.menuPrevGod=!!gp.buttons[5]?.pressed;p.menuPrevSpeed=!!gp.buttons[7]?.pressed;continue;}
         resetPlayerMenuIdle(p);
       }
       const confirm=!!gp.buttons[0]?.pressed;
       const pause=!!gp.buttons[9]?.pressed;
-      const godToggle=!!gp.buttons[8]?.pressed;
+      const godToggle=!!gp.buttons[5]?.pressed;
+      const triggerValue=gp.buttons[7]?.value??(gp.buttons[7]?.pressed?1:0);
+      const speedToggle=triggerValue>.55;
       if(godToggle&&!p.menuPrevGod)toggleGodMode();
+      if(speedToggle&&!p.menuPrevSpeed){speedMode=!speedMode;showToast("5× speed "+(speedMode?"enabled":"disabled"));}
       const stickY=gp.axes[1]||0;
       const up=!!gp.buttons[12]?.pressed||stickY<-.55;
       const down=!!gp.buttons[13]?.pressed||stickY>.55;
@@ -1219,7 +1228,7 @@
         if(confirm&&!p.menuPrevConfirm)activateMenuFocus(p);
       }
       if(pause&&!p.menuPrevPause)togglePlayerMenu(p);
-      p.menuPrevConfirm=confirm;p.menuPrevPause=pause;p.menuPrevUp=up;p.menuPrevDown=down;p.menuPrevGod=godToggle;
+      p.menuPrevConfirm=confirm;p.menuPrevPause=pause;p.menuPrevUp=up;p.menuPrevDown=down;p.menuPrevGod=godToggle;p.menuPrevSpeed=speedToggle;
     }
     renderDiagnostics(pads);
   }
@@ -1264,13 +1273,10 @@
     catch(e){showToast("Fullscreen is not available in this browser.");}
   }
 
-  startButton.addEventListener("click",()=>startAdventure("keyboard1"));
+  continueButton.addEventListener("click",()=>continueAdventure("keyboard1"));
+  startButton.addEventListener("click",newGame);
   godModeButton.addEventListener("click",toggleGodMode);
-  titleSettingsButton.addEventListener("click",openTitleSettings);
   titleExitButton.addEventListener("click",attemptExitGame);
-  settingsFullscreenButton.addEventListener("click",toggleFullscreen);
-  settingsDiagnosticsButton.addEventListener("click",toggleDiagnostics);
-  settingsBackButton.addEventListener("click",closeTitleSettings);
   if(touchMenu)touchMenu.addEventListener("click",()=>togglePlayerMenu(findPlayer("touch")));
   if(touchStick){
     const updateStick=e=>{
