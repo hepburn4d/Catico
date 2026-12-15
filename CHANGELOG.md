@@ -2,6 +2,18 @@
 
 All notable project changes are recorded here.
 
+## 2026-12-15 – Cat adventure design refinement
+
+- Reframed player races as cat types, starting with a ginger tabby and unlocking further cats through rescues.
+- Set Sword and Shield as the starting class and established a target of approximately 20 unlockable RPG classes.
+- Added the ancient jar story, corrupted animal premise, jar-fragment campaign and New Game+ opening gag.
+- Defined automatic enemy attacks and two primary buttons for attack modes and abilities.
+- Agreed solo following camera and co-op centroid camera with zoom limit and maximum player separation.
+- Added proximity-based party-strength bonuses as a co-op incentive.
+- Captured playful boss mechanics (laser pointer and catnip) and randomly generated, discoverable cat personalities.
+- Added the character selection/drop-in menu concept, including cats being picked up into the menu while the world continues.
+- Updated first playable slice and implementation priorities.
+
 ## 2026-12-14 – Coming Soon landing page
 
 - Added a responsive static landing page at `index.html`.
@@ -13,8 +25,7 @@ All notable project changes are recorded here.
 
 - Captured the family vision for a browser-based top-down pixel-art fantasy adventure.
 - Defined exploration, missions, helping/rescuing people and boss encounters as core activities.
-- Added proposed Cat, Human, Elf and Dwarf races and Warrior, Ranger, Mage and Healer classes for discussion.
-- Defined a simple movement + Action + Ability control scheme.
+- Defined a simple movement + two-action control direction.
 - Set solo play and up to three players as requirements.
 - Established local multiplayer first and future online-readiness principles without implementing networking.
 - Defined the first playable slice and early device-testing goals.
