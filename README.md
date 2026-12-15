@@ -28,7 +28,7 @@ Each player can be picked up independently while the world continues for anyone 
 
 ## Current build
 
-The root page is the live Catico game. The first player character now uses an original pixel-art grey tabby soldier, wearing silver armour and a red scarf-cape and carrying a sword and paw-emblem shield. Front, back and side-facing views are included; left-facing movement mirrors the side view. Trees/obstacles and enemies still use simple prototype artwork. Cats can walk behind trees and bushes, which now draw over characters on their far side.
+The root page is the live Catico game. The first player character now uses an original pixel-art grey tabby soldier, wearing silver armour and a red scarf-cape and carrying a sword and paw-emblem shield. Front, back and side-facing views are included; left-facing movement mirrors the side view. Trees/obstacles and enemies still use simple prototype artwork. Cats can walk behind trees and bushes, which draw over characters standing on their far side. Cats can walk behind trees and bushes, which now draw over characters on their far side.
 - The fixed authored atlas contains continents, polar climates, forests, deserts, rivers and mountains. Water and mountains block player movement by default; press **G** to toggle god mode and pass through terrain while exploring. Hold **keyboard B** for 5× movement speed, or toggle 5× speed with controller **right trigger** (Gamepad button 7). Enemies continue to respect terrain obstacles.
 - The world wraps east/west; the north and south ends are polar boundaries.
 - The starting meadow is at X81920, Y40960 near the expanded map centre. Water and mountains block players by default; use G for god mode when scanning the map.
