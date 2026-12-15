@@ -197,7 +197,7 @@
   function findPlayer(source){return players.find(p=>p.source===source)||null;}
   function updateMenu(){
     menuTitle.textContent="Welcome to Catico";
-    menuDescription.textContent="Join with a controller or keyboard. Each player gets their own menu in their own corner.";
+    menuDescription.textContent="Explore to find lost jar fragments and rescue cats. Fragments unlock new classes; rescued cats join your personal roster.";
     startButton.textContent="Join as Player 1";
     addPlayer2Button.textContent="Join as keyboard Player 2";
   }
