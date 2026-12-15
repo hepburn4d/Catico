@@ -49,6 +49,7 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [x] Ease outward player movement smoothly from 420 units to a full stop at the 620-unit co-op tether limit.
 - [x] Add enemy pursuit, automatic close-range attacks, a simple cooldown ability and slow idle wandering when no players are nearby.
 - [x] Add the starter Ginger Tabby / Sword & Shield selection and drop-in flow.
+- [x] Replace the player placeholder block with the first original pixel-art cat soldier sprite.
 - [x] Add separate screen-corner menus for each player, independent controller pause, keyboard-specific menu controls and corner-anchored hearts HUDs.
 - [x] Add a versioned local world save for the fixed atlas identity, explored sectors, defeated authored enemies, collected fragments and rescued cats.
 - [x] Add separate local player profiles for position, hearts, starter selection and difficulty.
