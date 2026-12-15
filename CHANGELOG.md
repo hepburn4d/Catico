@@ -1,5 +1,16 @@
 # Catico — Changelog
 
+## v0.13.0 – Living regions and local co-op focus
+
+- Increased long-grass density and height, with selected grass tufts redrawn in front of nearby cats to create a wading-through-fields effect.
+- Added deterministic trees, bushes, rocks, river reeds and organic winding footpaths.
+- Added low-frequency seeded regional palette and vegetation-density variation with smooth transitions across neighbouring areas.
+- Added a 20-second idle fade for each independent player menu; that player's next controller/keyboard input wakes it without triggering the underlying action.
+- Kept the persistent world seed and existing local saves; bumped the world save schema version while retaining the same atlas identity.
+- Made desktop/TV local play the active development focus; mobile and online play are deferred.
+- Validation: JavaScript syntax check passed. Browser rendering, input wake-up behaviour and frame-rate impact still need hands-on testing.
+
+
 ## v0.12.0 – Seeded living terrain
 
 - Added a persistent per-world 32-bit seed to the world save; older atlas saves receive a seed on first load.
