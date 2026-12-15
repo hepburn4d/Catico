@@ -4,7 +4,7 @@ _Last updated: 2026-12-15_
 
 ## Current phase: First playable game foundation
 
-The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The fixed test arena has been replaced with an endless, chunk-generated landscape. Build v0.4.0 adds independent corner menus for each player, controller-specific pause, keyboard-specific menus, corner-anchored hearts HUDs and a visible drop-in animation.
+The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The fixed test arena has been replaced with an endless, chunk-generated landscape. Build v0.5.0 adds independent corner menus for each player, controller-specific pause, keyboard-specific menus, corner-anchored hearts HUDs and a visible drop-in animation.
 
 ## Agreed direction
 
@@ -66,7 +66,7 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 
 ## Next milestone: Validate independent menus and local co-op controls
 
-Join Player 1 with a controller or keyboard, select the Ginger Tabby and drop into the world. Join Player 2 and confirm their menu appears in a different corner. Open Player 1's menu and then Player 2's menu: both should remain visible independently, and neither should pause the other player. Test each controller's own Menu/Start button, plus Escape for keyboard Player 1 and Backspace for keyboard Player 2. Confirm the hearts HUD stays in each player's corner and the cat drops in from that corner. Check that the build label says v0.4.0.
+Join Player 1 with a controller or keyboard, select the Ginger Tabby and drop into the world. Join Player 2 and confirm their menu appears in a different corner. Open Player 1's menu and then Player 2's menu: both should remain visible independently, and neither should pause the other player. Test each controller's own Menu/Start button, plus Escape for keyboard Player 1 and Backspace for keyboard Player 2. Confirm the hearts HUD stays in each player's corner and the cat drops in from that corner. Check that the build label says v0.5.0.
 
 Use Catico to answer these practical questions before expanding the game:
 
@@ -90,7 +90,7 @@ After feedback, tune movement, collision, attack balance and camera behaviour. T
 - The final cat roster, classes, personalities, story details and future mobile/online support remain design concepts to refine.
 
 
-### v0.4.0 — Independent corner menus
+### v0.5.0 — Independent corner menus
 
 - Replaced the single shared pause overlay with separate per-player corner menus.
 - Controllers join into their own menu; Gamepad button 9 toggles only that controller's menu and button 0 confirms menu choices.
@@ -98,3 +98,13 @@ After feedback, tune movement, collision, attack balance and camera behaviour. T
 - Added corner-anchored personal HUDs and hearts; cats animate into the world from their menu corner.
 - Removed the global Pause button to avoid pausing the wrong player.
 - Validation: JavaScript syntax check and simulated keyboard/controller menu interaction passed. Real browser, physical controller, Steam Deck and GitHub Pages verification remain outstanding.
+
+
+### v0.5.0 — Persistent saves and touchscreen input
+
+- Added versioned local world storage: stable world ID/seed, discovered chunk coordinates and defeated enemy spawn IDs.
+- Added separate local player profiles by player slot, storing last position, current hearts, starter selection and difficulty setting.
+- Added periodic autosave and save-on-page-hide, plus a visible save status indicator.
+- Added a touchscreen join option, virtual joystick, ability button and personal menu button. Touch controls are shown only for a joined touchscreen player on coarse-pointer devices.
+- Added a portrait-orientation hint recommending landscape.
+- Validation: JavaScript syntax passed. Simulated storage round-trip and touch pointer tests are in progress; real device testing remains outstanding.
