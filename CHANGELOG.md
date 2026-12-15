@@ -25,7 +25,7 @@
 
 ## v0.13.0 – Living regions and local co-op focus
 
-- Increased seeded trees, bushes, rocks, river reeds and winding footpaths with smoothly blended regional palettes.
+- Increased long-grass density and height, with selected grass tufts redrawn in front of nearby cats to create a wading-through-fields effect.
 - Added deterministic trees, bushes, rocks, river reeds and organic winding footpaths.
 - Added low-frequency seeded regional palette and vegetation-density variation with smooth transitions across neighbouring areas.
 - Added a 20-second idle fade for each independent player menu; that player's next controller/keyboard input wakes it without triggering the underlying action.
