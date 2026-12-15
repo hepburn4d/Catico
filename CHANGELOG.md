@@ -1,6 +1,18 @@
 # Catico — Changelog
 
-## v0.20.0 — Enemies and four-button combat
+## v0.21.0 — Save menu, exploration toggles and automatic combat modes
+
+- Replaced the wordy title screen with Continue (only when a character save exists), New Game and Exit Game.
+- Continue resumes the last saved character; New Game clears local world and player-profile saves for fresh testing.
+- Mapped controller right bumper to god-mode toggle and right trigger to a 5× speed toggle; keyboard G and hold-B remain available.
+- Changed enemy awareness to 256 units and chase disengagement to 512 units, with wandering outside aggro range.
+- Made B/Y/X select persistent automatic focused, area and class-special combat modes; pressing the selected mode again returns to default class auto-attacks.
+- Removed overhead player names, colour-matched player health bars and added a mode marker beneath each bar.
+- Moved progression and exploration status to the bottom centre, leaving the minimap alone at the top centre; removed the on-screen keyboard guide.
+- Validation: source-level review only; browser, controller and save migration testing still required.
+
+
+## v0.21.0 — Enemies and four-button combat
 
 - Restored enemy presence across the expanded world with one or two deterministic wild encounters in newly explored land sectors. Wild enemy defeats persist using stable encounter IDs.
 - Added A jump, B focused single-target attack, Y low-damage multi-target Mob Burst and X class-specific special power.
