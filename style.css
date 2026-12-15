@@ -275,3 +275,12 @@ button:focus-visible{
   .topbar{top:106px!important;left:50%!important;right:auto!important;bottom:auto!important}
   .top-actions{gap:4px}
 }
+
+/* v0.21.0 — minimalist title screen and centred lower HUD. */
+#game-shell.title-screen .topbar,#game-shell.title-screen #build-version{display:none}
+#welcome .welcome-panel{width:min(360px,calc(100vw - 36px));padding:20px}
+#welcome .title-options{margin:0;gap:10px}
+#welcome .title-option{min-height:52px}
+#god-mode-toggle{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);z-index:5}
+#god-mode-toggle[hidden]{display:none}
+@media(max-width:680px){#god-mode-toggle{bottom:110px}}
