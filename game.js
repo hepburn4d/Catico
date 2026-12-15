@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.16.0";
+  const BUILD_VERSION = "0.17.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -29,6 +29,7 @@
   buildVersionEl.textContent = "Catico v" + BUILD_VERSION;
   const fpsEl = document.getElementById("fps");
   const toastEl = document.getElementById("toast");
+  const godModeButton = document.getElementById("god-mode-toggle");
   const joinHintEls = Array.from(document.querySelectorAll(".join-corner-hint"));
   const TAU = Math.PI * 2;
   const WORLD_WIDTH = 163840;
@@ -295,7 +296,7 @@
       selectedCatId:savedProfile?.selectedCatId||"ginger-tabby",selectedClassId:savedProfile?.selectedClassId||"sword-shield",
       hasSavedPosition:isFixedWorldSave&&Number.isFinite(savedProfile?.x)&&Number.isFinite(savedProfile?.y),difficulty:savedProfile?.difficulty||"normal",
       dropTimer:0,dropFrom:null,
-      menuPrevConfirm:false,menuPrevPause:false,menuPrevUp:false,menuPrevDown:false};
+      menuPrevConfirm:false,menuPrevPause:false,menuPrevUp:false,menuPrevDown:false,menuPrevGod:false};
     players.push(p);
     unlockClassesForPlayer(p,false);
     updateJoinHint();
@@ -364,6 +365,7 @@
         player.menuPrevDown=!!gp?.buttons[13]?.pressed||(gp?.axes[1]||0)>.55;
       }
       welcome.classList.add("hidden");
+      godModeButton.hidden=false;
       updateJoinHint();
       renderPlayerMenus();
       showToast(player.label+" joined — choose your cat");
@@ -638,8 +640,15 @@
     }
     return {x:wrapX(anchorX+Math.cos(preferred)*1280),y:clamp(anchorY+Math.sin(preferred)*1280,player.r,WORLD_HEIGHT-player.r)};
   }
+  function syncGodModeButton(){
+    if(!godModeButton)return;
+    godModeButton.textContent="GOD MODE: "+(godMode?"ON":"OFF");
+    godModeButton.classList.toggle("is-active",godMode);
+    godModeButton.setAttribute("aria-pressed",String(godMode));
+  }
   function toggleGodMode(){
     godMode=!godMode;
+    syncGodModeButton();
     if(!godMode){
       const active=activePlayers();
       for(const player of active){
@@ -1088,7 +1097,7 @@
       const pressed=gp.buttons.some(b=>b&&b.pressed);
       if(pressed&&players.length<MAX_PLAYERS){
         const p=makePlayer("gamepad",gp.index,false);
-        p.menuOpen=true;p.menuPrevConfirm=!!gp.buttons[0]?.pressed;p.menuPrevPause=!!gp.buttons[9]?.pressed;
+        p.menuOpen=true;p.menuPrevConfirm=!!gp.buttons[0]?.pressed;p.menuPrevPause=!!gp.buttons[9]?.pressed;p.menuPrevGod=!!gp.buttons[3]?.pressed;
         assigned.add(gp.index);justJoined.add(p.id);
         renderPlayerMenus();
         showToast(p.label+" joined — choose your cat");
@@ -1104,6 +1113,8 @@
       }
       const confirm=!!gp.buttons[0]?.pressed;
       const pause=!!gp.buttons[9]?.pressed;
+      const godToggle=!!gp.buttons[3]?.pressed;
+      if(godToggle&&!p.menuPrevGod)toggleGodMode();
       const stickY=gp.axes[1]||0;
       const up=!!gp.buttons[12]?.pressed||stickY<-.55;
       const down=!!gp.buttons[13]?.pressed||stickY>.55;
@@ -1113,7 +1124,7 @@
         if(confirm&&!p.menuPrevConfirm)activateMenuFocus(p);
       }
       if(pause&&!p.menuPrevPause)togglePlayerMenu(p);
-      p.menuPrevConfirm=confirm;p.menuPrevPause=pause;p.menuPrevUp=up;p.menuPrevDown=down;
+      p.menuPrevConfirm=confirm;p.menuPrevPause=pause;p.menuPrevUp=up;p.menuPrevDown=down;p.menuPrevGod=godToggle;
     }
     renderDiagnostics(pads);
   }
@@ -1159,6 +1170,7 @@
   }
 
   startButton.addEventListener("click",()=>startAdventure("keyboard1"));
+  godModeButton.addEventListener("click",toggleGodMode);
   titleSettingsButton.addEventListener("click",openTitleSettings);
   titleExitButton.addEventListener("click",attemptExitGame);
   settingsFullscreenButton.addEventListener("click",toggleFullscreen);
@@ -1232,6 +1244,7 @@
   window.addEventListener("pagehide",saveGame);
   window.addEventListener("blur",()=>keys.clear());
   updateMenu();
+  syncGodModeButton();
   if(saveStatus)saveStatus.textContent=isFixedWorldSave?"Atlas loaded":"New atlas";
   ensureChunksAround(WORLD_START.x,WORLD_START.y,CHUNK_SIZE*2);
   refreshActiveChunks(WORLD_START.x,WORLD_START.y,CHUNK_SIZE*2);
