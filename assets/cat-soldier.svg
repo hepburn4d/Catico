@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="64" viewBox="0 0 192 64" shape-rendering="crispEdges">
+<title>Catico cat soldier sprite — front, back and side views</title>
+<defs>
+  <g id="sword"><path fill="#282633" d="M8 20h4v20H8z"/><path fill="#e7d6a2" d="M7 17h6v4H7zM5 20h10v3H5z"/><path fill="#9aa8b0" d="M8 2h4v16H8z"/><path fill="#e8eef0" d="M9 4h2v10H9z"/><path fill="#c58a3d" d="M8 22h4v3H8z"/></g>
+  <g id="shield"><path fill="#272633" d="M2 32h18v17l-9 7-9-7z"/><path fill="#d39a43" d="M4 34h14v13l-7 6-7-6z"/><path fill="#566b83" d="M6 36h10v10l-5 4-5-4z"/><path fill="#f5d58a" d="M9 38h4v3h-4zM7 41h3v3H7zM12 41h3v3h-3zM10 44h4v2h-4z"/></g>
+</defs>
+<!-- Front-facing adventurer -->
+<g transform="translate(0 0)">
+  <ellipse cx="32" cy="59" rx="19" ry="3" fill="#17211f" opacity=".55"/>
+  <use href="#sword" x="0" y="0"/>
+  <path fill="#292633" d="M17 8h5V3h7V1h7v2h7v5h5v18h-4v7H20v-7h-3z"/>
+  <path fill="#727b88" d="M20 9h4V5h7v5h4V5h7v4h4v15H20z"/>
+  <path fill="#f0a18f" d="M21 8h5v8h-5zM39 8h5v8h-5z"/>
+  <path fill="#f3e4d1" d="M22 16h20v9H22zM25 24h14v4H25z"/>
+  <path fill="#4a4b59" d="M28 7h4v7h-4zM35 7h4v5h-4z"/>
+  <path fill="#3d3d4a" d="M23 13h3v3h-3zM39 13h3v3h-3z"/>
+  <path fill="#20232d" d="M25 17h5v6h-5zM35 17h5v6h-5z"/>
+  <path fill="#8ed36c" d="M26 18h3v4h-3zM36 18h3v4h-3z"/>
+  <path fill="#17212a" d="M27 19h1v2h-1zM37 19h1v2h-1z"/>
+  <path fill="#d98b82" d="M31 23h3v2h-3zM32 25h1v2h-1z"/>
+  <path fill="#292633" d="M28 28h8v2h-8z"/>
+  <path fill="#bd4f4e" d="M18 27h28v6h-4v4H22v-4h-4z"/>
+  <path fill="#ed7770" d="M21 28h21v3H21z"/>
+  <path fill="#343844" d="M19 34h26v16H19z"/>
+  <path fill="#aeb8c0" d="M22 35h20v12H22z"/>
+  <path fill="#d9a34d" d="M21 34h22v3H21zM21 46h22v3H21z"/>
+  <path fill="#38485b" d="M26 37h12v9H26z"/>
+  <path fill="#f1d28a" d="M30 38h4v3h-4zM28 41h3v3h-3zM34 41h3v3h-3zM31 44h4v2h-4z"/>
+  <path fill="#292633" d="M20 36h-4v12h5zM44 36h4v12h-5z"/>
+  <path fill="#727b88" d="M17 37h5v9h-5zM42 37h5v9h-5z"/>
+  <path fill="#f3e4d1" d="M17 44h5v4h-5zM42 44h5v4h-5z"/>
+  <path fill="#292633" d="M22 49h8v8h-7zM34 49h8v8h-8z"/>
+  <path fill="#727b88" d="M23 49h6v6h-6zM35 49h6v6h-6z"/>
+  <path fill="#f3e4d1" d="M22 55h8v4h-8zM34 55h8v4h-8z"/>
+  <path fill="#292633" d="M20 58h11v3H19zM33 58h11v3H33z"/>
+  <path fill="#d9a34d" d="M22 50h8v2h-8zM34 50h8v2h-8z"/>
+  <path fill="#555d6b" d="M22 6h4v3h-4zM38 5h4v3h-4z"/>
+</g>
+<!-- Back-facing adventurer -->
+<g transform="translate(64 0)">
+  <ellipse cx="32" cy="59" rx="19" ry="3" fill="#17211f" opacity=".55"/>
+  <use href="#sword" x="0" y="0"/>
+  <path fill="#292633" d="M17 8h5V3h7V1h7v2h7v5h5v18h-4v7H20v-7h-3z"/>
+  <path fill="#727b88" d="M20 9h4V5h7v5h4V5h7v4h4v16H20z"/>
+  <path fill="#f0a18f" d="M21 8h5v8h-5zM39 8h5v8h-5z"/>
+  <path fill="#4a4b59" d="M28 8h4v7h-4zM35 7h4v5h-4z"/>
+  <path fill="#bd4f4e" d="M17 26h30v6l-4 4 3 13-14 8-14-8 3-13-4-4z"/>
+  <path fill="#ed7770" d="M21 30h22v4H21z"/>
+  <path fill="#9e3f48" d="M20 38h5v10h-5zM39 38h5v10h-5zM28 48h8v7h-8z"/>
+  <path fill="#343844" d="M19 34h26v15H19z"/>
+  <path fill="#aeb8c0" d="M22 35h20v11H22z"/>
+  <path fill="#d9a34d" d="M21 34h22v3H21z"/>
+  <path fill="#292633" d="M20 36h-4v12h5zM44 36h4v12h-5z"/>
+  <path fill="#727b88" d="M17 37h5v9h-5zM42 37h5v9h-5z"/>
+  <path fill="#f3e4d1" d="M17 44h5v4h-5zM42 44h5v4h-5z"/>
+  <path fill="#292633" d="M22 49h8v8h-7zM34 49h8v8h-8z"/>
+  <path fill="#727b88" d="M23 49h6v6h-6zM35 49h6v6h-6z"/>
+  <path fill="#f3e4d1" d="M22 55h8v4h-8zM34 55h8v4h-8z"/>
+  <path fill="#292633" d="M20 58h11v3H19zM33 58h11v3H33z"/>
+  <path fill="#d9a34d" d="M22 50h8v2h-8zM34 50h8v2h-8z"/>
+</g>
+<!-- Side-facing adventurer (faces right; canvas renderer flips it for left) -->
+<g transform="translate(128 0)">
+  <ellipse cx="32" cy="59" rx="19" ry="3" fill="#17211f" opacity=".55"/>
+  <use href="#sword" x="2" y="0"/>
+  <path fill="#292633" d="M18 8h5V3h7V1h8v3h7v6h4v15h-4v7H23v-5h-5z"/>
+  <path fill="#727b88" d="M21 9h4V5h7v5h5V5h6v5h4v14H21z"/>
+  <path fill="#f0a18f" d="M22 8h5v8h-5zM39 8h4v7h-4z"/>
+  <path fill="#f3e4d1" d="M24 16h21v9H24zM29 24h13v4H29z"/>
+  <path fill="#4a4b59" d="M29 7h4v7h-4zM37 7h4v5h-4z"/>
+  <path fill="#20232d" d="M36 17h6v6h-6z"/>
+  <path fill="#8ed36c" d="M38 18h3v4h-3z"/>
+  <path fill="#17212a" d="M39 19h1v2h-1z"/>
+  <path fill="#d98b82" d="M43 23h3v2h-3z"/>
+  <path fill="#292633" d="M28 28h9v2h-9z"/>
+  <path fill="#bd4f4e" d="M19 27h27v6l-5 4H23l-4-4z"/>
+  <path fill="#ed7770" d="M22 28h19v3H22z"/>
+  <path fill="#343844" d="M20 34h26v16H20z"/>
+  <path fill="#aeb8c0" d="M23 35h19v12H23z"/>
+  <path fill="#d9a34d" d="M22 34h21v3H22zM22 46h21v3H22z"/>
+  <path fill="#38485b" d="M27 37h11v9H27z"/>
+  <path fill="#f1d28a" d="M30 38h4v3h-4zM28 41h3v3h-3zM34 41h3v3h-3zM31 44h4v2h-4z"/>
+  <path fill="#292633" d="M21 36h-4v12h5zM44 36h4v12h-5z"/>
+  <path fill="#727b88" d="M18 37h5v9h-5zM43 37h5v9h-5z"/>
+  <path fill="#f3e4d1" d="M18 44h5v4h-5zM43 44h5v4h-5z"/>
+  <path fill="#292633" d="M23 49h8v8h-7zM35 49h8v8h-8z"/>
+  <path fill="#727b88" d="M24 49h6v6h-6zM36 49h6v6h-6z"/>
+  <path fill="#f3e4d1" d="M23 55h8v4h-8zM35 55h8v4h-8z"/>
+  <path fill="#292633" d="M21 58h11v3H20zM34 58h11v3H34z"/>
+  <path fill="#d9a34d" d="M23 50h8v2h-8zM35 50h8v2h-8z"/>
+</g>
+</svg>
