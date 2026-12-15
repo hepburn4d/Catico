@@ -1,38 +1,42 @@
-# Our First Game
+# The Cat Adventure
 
-A family-made, browser-based top-down pixel-art fantasy adventure. Designed together by a parent and child, built to play on phones, tablets and PCs.
+A family-made, browser-based top-down pixel-art action RPG. Create a party of cats, explore a strange world, automatically battle corrupted animals, rescue cats, unlock classes and recover the fragments of an ancient jar.
 
 ## Website
 
-The current GitHub Pages entry point is [index.html](index.html), a responsive **Coming Soon** landing page. Once GitHub Pages is enabled for the repository, the site can be opened directly in a browser.
+The current GitHub Pages entry point is [index.html](index.html), a responsive **Coming Soon** landing page. The playable game has not yet been implemented.
 
-## The idea
+## The story
 
-Create a character, explore a rich fantasy world, meet its inhabitants, complete missions, rescue people and take on monsters and bosses. The game should be welcoming to play solo and support up to three players.
+A cat knocks an ancient jar off a shelf and accidentally releases an ancient evil. The evil possesses animals throughout the world, but cats are immune. The cats must rescue others, recover the scattered jar fragments, repair the jar and capture the evil. New Game+ brings back the same fateful jar incident.
 
-Our visual and movement inspiration is *The Legend of Zelda: A Link Between Worlds*, while the world, characters, stories, art and mechanics will be original.
+## How it plays
+
+- Play solo or in local co-op with up to three players.
+- Every hero is a cat. Start as a ginger tabby and rescue other cat types to unlock them.
+- Begin with Sword and Shield; discover and unlock a target roster of around 20 RPG classes.
+- Move while characters automatically attack nearby enemies.
+- Use two main buttons to manage attack modes and abilities.
+- Stay close to teammates to gain cooperative strength bonuses.
+- Explore regions, rescue cats, defeat bosses and find jar fragments.
+
+## Platforms and controls
+
+- Modern mobile, tablet and desktop browsers.
+- Touch controls, keyboard and gamepads such as 8BitDo.
+- Solo camera follows the player. In local co-op, the camera centres between players, zooms out to a limit and keeps the party within a maximum separation.
 
 ## Project status
 
-We are at the concept and design-foundation stage. The landing page is in place, but a playable prototype has not yet been implemented.
-
-See [GAME_DESIGN.md](GAME_DESIGN.md) for the current agreed direction and [PROJECT_STATUS.md](PROJECT_STATUS.md) for the next steps.
-
-## Planned platforms and controls
-
-- Modern mobile, tablet and desktop browsers.
-- Touch controls for phones and tablets.
-- Gamepad support for controllers such as 8BitDo.
-- Keyboard support for desktop testing.
-- Initial target: one to three local players, with solo play always supported.
-- Future online play across separate devices is an architectural consideration, not an initial feature.
+We are at the design and prototype-planning stage. See [GAME_DESIGN.md](GAME_DESIGN.md) for the current design and [PROJECT_STATUS.md](PROJECT_STATUS.md) for the next implementation milestone.
 
 ## Development principles
 
-- Build a small playable slice early and test it on real devices.
-- Keep the game free to play and use free/open-source technology and appropriately licensed assets.
-- Preserve a playable build as the world and systems expand.
-- Involve both family game designers in creative decisions.
+- Build small playable increments and test on real devices.
+- Keep the game free and use free/open-source technology and appropriately licensed assets.
+- Maintain a playable build as the game grows.
+- Involve the family in creative decisions.
+- Record third-party asset sources and licences in [ASSET_CREDITS.md](ASSET_CREDITS.md).
 - Do not add a formal project licence without an explicit decision.
 
 ## How to play
