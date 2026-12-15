@@ -165,7 +165,7 @@ The pause/menu interaction has a distinctive physical gag and gameplay concept:
 - The world continues running while the cat is in the menu; other players and world events continue.
 - When the player returns, their cat is dropped back into the world.
 
-This is intentionally not a conventional full-game pause. It needs careful design for solo play, co-op fairness, safety during combat and menu accessibility. A player in the menu should not be vulnerable to unavoidable damage; possible approaches include temporary protection or a safe pickup state. Whether all players share one party menu or each player has a separate menu remains to be prototyped.
+This is intentionally not a conventional full-game pause. Each player has an independent menu anchored to their own screen corner. Opening a menu safely picks up only that player; the shared world and other players continue. Menu players are not targeted or damaged while absent.
 
 ## 10. Individual menus and drop-in/drop-out play
 
@@ -179,7 +179,7 @@ Each player can independently open a compact, unobtrusive personal menu while th
 - The menu allows a player to change to any class they have personally unlocked and equip any weapon they have personally found/unlocked.
 - Menus remain small and unobtrusive so they do not obscure active players' gameplay.
 
-The initial menu currently presents the starter Ginger Tabby with Sword and Shield and a **Play** action. The full cat/class selection roster will grow into this screen as unlocks are implemented. During play, each player's menu is independently available; Player 1 can open it with Escape/Pause, and the second keyboard test player can use Backspace. The exact touch/controller shortcut and visual layout will be prototyped.
+The current menu presents the starter Ginger Tabby with Sword and Shield, followed by a separate **Drop into the world** action. The full cat/class selection roster will grow into this screen as unlocks are implemented. Keyboard Player 1 uses Escape; keyboard Player 2 uses Backspace. Each controller uses its own Gamepad Menu/Start button (standard button index 9). The primary action button (index 0) and D-pad navigate and confirm that controller's own menu. The menus occupy distinct screen corners, and the player's hearts HUD stays anchored to that corner while active.
 
 ## 11. Shared worlds and personal progression
 
@@ -378,7 +378,7 @@ For each setup, record browser/version, SteamOS or desktop OS mode, controller c
 - How attack targeting and automatic attacks prioritise enemies.
 - Co-op cohesion radius, scaling and bonus types.
 - Maximum camera zoom-out and player separation distance.
-- Exact menu layout and input shortcut for each player.
+- Final touch controls and the full cat/class/loadout menu layout.
 - How inactive menu players are protected while the world continues.
 - Whether party members can be temporarily picked up during boss fights and how safety works.
 - How personality quirks are generated, revealed and configured.
