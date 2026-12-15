@@ -4,7 +4,7 @@ _Last updated: 2026-12-15_
 
 ## Current phase: First playable game foundation
 
-The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas.
+The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The fixed test arena has now been replaced with an endless, chunk-generated landscape.
 
 ## Agreed direction
 
@@ -26,7 +26,7 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - The first player establishes the shared world; guests advance it while earning eligible personal unlock progress.
 - Remote joining/WebRTC and mobile touch are later phases, after desktop local co-op is reliable.
 - Main story: a cat breaks an ancient jar, releasing an evil that possesses animals but not cats. Recover jar fragments, repair the jar and recapture the evil.
-- Phaser 3 remains the provisional technology recommendation.
+- Current implementation is vanilla JavaScript and browser Canvas with no external runtime dependency; Phaser remains an option only if a concrete need emerges.
 
 ## Current deliverables
 
@@ -42,7 +42,7 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [x] Set 60 FPS as the target, full-viewport responsive presentation and configurable graphics preferences.
 - [ ] Confirm GitHub Pages deployment settings and verify the public page.
 - [x] Move the playable Catico experience to the repository root and remove the separate prototype area.
-- [x] Implement placeholder arena, eight-direction keyboard/gamepad movement and obstacle collision.
+- [x] Implement an endless chunk-generated placeholder world, eight-direction keyboard/gamepad movement and obstacle collision.
 - [x] Implement controller press-to-join, independent gamepad assignment and diagnostics.
 - [x] Add solo-follow and early co-op centroid/zoom/tether camera behaviour for up to three players.
 - [x] Add enemy pursuit, automatic close-range attacks and a simple cooldown ability.
@@ -58,16 +58,19 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [ ] Replace placeholders with final pixel art only after mechanics are validated.
 - [ ] Verify the root Catico build on GitHub Pages.
 
-## Next milestone: Hands-on Catico testing
+## Next milestone: Explore the generated world
 
-Use Catico to answer four practical questions before expanding the game:
+Walk in each direction and confirm the camera keeps following, new terrain appears smoothly, obstacles remain solid and enemies appear as you travel. Check that returning to previously visited areas does not regenerate or reset their current-session state. Then continue with hands-on controller and co-op testing.
 
-1. Does eight-direction movement feel responsive at the current speed?
-2. Do the obstacle sizes and collision boundaries feel fair?
-3. Is the automatic attack range and cooldown understandable while moving?
-4. Does the camera remain comfortable with two or three players at different distances?
+Use Catico to answer these practical questions before expanding the game:
 
-Suggested first test: join with keyboard, move around every obstacle and approach the red enemies. Then test one controller, followed by two independent controllers. On Steam Deck, test the built-in controls and USB Xbox controller together. Use Diagnostics to record what the browser actually detects.
+1. Does the world continue generating as you walk beyond the starting area in every direction?
+2. Does eight-direction movement feel responsive at the current speed?
+3. Do obstacle sizes and collision boundaries feel fair?
+4. Is the automatic attack range and cooldown understandable while moving?
+5. Does the camera remain comfortable with two or three players at different distances?
+
+Suggested first test: join with keyboard, explore away from the starting area in several directions, move around obstacles and approach the red enemies. Then test one controller, followed by two independent controllers. On Steam Deck, test the built-in controls and USB Xbox controller together. Use Diagnostics to record what the browser actually detects.
 
 After feedback, tune movement, collision, attack balance and camera behaviour. Then expand the core game systems in small playable steps.
 
@@ -76,6 +79,6 @@ After feedback, tune movement, collision, attack balance and camera behaviour. T
 - Catico is the main playable site at the repository root; it is an early mechanics build.
 - GitHub Pages settings and public deployment have not been verified.
 - The current Catico build has not yet been manually tested in a browser, Steam Big Picture/SteamOS, Steam Deck or with a USB Xbox controller. Its displayed FPS is an in-game estimate, not a verified performance result.
-- The sandbox currently uses browser Canvas with no external runtime dependency. Phaser 3 remains a provisional option for the fuller game and has not been installed or verified.
+- The current game uses browser Canvas with no external runtime dependency. Procedural chunks are generated for the current session only; world persistence and save/load are not implemented. Phaser 3 remains a provisional option for the fuller game and has not been installed or verified.
 - The current build has only basic combat and camera/co-op logic. Character progression, player menus, difficulty/lives, save features and the full game systems are not implemented.
 - The final cat roster, classes, personalities, story details and future mobile/online support remain design concepts to refine.
