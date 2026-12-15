@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.25.0";
+  const BUILD_VERSION = "0.26.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -1023,6 +1023,27 @@
     }
     ctx.restore();
   }
+  function drawWorldAsset(asset,ax,ay,time){
+    const s=asset.size;
+    if(asset.type==="tree"){
+      // The trunk base is the tree's depth anchor; redraw the tree over cats on its far side.
+      ctx.fillStyle="#604a35";ctx.fillRect(ax-4*s,ay-2*s,8*s,31*s);
+      const greens=asset.variant%2?["#376b43","#47864c","#285a3b"]:["#356f46","#4b8b4f","#2e6040"];
+      ctx.fillStyle=greens[0];ctx.beginPath();ctx.arc(ax,ay-31*s,23*s,0,TAU);ctx.fill();
+      ctx.fillStyle=greens[1];ctx.beginPath();ctx.arc(ax-11*s,ay-40*s,14*s,0,TAU);ctx.fill();
+      ctx.fillStyle=greens[2];ctx.beginPath();ctx.arc(ax+12*s,ay-37*s,13*s,0,TAU);ctx.fill();
+      ctx.fillStyle="#77a95a";ctx.fillRect(ax-4*s,ay-47*s,7*s,5*s);
+    }else if(asset.type==="bush"){
+      ctx.fillStyle=asset.variant%2?"#477c48":"#3b7147";ctx.beginPath();ctx.arc(ax-5*s,ay,8*s,0,TAU);ctx.arc(ax+4*s,ay-2*s,9*s,0,TAU);ctx.arc(ax+10*s,ay+2*s,6*s,0,TAU);ctx.fill();
+      ctx.fillStyle="#78a85a";ctx.fillRect(ax-4*s,ay-6*s,4*s,3*s);
+    }else if(asset.type==="rock"){
+      ctx.fillStyle=asset.variant%2?"#858c82":"#777f7b";ctx.beginPath();ctx.moveTo(ax-10*s,ay+5*s);ctx.lineTo(ax-7*s,ay-6*s);ctx.lineTo(ax+1*s,ay-10*s);ctx.lineTo(ax+11*s,ay-2*s);ctx.lineTo(ax+9*s,ay+6*s);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#b4b9a7";ctx.fillRect(ax-4*s,ay-5*s,5*s,3*s);
+    }else if(asset.type==="reeds"){
+      ctx.strokeStyle="#91a85c";ctx.lineWidth=2*s;
+      for(let i=0;i<4;i++){const rx=ax+(i-1.5)*4*s;ctx.beginPath();ctx.moveTo(rx,ay+8*s);ctx.quadraticCurveTo(rx+Math.sin(time*.001+rx*.03)*3*s,ay-3*s,rx+Math.sin(time*.001+rx*.03)*5*s,ay-15*s);ctx.stroke();}
+    }
+  }
   function drawWorldAssets(time,left=-Infinity,right=Infinity,top=-Infinity,bottom=Infinity){
     for(const chunk of chunks.values()){
       const offset=Math.round((camera.x-(chunk.terrain[0]?.x||0))/WORLD_WIDTH)*WORLD_WIDTH;
@@ -1030,25 +1051,27 @@
         if(!tile.assets?.length)continue;
         const x=tile.x+offset;
         if(x+TILE_SIZE<left||x>right||tile.y+TILE_SIZE<top||tile.y>bottom)continue;
+        for(const asset of tile.assets)drawWorldAsset(asset,x+asset.x,tile.y+asset.y,time);
+      }
+    }
+  }
+  function drawForegroundWorldAssets(time,left,right,top,bottom){
+    const active=activePlayers().filter(p=>!p.menuOpening&&p.dropTimer<=0);
+    if(!active.length)return;
+    for(const chunk of chunks.values()){
+      const offset=Math.round((camera.x-(chunk.terrain[0]?.x||0))/WORLD_WIDTH)*WORLD_WIDTH;
+      for(const tile of chunk.terrain){
+        if(!tile.assets?.length)continue;
+        const tileX=tile.x+offset;
+        if(tileX+TILE_SIZE<left||tileX>right||tile.y+TILE_SIZE<top||tile.y>bottom)continue;
         for(const asset of tile.assets){
-          const ax=x+asset.x,ay=tile.y+asset.y,s=asset.size;
-          if(asset.type==="tree"){
-            // Taller canopy and trunk make woodland silhouettes stand out at a glance.
-            ctx.fillStyle="#604a35";ctx.fillRect(ax-4*s,ay-2*s,8*s,31*s);
-            const greens=asset.variant%2?["#376b43","#47864c","#285a3b"]:["#356f46","#4b8b4f","#2e6040"];
-            ctx.fillStyle=greens[0];ctx.beginPath();ctx.arc(ax,ay-31*s,23*s,0,TAU);ctx.fill();
-            ctx.fillStyle=greens[1];ctx.beginPath();ctx.arc(ax-11*s,ay-40*s,14*s,0,TAU);ctx.fill();
-            ctx.fillStyle=greens[2];ctx.beginPath();ctx.arc(ax+12*s,ay-37*s,13*s,0,TAU);ctx.fill();
-            ctx.fillStyle="#77a95a";ctx.fillRect(ax-4*s,ay-47*s,7*s,5*s);
-          }else if(asset.type==="bush"){
-            ctx.fillStyle=asset.variant%2?"#477c48":"#3b7147";ctx.beginPath();ctx.arc(ax-5*s,ay,8*s,0,TAU);ctx.arc(ax+4*s,ay-2*s,9*s,0,TAU);ctx.arc(ax+10*s,ay+2*s,6*s,0,TAU);ctx.fill();
-            ctx.fillStyle="#78a85a";ctx.fillRect(ax-4*s,ay-6*s,4*s,3*s);
-          }else if(asset.type==="rock"){
-            ctx.fillStyle=asset.variant%2?"#858c82":"#777f7b";ctx.beginPath();ctx.moveTo(ax-10*s,ay+5*s);ctx.lineTo(ax-7*s,ay-6*s);ctx.lineTo(ax+1*s,ay-10*s);ctx.lineTo(ax+11*s,ay-2*s);ctx.lineTo(ax+9*s,ay+6*s);ctx.closePath();ctx.fill();
-            ctx.fillStyle="#b4b9a7";ctx.fillRect(ax-4*s,ay-5*s,5*s,3*s);
-          }else if(asset.type==="reeds"){
-            ctx.strokeStyle="#91a85c";ctx.lineWidth=2*s;
-            for(let i=0;i<4;i++){const rx=ax+(i-1.5)*4*s;ctx.beginPath();ctx.moveTo(rx,ay+8*s);ctx.quadraticCurveTo(rx+Math.sin(time*.001+rx*.03)*3*s,ay-3*s,rx+Math.sin(time*.001+rx*.03)*5*s,ay-15*s);ctx.stroke();}
+          if(asset.type!=="tree"&&asset.type!=="bush")continue;
+          const ax=tileX+asset.x,ay=tile.y+asset.y,s=asset.size;
+          const depth=asset.type==="tree"?ay+29*s:ay+9*s;
+          const halfWidth=asset.type==="tree"?25*s:20*s;
+          // A cat on the far side is hidden by the plant; below its base it stays in front.
+          if(active.some(p=>Math.abs(nearestWorldX(ax,p.x)-p.x)<halfWidth+p.r&&p.y+17<depth&&p.y+17>depth-82*s)){
+            drawWorldAsset(asset,ax,ay,time);
           }
         }
       }
@@ -1220,6 +1243,7 @@
       const modeIcon=p.combatMode==="focus"?"Ⅰ":p.combatMode==="mob"?"✹":p.combatMode==="special"?"✦":"·";
       ctx.fillStyle="#142622dd";ctx.fillRect(px-9,py-59,18,12);ctx.fillStyle="#fff0d9";ctx.font="bold 10px monospace";ctx.textAlign="center";ctx.fillText(modeIcon,px,py-50);
     }
+    drawForegroundWorldAssets(time,left,right,top,bottom);
     ctx.restore();
     const active=activePlayers();
     // Compact player cards remain anchored to each player's own screen corner.
