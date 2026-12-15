@@ -265,17 +265,17 @@ For up to three players, a host-and-guests topology (each guest connects to the 
 
 ## 14. World and exploration
 
-The game world is a **fixed, authored cylindrical atlas**, not an endless procedural landscape. It is 8,192 × 4,096 world units, represented as 128 × 64 tiles at 64 world units per tile. Sixteen sectors span east-west and eight sectors span north-south; each sector is 8 × 8 tiles (512 × 512 world units).
+The game world is a **fixed, authored cylindrical atlas**, not an endless procedural landscape. It is currently 16,384 × 8,192 world units, represented as 256 × 128 tiles at 64 world units per tile. Thirty-two sectors span east-west and sixteen sectors span north-south; each sector is 8 × 8 tiles (512 × 512 world units).
 
 Longitude wraps continuously: travelling east or west eventually returns to the same location. Latitude is bounded by the north and south polar edges. Player movement, enemy pursuit, camera framing and collision account for the horizontal seam. The world is represented as an equirectangular map for simple 2D rendering, rather than a physically accurate 3D globe.
 
 Permanent geography is authored in `world-map.js` as normalised continent, mountain, desert, forest and river shapes. Latitude establishes broad climate bands: polar ice, tundra, temperate regions and warmer central latitudes. The first atlas is a foundation and will need visual/geographical refinement.
 
-The atlas is divided into streamable sectors. Nearby sectors are loaded from fixed map data; distant sectors are removed from the active sector cache and reconstructed from the same authored data when revisited. Geography is stable regardless of load/unload cycles. Content encounters (enemy spawns, jar fragments and rescued cats) use authored coordinates and stable IDs rather than random chunk placement. In this first pass, oceans, rivers and mountains are impassable; forest, desert, meadow, grass, tundra and ice tiles are traversable.
+The atlas is divided into streamable sectors. Nearby sectors are loaded from fixed map data; distant sectors are removed from the active sector cache and reconstructed from the same authored data when revisited. Geography is stable regardless of load/unload cycles. Content encounters (enemy spawns, jar fragments and rescued cats) use authored coordinates and stable IDs rather than random chunk placement. During v0.10.0 exploration testing, players can traverse every terrain type, including oceans, rivers and mountains. Enemies remain blocked by water and mountain obstacles; their lightweight local steering tries alternate directions around obstacles and places them into a timed idle state when no nearby step is available. This is a temporary testing rule, not the final traversal design.
 
-The lower-right minimap shows the whole atlas, explored sectors, the starting-area marker and active party positions. A live coordinate readout reports world-unit coordinates (X0000–X8191, Y0000–Y4095) and sector coordinates (Q00-00–Q15-07). F4 toggles sector boundaries and labels in the playfield to help with collaborative map editing.
+The lower-right minimap shows the whole atlas, explored sectors, the starting-area marker and active party positions. A live coordinate readout reports world-unit coordinates (X00000–X16383, Y0000–Y8191) and sector coordinates (Q00-00–Q31-15). F4 toggles sector boundaries and labels in the playfield to help with collaborative map editing.
 
-The atlas starting area is currently a safe meadow near the map centre. Existing player profiles and unlocks are preserved when migrating from the old endless world, but old procedural-world coordinates are not reused. Future work includes more detailed hand-authored geography, proper river/coast connections, region-specific terrain art, villages, dungeons, landmarks and campaign placement.
+The atlas starting area is currently a safe meadow at X8192, Y4096 near the map centre. Existing player profiles and unlocks are preserved when migrating from the old endless world, but old procedural-world coordinates are not reused. Future work includes more detailed hand-authored geography, proper river/coast connections, region-specific terrain art, villages, dungeons, landmarks and campaign placement.
 
 ## 15. Core gameplay loop
 
