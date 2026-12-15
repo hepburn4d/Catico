@@ -1,5 +1,14 @@
 # Catico — Changelog
 
+## v0.7.0 – Ranged attacks and flexible three-player joining
+
+- Added visible Ranger arrows and Mage orbs that travel towards enemies and apply damage on impact, with a brief hit effect.
+- Kept Sword & Shield as a direct close-range attack.
+- Changed player corner allocation to join order, independent of whether a player joins by controller, keyboard or touch. Existing players keep their corner when others join.
+- Added three keyboard layouts (WASD, IJKL and TFGH), allocated to the next available keyboard player. Press 2 or 3 to join the next free keyboard layout during play.
+- Moved the late-join hint away from player corner menus and updated the controls/documentation.
+- Validation: JavaScript syntax and static feature checks passed; real browser, three-player keyboard/controller, projectile feel and GitHub Pages testing remain outstanding.
+
 ## v0.6.2 – Smooth co-op tether
 
 - Replaced the abrupt tether slowdown with a smoothstep curve, beginning at 420 world units and reaching a full stop at 620.
