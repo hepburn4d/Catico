@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.10.0";
+  const BUILD_VERSION = "0.11.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -26,8 +26,8 @@
   const joinHintEl = document.getElementById("join-hint");
   const lateKeyboardJoinButton = document.getElementById("join-keyboard-late");
   const TAU = Math.PI * 2;
-  const WORLD_WIDTH = 16384;
-  const WORLD_HEIGHT = 8192;
+  const WORLD_WIDTH = 163840;
+  const WORLD_HEIGHT = 81920;
   const TILE_SIZE = 64;
   const SECTOR_TILES = 8;
   const CHUNK_SIZE = TILE_SIZE * SECTOR_TILES;
@@ -35,7 +35,7 @@
   const WORLD_TILES_Y = WORLD_HEIGHT / TILE_SIZE;
   const WORLD_SECTORS_X = WORLD_WIDTH / CHUNK_SIZE;
   const WORLD_SECTORS_Y = WORLD_HEIGHT / CHUNK_SIZE;
-  const WORLD_START = {x:8192,y:4096};
+  const WORLD_START = {x:81920,y:40960};
   const WORLD_SAVE_KEY = "catico.world.v1";
   const PROFILE_SAVE_KEY = "catico.profiles.v1";
   function readLocalSave(key){
@@ -44,15 +44,17 @@
   const loadedWorldSave = readLocalSave(WORLD_SAVE_KEY);
   const loadedProfiles = readLocalSave(PROFILE_SAVE_KEY);
   const isLegacyAtlasSave = loadedWorldSave?.worldType === "catico-atlas-v1";
-  const isFixedWorldSave = isLegacyAtlasSave || loadedWorldSave?.worldType === "catico-atlas-v2";
-  if(isLegacyAtlasSave){
-    try{if(!localStorage.getItem("catico.world.atlas.v1"))localStorage.setItem("catico.world.atlas.v1",JSON.stringify(loadedWorldSave));}catch(e){}
+  const isExpandedAtlasSave = loadedWorldSave?.worldType === "catico-atlas-v2";
+  const isFixedWorldSave = isLegacyAtlasSave || isExpandedAtlasSave || loadedWorldSave?.worldType === "catico-atlas-v3";
+  if(isLegacyAtlasSave||isExpandedAtlasSave){
+    const backupKey=isLegacyAtlasSave?"catico.world.atlas.v1":"catico.world.atlas.v2";
+    try{if(!localStorage.getItem(backupKey))localStorage.setItem(backupKey,JSON.stringify(loadedWorldSave));}catch(e){}
   }
   // Preserve the previous endless-world save before the fixed atlas takes over the primary world slot.
   if(loadedWorldSave&&!isFixedWorldSave){
     try{if(!localStorage.getItem("catico.world.legacy.v1"))localStorage.setItem("catico.world.legacy.v1",JSON.stringify(loadedWorldSave));}catch(e){}
   }
-  const worldId = "catico-atlas-v2";
+  const worldId = "catico-atlas-v3";
   const defeatedEnemyIds = new Set(isFixedWorldSave&&Array.isArray(loadedWorldSave?.defeatedEnemies)?loadedWorldSave.defeatedEnemies:[]);
   const collectedFragmentIds = new Set(isFixedWorldSave&&Array.isArray(loadedWorldSave?.collectedFragments)?loadedWorldSave.collectedFragments:[]);
   const rescuedCats = new Map(isFixedWorldSave&&Array.isArray(loadedWorldSave?.rescuedCats)?loadedWorldSave.rescuedCats.filter(v=>v&&typeof v.id==="string"&&typeof v.catId==="string").map(v=>[v.id,v.catId]):[]);
@@ -69,11 +71,12 @@
     {id:"ranger",name:"Ranger",unlockAt:3,range:180,interval:.92,damage:1,projectile:"arrow",projectileSpeed:500,abilityRadius:205,abilityDamage:1,cooldown:2.8},
     {id:"mage",name:"Mage",unlockAt:6,range:150,interval:1.05,damage:2,projectile:"orb",projectileSpeed:360,abilityRadius:175,abilityDamage:2,cooldown:3.8}
   ];
-  const discoveredChunks = new Set(isFixedWorldSave&&!isLegacyAtlasSave&&Array.isArray(loadedWorldSave?.discoveredChunks)?loadedWorldSave.discoveredChunks:[]);
+  const discoveredChunks = new Set(loadedWorldSave?.worldType==="catico-atlas-v3"&&Array.isArray(loadedWorldSave?.discoveredChunks)?loadedWorldSave.discoveredChunks:[]);
   let saveTimer = 0;
   let saveToastShown = false;
   const touchInput = {x:0,y:0,ability:false,pointerId:null};
   const chunks = new Map();
+  let minimapFogDirty=true;
   const obstacles = [];
   const enemies = [];
   const pickups = [];
@@ -133,7 +136,7 @@
     const key=canonicalX+","+cy;if(chunks.has(key))return;
     const left=canonicalX*CHUNK_SIZE,top=cy*CHUNK_SIZE;
     const chunk={terrain:[],obstacles:[],enemies:[],pickups:[]};
-    discoveredChunks.add(key);
+    if(!discoveredChunks.has(key)){discoveredChunks.add(key);minimapFogDirty=true;}
     for(let ty=0;ty<SECTOR_TILES;ty++)for(let tx=0;tx<SECTOR_TILES;tx++){
       const tileX=canonicalX*SECTOR_TILES+tx,tileY=cy*SECTOR_TILES+ty;
       const type=worldTerrainAt(tileX,tileY),x=left+tx*TILE_SIZE,y=top+ty*TILE_SIZE;
@@ -206,7 +209,7 @@
     const index=[0,1,2].find(slot=>!players.some(p=>p.slot===slot));
     if(index===undefined)return null;
     const savedProfile=loadedProfiles?.players?.[index]||null;
-    const p={id:nextPlayerId++,slot:index,label:"Player "+(index+1),x:isFixedWorldSave&&Number.isFinite(savedProfile?.x)?wrapX(savedProfile.x*(isLegacyAtlasSave?2:1)):WORLD_START.x,y:isFixedWorldSave&&Number.isFinite(savedProfile?.y)?clamp(savedProfile.y*(isLegacyAtlasSave?2:1),24,WORLD_HEIGHT-24):WORLD_START.y,
+    const p={id:nextPlayerId++,slot:index,label:"Player "+(index+1),x:isFixedWorldSave&&Number.isFinite(savedProfile?.x)?wrapX(savedProfile.x*(isLegacyAtlasSave?20:isExpandedAtlasSave?10:1)):WORLD_START.x,y:isFixedWorldSave&&Number.isFinite(savedProfile?.y)?clamp(savedProfile.y*(isLegacyAtlasSave?20:isExpandedAtlasSave?10:1),24,WORLD_HEIGHT-24):WORLD_START.y,
       vx:0,vy:0,faceX:1,faceY:0,r:15,speed:230,hp:Number.isFinite(savedProfile?.hp)?Math.max(1,Math.min(9,savedProfile.hp)):9,maxHp:9,attackTimer:.2,abilityTimer:0,
       abilityFlash:0,lastAbilityRadius:145,hitTimer:0,source,gamepadIndex,colour:playerColours[index%playerColours.length],
       joined,menuOpen:!joined,menuFocus:savedProfile?.characterSelected?2:0,characterSelected:!!savedProfile?.characterSelected,
@@ -247,8 +250,11 @@
     const drop=document.createElement("button");drop.type="button";drop.className="menu-drop";
     drop.textContent="Drop into the world";
     drop.addEventListener("click",()=>closePlayerMenu(player));
+    let exit=null;
+    if(player.slot===0){exit=document.createElement("button");exit.type="button";exit.className="menu-exit";exit.textContent="Exit game";exit.addEventListener("click",attemptExitGame);}
     panel.append(title,desc,hearts,cat,classButton,drop);
-    panel._title=title;panel._catButton=cat;panel._classButton=classButton;panel._dropButton=drop;panel._hearts=hearts;
+    if(exit)panel.append(exit);
+    panel._title=title;panel._catButton=cat;panel._classButton=classButton;panel._dropButton=drop;panel._exitButton=exit;panel._hearts=hearts;
     playerMenusEl.appendChild(panel);
     return panel;
   }
@@ -273,9 +279,10 @@
       panel._classButton.setAttribute("aria-pressed",String(p.characterSelected));
       panel._dropButton.disabled=!p.characterSelected;
       panel._dropButton.style.opacity=p.characterSelected?"1":".48";
-      panel._catButton.style.outline=p.menuFocus===0?"2px solid #fff0a6":"none";
-      panel._classButton.style.outline=p.menuFocus===1?"2px solid #fff0a6":"none";
-      panel._dropButton.style.outline=p.menuFocus===2?"2px solid #fff0a6":"none";
+      panel._catButton.classList.toggle("menu-focused",p.menuFocus===0);
+      panel._classButton.classList.toggle("menu-focused",p.menuFocus===1);
+      panel._dropButton.classList.toggle("menu-focused",p.menuFocus===2);
+      if(panel._exitButton)panel._exitButton.classList.toggle("menu-focused",p.menuFocus===3);
       panel._dropButton.textContent=p.characterSelected?"Drop into the world":"Choose a cat or class first";
     }
   }
@@ -306,16 +313,24 @@
     if(player.menuOpen){if(player.characterSelected)closePlayerMenu(player);}
     else openPlayerMenu(player);
   }
+  function menuOptionCount(player){return player?.slot===0?4:3;}
   function moveMenuFocus(player,direction){
     if(!player||!player.menuOpen)return;
-    player.menuFocus=(player.menuFocus+direction+3)%3;
+    const count=menuOptionCount(player);
+    player.menuFocus=(player.menuFocus+direction+count)%count;
     renderPlayerMenus();
   }
   function activateMenuFocus(player){
     if(!player||!player.menuOpen)return;
     if(player.menuFocus===0)cycleCat(player);
     else if(player.menuFocus===1)cycleClass(player);
-    else closePlayerMenu(player);
+    else if(player.menuFocus===2)closePlayerMenu(player);
+    else if(player.menuFocus===3&&player.slot===0)attemptExitGame();
+  }
+  function attemptExitGame(){
+    saveGame();
+    try{window.close();}catch(e){}
+    if(!window.closed)showToast("Your browser may block webpages from closing their own tab. Use the browser close button to exit Catico.");
   }
   function joinKeyboardPlayer(source){
     let player=findPlayer(source);
@@ -336,7 +351,7 @@
   }
   function saveGame(){
     try{
-      const world={version:4,worldType:"catico-atlas-v2",worldId,width:WORLD_WIDTH,height:WORLD_HEIGHT,wrapsEastWest:true,defeatedEnemies:Array.from(defeatedEnemyIds),collectedFragments:Array.from(collectedFragmentIds),rescuedCats:Array.from(rescuedCats,([id,catId])=>({id,catId})),fragments:jarFragments,discoveredChunks:Array.from(discoveredChunks),savedAt:Date.now()};
+      const world={version:5,worldType:"catico-atlas-v3",worldId,width:WORLD_WIDTH,height:WORLD_HEIGHT,wrapsEastWest:true,defeatedEnemies:Array.from(defeatedEnemyIds),collectedFragments:Array.from(collectedFragmentIds),rescuedCats:Array.from(rescuedCats,([id,catId])=>({id,catId})),fragments:jarFragments,discoveredChunks:Array.from(discoveredChunks),savedAt:Date.now()};
       const profilePlayers={...(loadedProfiles?.players||{})};
       for(const p of players){
         profilePlayers[p.slot]={x:p.x,y:p.y,hp:p.hp,maxHp:p.maxHp,characterSelected:p.characterSelected,
@@ -625,7 +640,7 @@
     for(let y=startY;y<=bottom;y+=CHUNK_SIZE){ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();}
     for(let y=startY;y<=bottom;y+=CHUNK_SIZE)for(let x=startX;x<=right;x+=CHUNK_SIZE){
       const sx=((Math.floor(x/CHUNK_SIZE)%WORLD_SECTORS_X)+WORLD_SECTORS_X)%WORLD_SECTORS_X;
-      ctx.fillText("Q"+String(sx).padStart(2,"0")+"-"+String(Math.floor(y/CHUNK_SIZE)).padStart(2,"0"),x+8,y+18);
+      ctx.fillText("Q"+String(sx).padStart(3,"0")+"-"+String(Math.floor(y/CHUNK_SIZE)).padStart(3,"0"),x+8,y+18);
     }
     ctx.restore();
   }
@@ -651,8 +666,8 @@
     const tileX=Math.floor(wrapX(centreX)/TILE_SIZE),tileY=Math.floor(clamp(centreY,0,WORLD_HEIGHT-1)/TILE_SIZE);
     const sectorX=Math.floor(tileX/SECTOR_TILES),sectorY=Math.floor(tileY/SECTOR_TILES);
     ctx.fillStyle="#fff0d9";ctx.font="bold 10px monospace";ctx.textAlign="left";
-    ctx.fillText("X"+String(Math.floor(wrapX(centreX))).padStart(4,"0")+" Y"+String(Math.floor(clamp(centreY,0,WORLD_HEIGHT-1))).padStart(4,"0"),x,y-7);
-    ctx.fillStyle="#f4c96b";ctx.textAlign="right";ctx.fillText("Q"+String(sectorX).padStart(2,"0")+"-"+String(sectorY).padStart(2,"0"),x+mw,y-7);
+    ctx.fillText("X"+String(Math.floor(wrapX(centreX))).padStart(6,"0")+" Y"+String(Math.floor(clamp(centreY,0,WORLD_HEIGHT-1))).padStart(6,"0"),x,y-7);
+    ctx.fillStyle="#f4c96b";ctx.textAlign="right";ctx.fillText("Q"+String(sectorX).padStart(3,"0")+"-"+String(sectorY).padStart(3,"0"),x+mw,y-7);
     ctx.restore();
   }
   function draw(){
@@ -771,8 +786,9 @@
       if(!gp||justJoined.has(p.id))continue;
       const confirm=!!gp.buttons[0]?.pressed;
       const pause=!!gp.buttons[9]?.pressed;
-      const up=!!gp.buttons[12]?.pressed;
-      const down=!!gp.buttons[13]?.pressed;
+      const stickY=gp.axes[1]||0;
+      const up=!!gp.buttons[12]?.pressed||stickY<-.55;
+      const down=!!gp.buttons[13]?.pressed||stickY>.55;
       if(p.menuOpen){
         if(up&&!p.menuPrevUp)moveMenuFocus(p,-1);
         if(down&&!p.menuPrevDown)moveMenuFocus(p,1);
