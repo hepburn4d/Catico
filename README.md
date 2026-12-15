@@ -18,6 +18,9 @@ A cat knocks an ancient jar off a shelf and accidentally releases an ancient evi
 - Move while characters automatically attack nearby enemies.
 - Use two main buttons to manage attack modes and abilities.
 - Stay close to teammates to gain cooperative strength bonuses.
+- Open your own small menu without pausing the other players; change to unlocked classes and found weapons.
+- Start with nine hearts and choose your own difficulty: Easy offers a 10-second timeout; Hard means permanent character death and a named grave.
+- Join another player's world, help progress it and retain eligible personal unlocks for your own adventures. The world owner retains the shared world.
 - Explore regions, rescue cats, defeat bosses and find jar fragments.
 
 ## Platforms and controls
@@ -25,6 +28,10 @@ A cat knocks an ancient jar off a shelf and accidentally releases an ancient evi
 - Modern mobile, tablet and desktop browsers.
 - Touch controls, keyboard and gamepads such as 8BitDo.
 - Solo camera follows the player. In local co-op, the camera centres between players, zooms out to a limit and keeps the party within a maximum separation.
+
+## Progression and co-op
+
+The world is established by its host, while every player keeps an individual profile and unlock progression. Each player's menu and difficulty are independent.
 
 ## Project status
 
