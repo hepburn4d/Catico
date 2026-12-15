@@ -89,7 +89,7 @@ The opening screen is now a navigable main menu with Start Adventure, Settings &
 
 ## Previous update: Living regions and local co-op focus (v0.13.0)
 
-The world now uses its saved seed to create softly changing regional tones and vegetation density, denser long grass, trees, bushes, rocks, reeds and organic winding paths. Foreground grass is selectively redrawn over nearby cats to create the sensation of moving through long grass. Assets are deterministic from tile coordinates and the world seed, so streamed sectors rebuild consistently. Personal menus fade after 10 seconds without input; the owning player can wake their own menu with a controller or keyboard action. The project focus is now local-only desktop/TV play; mobile and online work are deferred. Source-level JavaScript syntax validation passed; visual layout, menu timing and performance need hands-on browser/controller testing.
+The world now uses its saved seed to create softly changing regional tones and vegetation density, denser long grass, trees, bushes, rocks, reeds and organic winding paths. Foreground grass is selectively redrawn over nearby cats to create the sensation of moving through long grass. Assets are deterministic from tile coordinates and the world seed, so streamed sectors rebuild consistently. Personal menus originally faded after 20 seconds without input; the current build shortens that to 10 seconds. The owning player can wake their own menu with a controller or keyboard action. The project focus is now local-only desktop/TV play; mobile and online work are deferred. Source-level JavaScript syntax validation passed; visual layout, menu timing and performance need hands-on browser/controller testing.
 
 ## Previous update: Seeded living terrain (v0.12.0)
 
