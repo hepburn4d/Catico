@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#14272b">
   <meta name="description" content="Catico — a family-made cat adventure. Explore, fight and play together.">
   <title>Catico — A Cat Adventure</title>
-  <link rel="stylesheet" href="style.css?v=0.20.0">
+  <link rel="stylesheet" href="style.css?v=0.21.0">
 </head>
 <body>
   <main id="game-shell">
@@ -16,42 +16,20 @@
       <div class="top-actions">
         <span id="fps">-- FPS</span>
         <span id="save-status" class="save-status">New world</span>
-        <button id="god-mode-toggle" class="god-mode-toggle" type="button" aria-pressed="false" hidden>GOD MODE: OFF</button>
+
         
         <button id="diagnostics-toggle" type="button">Diagnostics <kbd>F3</kbd></button>
         <button id="fullscreen" type="button">Fullscreen</button>
       </div>
     </header>
+    <button id="god-mode-toggle" class="god-mode-toggle" type="button" aria-pressed="false" hidden>GOD MODE: OFF</button>
     <section id="welcome" class="overlay">
       <div class="panel welcome-panel">
-        <p class="eyebrow">A LITTLE WORLD OF BIG ADVENTURES</p>
-        <h1 id="menu-title">Welcome to Catico</h1>
-        <p id="menu-description">Choose your cat and head out into the wild. This first adventure starts with a ginger tabby and Sword &amp; Shield.</p>
-        <div class="character-card">
-          <div class="character-preview" aria-hidden="true"><span></span></div>
-          <div><strong>Ginger Tabby</strong><span>Starter cat · Sword &amp; Shield</span><small>Your first brave adventurer.</small></div>
-        </div>
-        <div class="join-options">
-          <div><strong>Controller</strong><span>Press any button to take control, then use the D-pad or left stick and A to choose.</span></div>
-          <div><strong>Keyboard</strong><span>Use Up/Down or W/S to choose, then Enter or Space.</span></div>
-        </div>
         <div id="title-main-options" class="title-options">
-          <button id="start" class="primary title-option" type="button">Start Adventure</button>
-          <button id="title-settings" class="secondary title-option" type="button">Settings &amp; Controls</button>
+          <button id="continue" class="primary title-option" type="button" hidden>Continue</button>
+          <button id="start" class="secondary title-option" type="button">New Game</button>
           <button id="title-exit" class="tertiary title-option" type="button">Exit Game</button>
         </div>
-        <section id="title-settings-panel" class="title-settings-panel hidden">
-          <h2>Settings &amp; Controls</h2>
-          <p>Play with one to four controllers. The first controller to press a button can navigate this menu. Use the D-pad or left stick to move and A to select.</p>
-          <p><strong>Keyboard:</strong> WASD / arrows to move · Space jump · Q focus attack · E mob ability · N special · Escape menu.</p>
-          <p><strong>Map testing:</strong> G on keyboard or controller Select/Back toggles god mode (ignore water and mountains). You can also use the GOD MODE button · hold keyboard B for 5× movement speed.</p>
-          <div class="title-options">
-            <button id="settings-fullscreen" class="secondary title-option" type="button">Toggle Fullscreen</button>
-            <button id="settings-diagnostics" class="secondary title-option" type="button">Controller Diagnostics</button>
-            <button id="settings-back" class="tertiary title-option" type="button">Back to Main Menu</button>
-          </div>
-        </section>
-        <p class="small">Choose Start Adventure when you're ready. You'll then choose your cat and class before entering the world.</p>
       </div>
     </section>
     <div id="player-menus" aria-live="polite"></div>
@@ -72,17 +50,10 @@
       <div id="gamepads">Waiting for controller information…</div>
       <div id="player-list"></div>
     </aside>
-    <footer class="helpbar">
-      <span><b>Keys 1</b> WASD · Space jump · Q focus · E mob · N special · Esc</span>
-      <span><b>Keys 2</b> IJKL · U jump · O focus · P mob · ; special</span>
-      <span><b>Keys 3</b> TFVH · R jump · Z focus · X mob · C special · Y menu</span>
-      <span><b>Keys 4</b> Numpad · 0 jump · 1 focus · 3 mob · 5 special</span>
-      <span><b>Join</b> controller button or press 2 / 3 / 4</span><span><b>Diagnostics</b> F3</span>
-    </footer>
-    <div id="build-version" class="build-version">Catico v0.20.0</div>
+    <div id="build-version" class="build-version">Catico v0.21.0</div>
     <div id="toast" role="status" aria-live="polite"></div>
   </main>
   <script src="world-map.js?v=0.15.0"></script>
-  <script src="game.js?v=0.20.0"></script>
+  <script src="game.js?v=0.21.0"></script>
 </body>
 </html>
