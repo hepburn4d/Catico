@@ -1,6 +1,6 @@
 # The Cat Adventure
 
-A family-made, browser-based three-quarter top-down pixel-art action RPG, with a slightly angled view that lets you see your cats' faces. Create a party of cats, explore a strange world, automatically battle corrupted animals, rescue cats, unlock classes and recover the fragments of an ancient jar.
+A family-made, desktop-first browser-based three-quarter top-down pixel-art action RPG, with a slightly angled view that lets you see your cats' faces. Play solo or share one computer with friends using controllers. Create a party of cats, explore a strange world, automatically battle corrupted animals, rescue cats, unlock classes and recover the fragments of an ancient jar.
 
 ## Website
 
@@ -31,7 +31,7 @@ A cat knocks an ancient jar off a shelf and accidentally releases an ancient evi
 
 ## Progression and co-op
 
-The world is established by its host, while every player keeps an individual profile and unlock progression. Each player's menu and difficulty are independent. Remote world invitations are a future design goal; a peer-to-peer connection with QR/copy-paste invitations is being considered to avoid operating a traditional game server.
+The world is established by its host, while every player keeps an individual profile and unlock progression. Each player's menu and difficulty are independent. Remote world invitations and mobile play are future possibilities; the first milestone focuses on local controller co-op on one computer.
 
 ## Project status
 
