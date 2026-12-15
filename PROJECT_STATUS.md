@@ -4,7 +4,7 @@ _Last updated: 2026-12-15_
 
 ## Current phase: Placeholder-first mechanics prototype
 
-The repository currently contains a responsive Coming Soon landing page and the agreed game design. The next build phase is deliberately focused on simple placeholder shapes and playable mechanics, not finished art. No playable game has been implemented yet.
+The repository contains the responsive Coming Soon landing page plus a first playable mechanics sandbox in `prototype/`. The sandbox uses placeholder shapes and browser Canvas to test movement, collision, camera response, local input and basic combat. It is an early experiment and has not yet been tested on target hardware.
 
 ## Agreed direction
 
@@ -58,9 +58,9 @@ The repository currently contains a responsive Coming Soon landing page and the 
 - [ ] Replace placeholders with final pixel art only after mechanics are validated.
 - [ ] Publish first playable build on GitHub Pages.
 
-## Next milestone: Playable placeholder arena
+## Next milestone: Test and tune the sandbox
 
-Build a small browser game with:
+Use the current sandbox to validate:
 - a pink player block with a facing/direction indicator;
 - green obstacle/tree blocks with collision;
 - a flat grass-coloured arena and optional subtle grid;
@@ -76,7 +76,7 @@ Tune movement speed, acceleration, collision size, camera smoothing, attack rang
 
 - The current site is a static Coming Soon page, not a playable game.
 - GitHub Pages settings and public deployment have not been verified.
-- No browser, Steam Big Picture/SteamOS, Steam Deck, USB Xbox controller, frame-rate, full-screen scaling or controller testing has been performed.
-- Phaser 3 is provisional and has not yet been installed or verified.
-- No combat, character progression, camera logic, co-op, player menus, difficulty/lives or save features are implemented.
+- The prototype has not yet been manually tested in a browser, Steam Big Picture/SteamOS, Steam Deck or with a USB Xbox controller. Its displayed FPS is an in-game estimate, not a verified performance result.
+- The sandbox currently uses browser Canvas with no external runtime dependency. Phaser 3 remains a provisional option for the fuller game and has not been installed or verified.
+- The sandbox has only basic prototype combat and camera/co-op logic. Character progression, player menus, difficulty/lives, save features and the full game systems are not implemented.
 - The final cat roster, classes, personalities, story details and future mobile/online support remain design concepts to refine.
