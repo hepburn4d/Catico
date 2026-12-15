@@ -398,6 +398,8 @@
   function updatePlayers(dt){
     const active=activePlayers();
     for(const p of active){
+      const nearestAlly=active.filter(other=>other!==p).reduce((best,other)=>Math.min(best,Math.hypot(other.x-p.x,other.y-p.y)),Infinity);
+      p.bondBonus=active.length>1?clamp(1-nearestAlly/220,0,1):0;
       const input=getInput(p);
       let x=input.x,y=input.y;
       const length=Math.hypot(x,y);if(length>1){x/=length;y/=length;}
@@ -418,13 +420,13 @@
       if(p.attackTimer<=0){
         const target=enemies.filter(e=>e.hp>0).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];
         if(target&&Math.hypot(target.x-p.x,target.y-p.y)<combat.range){
-          damageEnemy(target,combat.damage);p.attackTimer=combat.interval;
+          damageEnemy(target,combat.damage*(1+.1*p.bondBonus));p.attackTimer=combat.interval*(1-.1*p.bondBonus);
           showToast(p.label+" attacked with "+combat.name+"!");
         }else p.attackTimer=.12;
       }
       if(input.ability&&p.abilityTimer<=0){
-        p.abilityTimer=combat.cooldown;p.abilityFlash=.32;
-        for(const e of enemies){if(e.hp>0&&Math.hypot(e.x-p.x,e.y-p.y)<combat.abilityRadius)damageEnemy(e,combat.abilityDamage);}
+        p.abilityTimer=combat.cooldown*(1-.1*p.bondBonus);p.abilityFlash=.32;
+        for(const e of enemies){if(e.hp>0&&Math.hypot(e.x-p.x,e.y-p.y)<combat.abilityRadius)damageEnemy(e,combat.abilityDamage*(1+.1*p.bondBonus));}
         showToast(p.label+" used "+combat.name+" power!");
       }
       if(p.hp<=0){p.hp=p.maxHp;p.x=players[0]?.x??0;p.y=players[0]?.y??0;showToast(p.label+" caught their breath and rejoined!");}
