@@ -1,6 +1,6 @@
 # The Cat Adventure
 
-A family-made, desktop-first browser-based three-quarter top-down pixel-art action RPG, with a slightly angled view that lets you see your cats' faces. Play solo or share one computer with friends using controllers. Create a party of cats, explore a strange world, automatically battle corrupted animals, rescue cats, unlock classes and recover the fragments of an ancient jar.
+A family-made, desktop-first browser-based three-quarter top-down pixel-art action RPG, with a slightly angled view that lets you see your cats' faces. Play solo or share one computer with friends using controllers, launched through Steam Big Picture. Create a party of cats, explore a strange world, automatically battle corrupted animals, rescue cats, unlock classes and recover the fragments of an ancient jar.
 
 ## Website
 
