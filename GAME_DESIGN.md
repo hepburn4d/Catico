@@ -112,7 +112,7 @@ When multiple players are active:
 
 - The camera centres on the average position (centroid) of the active players.
 - It smoothly zooms out as players spread apart, up to a defined maximum zoom-out limit.
-- If players reach the maximum allowed separation, movement that would take them farther apart is blocked. The boundary should feel like a soft team tether where possible, with clear feedback when a player reaches it.
+- A soft team tether eases movement that takes a player farther from the party: slowdown begins at 420 world units and follows a smooth curve to a complete stop at 620. Movement back towards teammates remains unrestricted, so regrouping is always possible.
 - As players regroup, the camera smoothly zooms back in.
 - The current exploration world is unbounded, so the camera follows freely without clamping to an outer map edge. Individual generated regions should still keep terrain and collision data available around the active party.
 
@@ -426,3 +426,8 @@ When two or more active party members are within 220 world units of an ally, eac
 ### Late-join guidance (v0.6.1)
 
 The active game displays a compact Player 2 invitation in the opposite corner after Player 1 joins. It explicitly lists both supported join methods: press any button on a second controller, or press **2** on the keyboard. It also reminds keyboard Player 2 of IJKL movement and U for Paw Power. The invitation disappears when Player 2 occupies the slot, keeping the player's own corner HUD/menu clear.
+
+
+### Smooth co-op tether (v0.6.2)
+
+The first implementation uses a smoothstep slowdown based on the player's distance from the average position of the other active party members. Outward movement begins slowing at 420 world units and reaches zero at 620. The tether only reduces the part of movement directed away from the party; movement back towards allies remains unrestricted. These distances are initial tuning values and should be adjusted after playing together.
