@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.19.0";
+  const BUILD_VERSION = "0.20.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -89,6 +89,7 @@
   const pickups = [];
   const projectiles = [];
   const projectileImpacts = [];
+  const combatEffects = [];
   const MAX_PLAYERS = 4;
   const keys = new Set();
   let running = false;
@@ -230,6 +231,21 @@
         chunk.pickups.push({id:feature.id,type:"rescue",catId:feature.catId,x:feature.x,y:feature.y});
       }
     }
+    // Repeatable wild encounters keep newly explored land populated.
+    const wildCount=1+(seededValue(canonicalX,cy,0x41e7)>0.72?1:0);
+    for(let slot=0;slot<wildCount;slot++){
+      const id="wild:"+canonicalX+":"+cy+":"+slot;
+      if(defeatedEnemyIds.has(id))continue;
+      const tileX=canonicalX*SECTOR_TILES+Math.floor(seededValue(canonicalX,cy,0x51a0+slot)*SECTOR_TILES);
+      const tileY=cy*SECTOR_TILES+Math.floor(seededValue(canonicalX,cy,0x51b0+slot)*SECTOR_TILES);
+      const terrain=worldTerrainAt(tileX,tileY);
+      if(terrain==="ocean"||terrain==="river"||terrain==="mountain"||terrain==="ice")continue;
+      const ex=(tileX+.5)*TILE_SIZE+(seededValue(tileX,tileY,0x51c0+slot)-.5)*34;
+      const ey=(tileY+.5)*TILE_SIZE+(seededValue(tileX,tileY,0x51d0+slot)-.5)*34;
+      const roll=seededValue(tileX,tileY,0x51e0+slot);
+      const kind=roll>.78?"possessed-boar":roll>.43?"possessed-fox":"possessed-rabbit";
+      const enemy=makeEnemy(ex,ey,kind);enemy.spawnId=id;chunk.enemies.push(enemy);
+    }
     chunks.set(key,chunk);
   }
   function ensureChunksAround(x,y,radius){
@@ -289,6 +305,8 @@
       vx:0,vy:0,faceX:1,faceY:0,r:15,speed:230,hp:Number.isFinite(savedProfile?.hp)?Math.max(1,Math.min(9,savedProfile.hp)):9,maxHp:9,attackTimer:.2,abilityTimer:0,
       abilityFlash:0,lastAbilityRadius:145,hitTimer:0,source,gamepadIndex,colour:playerColours[index%playerColours.length],
       joined,menuOpen:!joined,menuFocus:savedProfile?.characterSelected?2:0,characterSelected:!!savedProfile?.characterSelected,menuIdleTimer:0,menuFaded:false,
+      jumpTimer:0,focusCooldown:0,specialCooldown:0,targetEnemy:null,targetLockTimer:0,
+      actionPrev:{jump:false,focus:false,mob:false,special:false},
       unlockedCats:Array.isArray(savedProfile?.unlockedCats)?savedProfile.unlockedCats.filter(id=>CAT_TYPES.some(c=>c.id===id)):["ginger-tabby"],
       unlockedClasses:Array.isArray(savedProfile?.unlockedClasses)?savedProfile.unlockedClasses.filter(id=>CLASS_TYPES.some(c=>c.id===id)):["sword-shield"],
       selectedCatId:savedProfile?.selectedCatId||"ginger-tabby",selectedClassId:savedProfile?.selectedClassId||"sword-shield",
@@ -575,9 +593,9 @@
     enemy.hp=Math.max(0,enemy.hp-amount);enemy.flash=.2;
     if(enemy.hp<=0&&enemy.spawnId){defeatedEnemyIds.add(enemy.spawnId);saveGame();}
   }
-  function launchProjectile(player,target,combat){
+  function launchProjectile(player,target,combat,damageOverride=null){
     projectiles.push({x:wrapX(player.x+player.faceX*12),y:player.y+player.faceY*12-5,target,targetX:target.x,targetY:target.y,
-      speed:combat.projectileSpeed||400,damage:combat.damage*(1+.1*player.bondBonus),kind:combat.projectile,life:2.5});
+      speed:combat.projectileSpeed||400,damage:(damageOverride??combat.damage)*(1+.1*player.bondBonus),kind:combat.projectile,life:2.5});
   }
   function updateProjectiles(dt){
     for(let i=projectiles.length-1;i>=0;i--){
@@ -592,6 +610,56 @@
       else projectiles.splice(i,1);
     }
     for(let i=projectileImpacts.length-1;i>=0;i--){projectileImpacts[i].life-=dt;if(projectileImpacts[i].life<=0)projectileImpacts.splice(i,1);}
+  }
+  function nearestEnemies(player,radius=520){
+    return enemies.filter(e=>e.hp>0&&Math.hypot(shortestWorldDx(e.x,player.x),e.y-player.y)<=radius)
+      .sort((a,b)=>Math.hypot(shortestWorldDx(a.x,player.x),a.y-player.y)-Math.hypot(shortestWorldDx(b.x,player.x),b.y-player.y));
+  }
+  function triggerJump(player){
+    if(player.jumpTimer>0)return;
+    player.jumpTimer=.52;combatEffects.push({type:"jump",x:player.x,y:player.y,life:.38,maxLife:.38});
+  }
+  function triggerFocusAttack(player){
+    if(player.focusCooldown>0)return;
+    const target=nearestEnemies(player,560)[0];
+    if(!target){showToast(player.label+" — no enemy in range");return;}
+    player.focusCooldown=.78;player.targetEnemy=target;player.targetLockTimer=.9;
+    const dx=shortestWorldDx(target.x,player.x),dy=target.y-player.y,d=Math.hypot(dx,dy)||1;
+    player.faceX=dx/d;player.faceY=dy/d;
+    damageEnemy(target,(3.4+(player.selectedClassId==="mage"?.4:0))*(1+.1*player.bondBonus));
+    combatEffects.push({type:"focus",x:target.x,y:target.y,angle:Math.atan2(dy,dx),life:.38,maxLife:.38});
+  }
+  function triggerMobAbility(player){
+    if(player.abilityTimer>0)return;
+    const radius=290;player.abilityTimer=3.8;player.abilityFlash=.42;player.lastAbilityRadius=radius;
+    let hitCount=0;
+    for(const target of enemies)if(target.hp>0&&Math.hypot(shortestWorldDx(target.x,player.x),target.y-player.y)<=radius){
+      damageEnemy(target,.9*(1+.1*player.bondBonus));hitCount++;
+    }
+    combatEffects.push({type:"mob",x:player.x,y:player.y,radius,life:.55,maxLife:.55});
+    showToast(player.label+" used Mob Burst · "+hitCount+" enemies hit");
+  }
+  function triggerSpecialPower(player){
+    if(player.specialCooldown>0)return;
+    const targets=nearestEnemies(player,560),classId=player.selectedClassId;player.specialCooldown=6.2;
+    if(classId==="ranger"){
+      targets.slice(0,3).forEach(target=>launchProjectile(player,target,{projectile:"arrow",projectileSpeed:620},2.2));
+      combatEffects.push({type:"volley",x:player.x,y:player.y,life:.55,maxLife:.55});
+      showToast(player.label+" unleashed a triple-shot volley!");
+    }else if(classId==="mage"){
+      const radius=330;
+      for(const target of enemies)if(target.hp>0&&Math.hypot(shortestWorldDx(target.x,player.x),target.y-player.y)<=radius)damageEnemy(target,2.8*(1+.1*player.bondBonus));
+      combatEffects.push({type:"nova",x:player.x,y:player.y,radius,life:.72,maxLife:.72});
+      showToast(player.label+" unleashed an Arcane Nova!");
+    }else{
+      const radius=225;
+      for(const target of enemies)if(target.hp>0&&Math.hypot(shortestWorldDx(target.x,player.x),target.y-player.y)<=radius)damageEnemy(target,3.1*(1+.1*player.bondBonus));
+      combatEffects.push({type:"quake",x:player.x,y:player.y,radius,life:.68,maxLife:.68});
+      showToast(player.label+" unleashed a Pawquake!");
+    }
+  }
+  function updateCombatEffects(dt){
+    for(let i=combatEffects.length-1;i>=0;i--){combatEffects[i].life-=dt;if(combatEffects[i].life<=0)combatEffects.splice(i,1);}
   }
   function showToast(message){
     toastEl.textContent=message;toastEl.classList.add("show");toastTimer=2.2;
@@ -699,31 +767,32 @@
     if(p.source==="keyboard1"){
       const x=(keys.has("ArrowRight")||keys.has("KeyD")?1:0)-(keys.has("ArrowLeft")||keys.has("KeyA")?1:0);
       const y=(keys.has("ArrowDown")||keys.has("KeyS")?1:0)-(keys.has("ArrowUp")||keys.has("KeyW")?1:0);
-      return {x,y,ability:keys.has("Space")};
+      return {x,y,jump:keys.has("Space"),focus:keys.has("KeyQ"),mob:keys.has("KeyE"),special:keys.has("KeyF")};
     }
     if(p.source==="keyboard2"){
       const x=(keys.has("KeyL")?1:0)-(keys.has("KeyJ")?1:0);
       const y=(keys.has("KeyK")?1:0)-(keys.has("KeyI")?1:0);
-      return {x,y,ability:keys.has("KeyU")};
+      return {x,y,jump:keys.has("KeyU"),focus:keys.has("KeyO"),mob:keys.has("KeyP"),special:keys.has("Semicolon")};
     }
     if(p.source==="keyboard3"){
       const x=(keys.has("KeyH")?1:0)-(keys.has("KeyF")?1:0);
       const y=(keys.has("KeyV")?1:0)-(keys.has("KeyT")?1:0);
-      return {x,y,ability:keys.has("KeyR")};
+      return {x,y,jump:keys.has("KeyR"),focus:keys.has("KeyZ"),mob:keys.has("KeyX"),special:keys.has("KeyC")};
     }
     if(p.source==="keyboard4"){
       const x=(keys.has("Numpad6")?1:0)-(keys.has("Numpad4")?1:0);
       const y=(keys.has("Numpad2")?1:0)-(keys.has("Numpad8")?1:0);
-      return {x,y,ability:keys.has("Numpad0")};
+      return {x,y,jump:keys.has("Numpad0"),focus:keys.has("Numpad1"),mob:keys.has("Numpad3"),special:keys.has("Numpad5")};
     }
-    if(p.source==="touch")return {x:touchInput.x,y:touchInput.y,ability:touchInput.ability};
+    if(p.source==="touch")return {x:touchInput.x,y:touchInput.y,jump:false,focus:false,mob:touchInput.ability,special:false};
     const gp=gamepadSnapshot.find(g=>g&&g.index===p.gamepadIndex);
-    if(!gp)return {x:0,y:0,ability:false};
+    if(!gp)return {x:0,y:0,jump:false,focus:false,mob:false,special:false};
     let x=gp.axes[0]||0,y=gp.axes[1]||0;
     if(Math.abs(x)<.18)x=0;if(Math.abs(y)<.18)y=0;
     if(gp.buttons[14]?.pressed)x=-1;if(gp.buttons[15]?.pressed)x=1;
     if(gp.buttons[12]?.pressed)y=-1;if(gp.buttons[13]?.pressed)y=1;
-    return {x:clamp(x,-1,1),y:clamp(y,-1,1),ability:!!gp.buttons[0]?.pressed};
+    return {x:clamp(x,-1,1),y:clamp(y,-1,1),jump:!!gp.buttons[0]?.pressed,focus:!!gp.buttons[1]?.pressed,
+      special:!!gp.buttons[2]?.pressed,mob:!!gp.buttons[3]?.pressed};
   }
 
   function updatePlayers(dt){
@@ -762,6 +831,14 @@
       moveWithCollision(p,dx,dy,godMode);
       p.dropTimer=Math.max(0,p.dropTimer-dt);
       p.attackTimer-=dt;p.abilityTimer-=dt;p.abilityFlash=Math.max(0,p.abilityFlash-dt);p.hitTimer=Math.max(0,p.hitTimer-dt);
+      p.jumpTimer=Math.max(0,p.jumpTimer-dt);p.focusCooldown=Math.max(0,p.focusCooldown-dt);p.specialCooldown=Math.max(0,p.specialCooldown-dt);p.targetLockTimer=Math.max(0,p.targetLockTimer-dt);
+      const actions={jump:!!input.jump,focus:!!input.focus,mob:!!input.mob,special:!!input.special};
+      if(actions.jump&&!p.actionPrev.jump)triggerJump(p);
+      if(actions.focus&&!p.actionPrev.focus)triggerFocusAttack(p);
+      if(actions.mob&&!p.actionPrev.mob)triggerMobAbility(p);
+      if(actions.special&&!p.actionPrev.special)triggerSpecialPower(p);
+      p.actionPrev=actions;
+      if(p.targetLockTimer<=0||!p.targetEnemy||p.targetEnemy.hp<=0)p.targetEnemy=null;
       const combat=getClassType(p.selectedClassId);
       if(p.attackTimer<=0){
         const target=enemies.filter(e=>e.hp>0).sort((a,b)=>Math.hypot(shortestWorldDx(a.x,p.x),a.y-p.y)-Math.hypot(shortestWorldDx(b.x,p.x),b.y-p.y))[0];
@@ -772,14 +849,10 @@
           // The visible projectile provides feedback without repeatedly covering the screen with combat toasts.
         }else p.attackTimer=.12;
       }
-      if(input.ability&&p.abilityTimer<=0){
-        p.abilityTimer=combat.cooldown*(1-.1*p.bondBonus);p.abilityFlash=.32;p.lastAbilityRadius=combat.abilityRadius;
-        for(const e of enemies){if(e.hp>0&&Math.hypot(shortestWorldDx(e.x,p.x),e.y-p.y)<combat.abilityRadius)damageEnemy(e,combat.abilityDamage*(1+.1*p.bondBonus));}
-        showToast(p.label+" used "+combat.name+" power!");
-      }
       if(p.hp<=0){p.hp=p.maxHp;p.x=players[0]?.x??0;p.y=players[0]?.y??0;showToast(p.label+" caught their breath and rejoined!");}
     }
     updateProjectiles(dt);
+    updateCombatEffects(dt);
     collectPickups();
     for(const e of enemies){
       if(e.hp<=0)continue;
@@ -1003,6 +1076,26 @@
       ctx.fillStyle="#24352c";ctx.fillRect(ex-19,e.y-29,38,5);
       ctx.fillStyle="#f4c96b";ctx.fillRect(ex-19,e.y-29,38*(e.hp/e.maxHp),5);
     }
+    for(const effect of combatEffects){
+      const t=1-effect.life/effect.maxLife,ex=nearestWorldX(effect.x,camera.x);
+      ctx.save();ctx.globalAlpha=Math.max(0,1-t);
+      if(effect.type==="focus"){
+        ctx.translate(ex,effect.y);ctx.rotate(effect.angle);ctx.strokeStyle="#fff0a6";ctx.lineWidth=5;
+        ctx.beginPath();ctx.moveTo(-24,-19);ctx.lineTo(19,0);ctx.lineTo(-24,19);ctx.stroke();
+        ctx.strokeStyle="#f28d75";ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,13+t*18,-.8,2.2);ctx.stroke();
+      }else if(effect.type==="jump"){
+        ctx.strokeStyle="#d8e8c0";ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(ex,effect.y+15,10+t*24,4+t*7,0,0,TAU);ctx.stroke();
+      }else if(effect.type==="mob"||effect.type==="nova"||effect.type==="quake"){
+        const radius=effect.radius*(effect.type==="mob"?t:Math.min(1,t*1.25));
+        ctx.strokeStyle=effect.type==="mob"?"#8de8d0":effect.type==="nova"?"#c7a7ff":"#ffcf78";
+        ctx.lineWidth=effect.type==="nova"?8:5;ctx.beginPath();ctx.arc(ex,effect.y,radius,0,TAU);ctx.stroke();
+        if(effect.type!=="mob"){ctx.globalAlpha*=.7;ctx.beginPath();ctx.arc(ex,effect.y,radius*.68,0,TAU);ctx.stroke();}
+      }else if(effect.type==="volley"){
+        ctx.strokeStyle="#ffe4a2";ctx.lineWidth=3;
+        for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(ex,effect.y,18+t*48,i*TAU/3,i*TAU/3+1.05);ctx.stroke();}
+      }
+      ctx.restore();
+    }
     for(const shot of projectiles){
       ctx.save();
       if(shot.kind==="arrow"){
@@ -1022,20 +1115,26 @@
     for(const p of activePlayers()){
       if(p.dropTimer>0)continue;
       const px=nearestWorldX(p.x,camera.x);
-      ctx.fillStyle="#315d42";ctx.beginPath();ctx.ellipse(px,p.y+17,18,7,0,0,TAU);ctx.fill();
+      const jumpProgress=p.jumpTimer>0?1-p.jumpTimer/.52:0;
+      const jumpHeight=p.jumpTimer>0?Math.sin(jumpProgress*Math.PI)*30:0;
+      ctx.fillStyle="#315d42";ctx.beginPath();ctx.ellipse(px,p.y+17,18-jumpHeight*.12,7-jumpHeight*.045,0,0,TAU);ctx.fill();
       if(catSoldierSprite.complete&&catSoldierSprite.naturalWidth>0){
         const frame=Math.abs(p.faceX)>Math.abs(p.faceY)?2:(p.faceY<0?1:0);
         ctx.save();
         if(frame===2&&p.faceX<0){ctx.translate(px*2,0);ctx.scale(-1,1);}
         ctx.imageSmoothingEnabled=false;
         if(p.hitTimer>0)ctx.globalAlpha=.72;
-        ctx.drawImage(catSoldierSprite,frame*64,0,64,64,px-24,p.y-30,48,48);
+        ctx.drawImage(catSoldierSprite,frame*64,0,64,64,px-24,p.y-30-jumpHeight,48,48);
         ctx.restore();
       }else{
         ctx.fillStyle=p.hitTimer>0?"#ffffff":getCatType(p.selectedCatId).colour;ctx.fillRect(px-p.r,p.y-p.r,p.r*2,p.r*2);
         ctx.fillStyle="#604d43";ctx.fillRect(px-10,p.y-10,7,7);ctx.fillRect(px+4,p.y-10,7,7);
       }
-      if(p.abilityFlash>0){ctx.strokeStyle="#fff0a6";ctx.lineWidth=5;ctx.beginPath();ctx.arc(px,p.y,p.lastAbilityRadius*(1-p.abilityFlash/.32),0,TAU);ctx.stroke();}
+      if(p.abilityFlash>0){ctx.strokeStyle="#8de8d0";ctx.lineWidth=4;ctx.beginPath();ctx.arc(px,p.y,p.lastAbilityRadius*(1-p.abilityFlash/.42),0,TAU);ctx.stroke();}
+      if(p.targetLockTimer>0&&p.targetEnemy&&p.targetEnemy.hp>0){
+        const tx=nearestWorldX(p.targetEnemy.x,camera.x);ctx.strokeStyle="#ffdf76";ctx.lineWidth=3;ctx.setLineDash([5,4]);
+        ctx.beginPath();ctx.arc(tx,p.targetEnemy.y,p.targetEnemy.r+10,0,TAU);ctx.stroke();ctx.setLineDash([]);
+      }
       ctx.fillStyle="#203b35";ctx.fillRect(px-20,p.y-32,40,5);ctx.fillStyle="#ef8c9b";ctx.fillRect(px-20,p.y-32,40*(p.hp/p.maxHp),5);
       ctx.fillStyle="#26362c";ctx.font="bold 12px system-ui";ctx.textAlign="center";ctx.fillText(p.label,px,p.y-40);
     }
@@ -1089,7 +1188,7 @@
       const pressed=gp.buttons.some(b=>b&&b.pressed);
       if(pressed&&players.length<MAX_PLAYERS){
         const p=makePlayer("gamepad",gp.index,false);
-        p.menuOpen=true;p.menuPrevConfirm=!!gp.buttons[0]?.pressed;p.menuPrevPause=!!gp.buttons[9]?.pressed;p.menuPrevGod=!!gp.buttons[3]?.pressed;
+        p.menuOpen=true;p.menuPrevConfirm=!!gp.buttons[0]?.pressed;p.menuPrevPause=!!gp.buttons[9]?.pressed;p.menuPrevGod=!!gp.buttons[8]?.pressed;
         assigned.add(gp.index);justJoined.add(p.id);
         renderPlayerMenus();
         showToast(p.label+" joined — choose your cat");
@@ -1100,12 +1199,12 @@
       if(!gp||justJoined.has(p.id))continue;
       const anyActivity=gp.buttons.some(b=>b&&b.pressed)||gp.axes.some(axis=>Math.abs(axis)>.22);
       if(p.menuOpen&&anyActivity){
-        if(wakeFadedMenu(p)){p.menuPrevConfirm=!!gp.buttons[0]?.pressed;p.menuPrevPause=!!gp.buttons[9]?.pressed;p.menuPrevGod=!!gp.buttons[3]?.pressed;continue;}
+        if(wakeFadedMenu(p)){p.menuPrevConfirm=!!gp.buttons[0]?.pressed;p.menuPrevPause=!!gp.buttons[9]?.pressed;p.menuPrevGod=!!gp.buttons[8]?.pressed;continue;}
         resetPlayerMenuIdle(p);
       }
       const confirm=!!gp.buttons[0]?.pressed;
       const pause=!!gp.buttons[9]?.pressed;
-      const godToggle=!!gp.buttons[3]?.pressed;
+      const godToggle=!!gp.buttons[8]?.pressed;
       if(godToggle&&!p.menuPrevGod)toggleGodMode();
       const stickY=gp.axes[1]||0;
       const up=!!gp.buttons[12]?.pressed||stickY<-.55;
@@ -1189,7 +1288,7 @@
   document.getElementById("fullscreen").addEventListener("click",toggleFullscreen);
   document.getElementById("diagnostics-toggle").addEventListener("click",toggleDiagnostics);
   window.addEventListener("keydown",e=>{
-    const controls=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","KeyW","KeyA","KeyS","KeyD","KeyI","KeyJ","KeyK","KeyL","KeyU","KeyT","KeyF","KeyG","KeyH","KeyR","KeyY","KeyV","KeyB","Backspace"];
+    const controls=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","KeyW","KeyA","KeyS","KeyD","KeyI","KeyJ","KeyK","KeyL","KeyU","KeyT","KeyF","KeyG","KeyH","KeyR","KeyY","KeyV","KeyB","KeyQ","KeyE","KeyO","KeyP","KeyZ","KeyX","KeyC","Semicolon","Numpad1","Numpad3","Numpad5","Backspace"];
     if(controls.includes(e.code)||e.code==="Escape")e.preventDefault();
     const wasDown=keys.has(e.code);keys.add(e.code);
     if(e.code==="F3"&&!e.repeat)toggleDiagnostics();
