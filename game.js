@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.11.0";
+  const BUILD_VERSION = "0.12.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -43,6 +43,8 @@
   }
   const loadedWorldSave = readLocalSave(WORLD_SAVE_KEY);
   const loadedProfiles = readLocalSave(PROFILE_SAVE_KEY);
+  // One saved seed drives every decorative detail, so sectors rebuild identically after unloading or reloading.
+  const worldSeed = Number.isInteger(loadedWorldSave?.seed) ? (loadedWorldSave.seed >>> 0) : Math.floor(Math.random() * 4294967296);
   const isLegacyAtlasSave = loadedWorldSave?.worldType === "catico-atlas-v1";
   const isExpandedAtlasSave = loadedWorldSave?.worldType === "catico-atlas-v2";
   const isFixedWorldSave = isLegacyAtlasSave || isExpandedAtlasSave || loadedWorldSave?.worldType === "catico-atlas-v3";
@@ -130,17 +132,42 @@
     if(ny>.39&&ny<.61)return "grass";
     return "meadow";
   }
+  function seededValue(tileX,tileY,salt=0){
+    let value=(worldSeed^Math.imul(tileX+1,0x9e3779b1)^Math.imul(tileY+1,0x85ebca6b)^salt)>>>0;
+    value^=value>>>16;value=Math.imul(value,0x7feb352d);value^=value>>>15;value=Math.imul(value,0x846ca68b);value^=value>>>16;
+    return (value>>>0)/4294967296;
+  }
+  function makeTileDecorations(type,tileX,tileY){
+    if(type!=="grass"&&type!=="meadow")return null;
+    const details=[];
+    if(seededValue(tileX,tileY,1)>.12){
+      const count=seededValue(tileX,tileY,2)>.62?2:1;
+      for(let i=0;i<count;i++){
+        const salt=10+i*7;
+        details.push({
+          x:12+seededValue(tileX,tileY,salt)*40,
+          y:15+seededValue(tileX,tileY,salt+1)*38,
+          height:7+seededValue(tileX,tileY,salt+2)*8,
+          phase:seededValue(tileX,tileY,salt+3)*TAU,
+          sway:2+seededValue(tileX,tileY,salt+4)*2,
+          flower:seededValue(tileX,tileY,salt+5)<(type==="meadow"?.13:.035),
+          flowerTone:Math.floor(seededValue(tileX,tileY,salt+6)*3)
+        });
+      }
+    }
+    return details;
+  }
   function ensureChunk(cx,cy){
     if(cy<0||cy>=WORLD_SECTORS_Y)return;
     const canonicalX=((cx%WORLD_SECTORS_X)+WORLD_SECTORS_X)%WORLD_SECTORS_X;
     const key=canonicalX+","+cy;if(chunks.has(key))return;
     const left=canonicalX*CHUNK_SIZE,top=cy*CHUNK_SIZE;
-    const chunk={terrain:[],obstacles:[],enemies:[],pickups:[]};
+    const chunk={terrain:[],decorations:[],obstacles:[],enemies:[],pickups:[]};
     if(!discoveredChunks.has(key)){discoveredChunks.add(key);minimapFogDirty=true;}
     for(let ty=0;ty<SECTOR_TILES;ty++)for(let tx=0;tx<SECTOR_TILES;tx++){
       const tileX=canonicalX*SECTOR_TILES+tx,tileY=cy*SECTOR_TILES+ty;
       const type=worldTerrainAt(tileX,tileY),x=left+tx*TILE_SIZE,y=top+ty*TILE_SIZE;
-      chunk.terrain.push({tileX,tileY,x,y,type});
+      chunk.terrain.push({tileX,tileY,x,y,type,decorations:makeTileDecorations(type,tileX,tileY)});
       if(type==="mountain")chunk.obstacles.push({x:x+7,y:y+7,w:TILE_SIZE-14,h:TILE_SIZE-14,terrain:"mountain"});
       else if(type==="ocean"||type==="river")chunk.obstacles.push({x,y,w:TILE_SIZE,h:TILE_SIZE,terrain:"water"});
     }
@@ -351,7 +378,7 @@
   }
   function saveGame(){
     try{
-      const world={version:5,worldType:"catico-atlas-v3",worldId,width:WORLD_WIDTH,height:WORLD_HEIGHT,wrapsEastWest:true,defeatedEnemies:Array.from(defeatedEnemyIds),collectedFragments:Array.from(collectedFragmentIds),rescuedCats:Array.from(rescuedCats,([id,catId])=>({id,catId})),fragments:jarFragments,discoveredChunks:Array.from(discoveredChunks),savedAt:Date.now()};
+      const world={version:6,worldType:"catico-atlas-v3",worldId,seed:worldSeed,width:WORLD_WIDTH,height:WORLD_HEIGHT,wrapsEastWest:true,defeatedEnemies:Array.from(defeatedEnemyIds),collectedFragments:Array.from(collectedFragmentIds),rescuedCats:Array.from(rescuedCats,([id,catId])=>({id,catId})),fragments:jarFragments,discoveredChunks:Array.from(discoveredChunks),savedAt:Date.now()};
       const profilePlayers={...(loadedProfiles?.players||{})};
       for(const p of players){
         profilePlayers[p.slot]={x:p.x,y:p.y,hp:p.hp,maxHp:p.maxHp,characterSelected:p.characterSelected,
@@ -635,13 +662,47 @@
     minimapFogCtx.globalCompositeOperation="source-over";minimapFogDirty=false;
   }
   buildMinimap();
-  function drawWorldTerrain(){
+  function drawFieldDetails(tile,x,y,time){
+    const details=tile.decorations;if(!details?.length)return;
+    const meadow=tile.type==="meadow";
+    for(const detail of details){
+      const sway=Math.sin(time*.00135-(x+detail.x)*.009-(y+detail.y)*.003+detail.phase)*detail.sway;
+      ctx.strokeStyle=meadow?"#548b4c":"#477f43";ctx.lineWidth=1.8;ctx.beginPath();
+      for(let blade=-1;blade<=1;blade++){
+        const baseX=x+detail.x+blade*3,baseY=y+detail.y+2;
+        const tipX=baseX+sway+blade*2,tipY=baseY-detail.height+Math.abs(blade)*2;
+        ctx.moveTo(baseX,baseY);ctx.quadraticCurveTo(baseX+sway*.45+blade,baseY-detail.height*.48,tipX,tipY);
+      }
+      ctx.stroke();
+      if(detail.flower){
+        const flowerX=x+detail.x+sway*.7,flowerY=y+detail.y-detail.height+1;
+        ctx.fillStyle=["#f6e6a4","#fff1df","#e8a9b8"][detail.flowerTone];ctx.fillRect(Math.round(flowerX),Math.round(flowerY),3,3);
+      }
+    }
+  }
+  function drawWaterMotion(tile,x,y,time){
+    const river=tile.type==="river",speed=river?.0018:.00105;
+    ctx.save();ctx.globalAlpha=river?.43:.25;ctx.strokeStyle=river?"#b9e9df":"#a7dce9";ctx.lineWidth=river?2:1.4;
+    for(let row=0;row<2;row++){
+      ctx.beginPath();
+      for(let step=0;step<5;step++){
+        const px=x+5+step*14;
+        const py=y+19+row*25+Math.sin(time*speed-px*.012+y*.006+row*.9)*2.2;
+        if(step===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function drawWorldTerrain(time=0){
     for(const chunk of chunks.values()){
       const offset=Math.round((camera.x-(chunk.terrain[0]?.x||0))/WORLD_WIDTH)*WORLD_WIDTH;
       for(const tile of chunk.terrain){
         const x=tile.x+offset,y=tile.y;
         ctx.fillStyle=TERRAIN_COLOURS[tile.type]||"#86bd69";
         ctx.fillRect(x,y,TILE_SIZE+1,TILE_SIZE+1);
+        if(tile.type==="ocean"||tile.type==="river")drawWaterMotion(tile,x,y,time);
+        else if(tile.decorations)drawFieldDetails(tile,x,y,time);
       }
     }
   }
@@ -681,12 +742,12 @@
     ctx.fillStyle="#f4c96b";ctx.textAlign="right";ctx.fillText("Q"+String(sectorX).padStart(3,"0")+"-"+String(sectorY).padStart(3,"0"),x+mw,y-7);
     ctx.restore();
   }
-  function draw(){
+  function draw(time=performance.now()){
     const w=canvas.clientWidth,h=canvas.clientHeight;
     ctx.clearRect(0,0,w,h);ctx.fillStyle="#285b79";ctx.fillRect(0,0,w,h);
     const zoom=camera.zoom;ctx.save();ctx.translate(w/2,h/2);ctx.scale(zoom,zoom);ctx.translate(-camera.x,-camera.y);
     const left=camera.x-w/(2*zoom)-TILE_SIZE,right=camera.x+w/(2*zoom)+TILE_SIZE,top=Math.max(0,camera.y-h/(2*zoom)-TILE_SIZE),bottom=Math.min(WORLD_HEIGHT,camera.y+h/(2*zoom)+TILE_SIZE);
-    drawWorldTerrain();
+    drawWorldTerrain(time);
     drawCoordinateGrid(left,right,top,bottom);
     for(const o of obstacles){
       if(o.terrain==="water")continue;
@@ -838,7 +899,7 @@
     const viewRadius=Math.max(canvas.clientWidth,canvas.clientHeight)/(2*camera.zoom)+CHUNK_SIZE*1.5;
     ensureChunksAround(camera.x,camera.y,viewRadius);
     refreshActiveChunks(camera.x,camera.y,viewRadius);
-    updatePlayers(dt);updateCamera(dt);draw();
+    updatePlayers(dt);updateCamera(dt);draw(time);
     fpsFrames++;fpsTimer+=dt;if(fpsTimer>=.5){fps=Math.round(fpsFrames/fpsTimer);fpsFrames=0;fpsTimer=0;fpsEl.textContent=fps+" FPS";}
     saveTimer+=dt;if(saveTimer>=3){saveTimer=0;saveGame();}
     if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)toastEl.classList.remove("show");}
