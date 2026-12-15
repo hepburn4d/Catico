@@ -2,74 +2,75 @@
 
 _Last updated: 2026-12-15_
 
-## Current phase: Concept refinement – ready for first prototype
+## Current phase: Placeholder-first mechanics prototype
 
-The repository contains the responsive Coming Soon landing page and design foundation. The latest family design discussion has established the game's central cat theme, story premise, camera direction, auto-attack combat concept and local co-op behaviour. No playable game has been implemented yet.
+The repository currently contains a responsive Coming Soon landing page and the agreed game design. The next build phase is deliberately focused on simple placeholder shapes and playable mechanics, not finished art. No playable game has been implemented yet.
 
 ## Agreed direction
 
-- Browser-based three-quarter top-down pixel-art cat adventure for phones, tablets and PCs. Use a slight angle rather than a strict overhead view so players can see their cats' faces.
-- Landscape is the primary phone/tablet orientation, matching the wide-screen PC/TV presentation. Touch movement sits on the left and action buttons on the right; portrait should show a rotate prompt, with orientation lock requested only where supported.
+- Browser-based three-quarter top-down cat adventure, with the final visual target being colourful pixel art.
+- **Prototype art is deliberately temporary:** player cats are pink blocks with a direction marker; trees/obstacles are green or neutral blocks; enemies are red blocks; ground is a flat grass colour; items use distinct simple shapes.
+- Keep rendering separate from simulation so placeholder blocks can later be replaced by cat sprites and environment art without rewriting gameplay.
+- First target is a desktop browser launched through Steam Big Picture as a non-Steam shortcut, with one to three local players using controllers.
 - Solo play and a target of up to three local players.
-- Camera option A: smooth player-follow camera in solo; in co-op, centre on the average player position, zoom out within a limit and prevent players moving beyond a maximum separation.
-- Co-op proximity should reward staying together with a party-strengthening aura/bonus.
-- Randomised/suitable safe starting location after party selection.
-- All player characters are cats. Start as a ginger tabby; unlock further cat types by rescuing cats.
+- Camera: smooth solo player-follow; co-op centroid framing, controlled zoom-out, a maximum separation tether and proximity bonus.
+- All player characters are cats. Start with a ginger tabby; unlock other cat types by rescuing cats.
 - Start with Sword and Shield; unlock classes through exploration. Target around 20 classes.
-- Movement plus two primary buttons; characters automatically attack eligible enemies. Buttons manage attack modes and ability options/activation.
+- Movement plus two primary buttons; characters automatically attack eligible enemies.
 - Bosses may use playful cat-themed mechanics such as laser-pointer distraction and catnip effects.
 - Characters receive generated personalities with quirks discovered through play.
-- Cats should have expressive faces and animated eyes, ears and tails. Fully dilated pupils in a possible 'Murder Mode' are a visual concept; the gameplay role is undecided.
-- Each player can independently open a compact menu; their cat is picked up, while other players continue. Camera tracks only active players.
-- In their menu, players can equip personally unlocked classes and found weapons.
-- Each player has nine hearts/lives and chooses their own difficulty. Easy: ten-second timeout after all hearts are lost. Hard: permanent character death and a named grave.
-- The first player establishes the shared world. Guests advance that world while also earning eligible personal unlock progress that persists in their own profile/world.
-- Remote joining/WebRTC and shareable world invitations are future ideas only; defer implementation until local co-op is reliable.
-- Main story: a cat breaks an ancient jar, releasing an evil that possesses animals but not cats. Recover jar fragments, repair the jar and recapture the evil. New Game+ repeats the jar-breaking opening.
+- Each player can independently open a compact menu; their cat is picked up while other players continue. Camera tracks active players only.
+- Each player has nine hearts/lives and chooses their own difficulty. Easy: ten-second timeout. Hard: permanent character death and a named grave.
+- The first player establishes the shared world; guests advance it while earning eligible personal unlock progress.
+- Remote joining/WebRTC and mobile touch are later phases, after desktop local co-op is reliable.
+- Main story: a cat breaks an ancient jar, releasing an evil that possesses animals but not cats. Recover jar fragments, repair the jar and recapture the evil.
 - Phaser 3 remains the provisional technology recommendation.
 
 ## Current deliverables
 
-- [x] Record initial game concept.
+- [x] Record initial game concept and story.
 - [x] Establish provisional technical direction.
 - [x] Establish asset-credit and licensing expectations.
-- [x] Add responsive Coming Soon landing page at `index.html`.
-- [x] Capture cat-based races, unlockable classes and jar campaign premise.
+- [x] Add responsive Coming Soon landing page at index.html.
+- [x] Capture cat types, unlockable classes and jar campaign premise.
 - [x] Capture solo/co-op camera, party cohesion and menu/drop-in concepts.
-- [x] Capture independent player menus, shared-world ownership and portable personal progression.
+- [x] Capture shared-world ownership and portable personal progression.
 - [x] Capture nine-heart lives system and per-player Easy/Hard consequences.
+- [x] Agree placeholder-first development and separation of rendering from mechanics.
 - [ ] Confirm GitHub Pages deployment settings and verify the public page.
-- [ ] Implement game shell and first playable outdoor area.
+- [ ] Implement Phaser game shell and placeholder test arena.
 - [ ] Implement solo movement, collision and following camera.
-- [ ] Implement keyboard, touch and gamepad input.
-- [ ] Prototype automatic attacks and the two-button combat interface.
+- [ ] Implement keyboard/gamepad input and controller diagnostics.
+- [ ] Tune movement feel and collision using placeholder shapes.
+- [ ] Prototype automatic Sword and Shield attack and two-button interaction.
 - [ ] Add second-player input and co-op camera/tether/cohesion.
-- [ ] Test on phone, tablet and PC with an 8BitDo controller.
-- [ ] Implement individual player menus, class/weapon loadouts and active-player camera tracking.
+- [ ] Expand local play to three controllers and test through Steam Big Picture.
+- [ ] Implement player menus, class/weapon loadouts and active-player camera tracking.
 - [ ] Design and implement host-owned world saves plus portable player profiles.
 - [ ] Prototype nine-heart HUD, per-player difficulty, Easy timeout and Hard permadeath/grave.
 - [ ] Add character selection and local save support.
+- [ ] Replace placeholders with final pixel art only after mechanics are validated.
 - [ ] Publish first playable build on GitHub Pages.
 
-## Next milestone: First playable movement and auto-attack prototype
+## Next milestone: Playable placeholder arena
 
 Build a small browser game with:
-- one ginger tabby placeholder;
-- Sword and Shield class;
-- a safe outdoor starting area selected from a small set of layouts/spawn points;
-- solo camera following the player;
-- smooth movement and collision;
-- gamepad input with independent player assignment, plus keyboard support for solo testing;
-- one basic enemy and one automatic attack;
-- an initial two-button attack/ability interaction.
+- a pink player block with a facing/direction indicator;
+- green obstacle/tree blocks with collision;
+- a flat grass-coloured arena and optional subtle grid;
+- red block enemies and simple visual attack effects;
+- solo following camera and smooth eight-direction movement;
+- keyboard support and independently assigned gamepads;
+- one basic automatic Sword and Shield attack;
+- a small controller diagnostics/join screen.
 
-First make one controller feel good, then add a second player to validate the defining co-op experience: average-position camera, controlled zoom-out, maximum player separation and a proximity-based party bonus. Expand to three players, then add independent drop-in/drop-out menus and verify the camera follows only active players. Mobile and remote multiplayer remain out of scope for this milestone.
+Tune movement speed, acceleration, collision size, camera smoothing, attack range and cooldown as configuration values. Once the solo controls feel good, add a second controller and test co-op framing and tether before moving to three players.
 
 ## Known limitations
 
 - The current site is a static Coming Soon page, not a playable game.
 - GitHub Pages settings and public deployment have not been verified.
-- No browser/device testing has been performed.
-- Phaser 3 is a provisional recommendation, not yet installed or verified.\n- Steam Big Picture launch, Steam Input behaviour and multi-controller browser detection have not yet been tested.
+- No browser, Steam Big Picture or controller testing has been performed.
+- Phaser 3 is provisional and has not yet been installed or verified.
 - No combat, character progression, camera logic, co-op, player menus, difficulty/lives or save features are implemented.
-- The 20-class target, cat roster, personality system, Murder Mode gameplay role, future mobile/online support and story details are design concepts to be refined.
+- The final cat roster, classes, personalities, story details and future mobile/online support remain design concepts to refine.
