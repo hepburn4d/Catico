@@ -1026,6 +1026,7 @@
         const frame=Math.abs(p.faceX)>Math.abs(p.faceY)?2:(p.faceY<0?1:0);
         ctx.save();
         if(frame===2&&p.faceX<0){ctx.translate(px*2,0);ctx.scale(-1,1);}
+        ctx.imageSmoothingEnabled=false;
         if(p.hitTimer>0)ctx.globalAlpha=.72;
         ctx.drawImage(catSoldierSprite,frame*64,0,64,64,px-24,p.y-30,48,48);
         ctx.restore();
