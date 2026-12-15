@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.30.0";
+  const BUILD_VERSION = "0.31.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -189,7 +189,7 @@
   const camera = {x:WORLD_START.x,y:WORLD_START.y,zoom:1};
   const playerColours = ["#f38bb5","#f4c96b","#8fd7d0","#b69ae8"];
   const natureAtlasSprite = new Image();
-  natureAtlasSprite.src = "assets/catico-nature-atlas-clean.png?v=0.30.0";
+  natureAtlasSprite.src = "assets/catico-nature-atlas-clean.png?v=0.31.0";
   const catSoldierSprite = new Image();
   catSoldierSprite.src = "assets/cat-soldier.svg?v=0.23.0";
 
@@ -324,7 +324,7 @@
       const assets=makeTileAssets(type,tileX,tileY,region,false);
       chunk.terrain.push({tileX,tileY,x,y,type,region,texture:makePixelTerrainTexture(type,tileX,tileY),assets});
       // Tree trunks are solid; keep the canopy pass visual-only so cats can walk around the tree.
-      for(const asset of assets){if(asset.type==="tree"){const scale=asset.size;chunk.obstacles.push({x:x+asset.x-4*scale,y:y+asset.y-2*scale,w:10*scale,h:31*scale,terrain:"tree-trunk"});}}
+      for(const asset of assets){if(asset.type==="tree"){const scale=asset.size;chunk.obstacles.push({x:x+asset.x-4*scale,y:y+asset.y-2*scale,w:14*scale,h:43*scale,terrain:"tree-trunk"});}}
       if(type==="mountain")chunk.obstacles.push({x:x+7,y:y+7,w:TILE_SIZE-14,h:TILE_SIZE-14,terrain:"mountain"});
       else if(type==="ocean"||type==="river")chunk.obstacles.push({x,y,w:TILE_SIZE,h:TILE_SIZE,terrain:"water"});
     }
@@ -1111,7 +1111,7 @@
       if(atlasReady){
         // Six tree variants occupy the top row; crop away the tiny stray edge pixels in each cell.
         const col=asset.variant%6;
-        ctx.drawImage(natureAtlasSprite,col*320+12,12,296,390,ax-31*s,ay-80*s,62*s,80*s);
+        ctx.drawImage(natureAtlasSprite,col*320+12,12,296,390,ax-55*s,ay-142*s,110*s,142*s);
       }else{
         ctx.fillStyle="#604a35";ctx.fillRect(ax-4*s,ay-2*s,8*s,31*s);
         const greens=asset.variant%2?["#376b43","#47864c","#285a3b"]:["#356f46","#4b8b4f","#2e6040"];
@@ -1162,8 +1162,8 @@
         for(const asset of tile.assets){
           if(asset.type!=="tree"&&asset.type!=="bush")continue;
           const ax=tileX+asset.x,ay=tile.y+asset.y,s=asset.size;
-          const depth=asset.type==="tree"?ay+29*s:ay+9*s;
-          const halfWidth=asset.type==="tree"?25*s:20*s;
+          const depth=asset.type==="tree"?ay+41*s:ay+9*s;
+          const halfWidth=asset.type==="tree"?53*s:20*s;
           // A cat on the far side is hidden by the plant; below its base it stays in front.
           if(active.some(p=>Math.abs(nearestWorldX(ax,p.x)-p.x)<halfWidth+p.r&&p.y+17<depth&&p.y+17>depth-82*s)){
             drawWorldAsset(asset,ax,ay,time);
@@ -1234,7 +1234,7 @@
     drawWorldAssets(time,left,right,top,bottom);
     drawCoordinateGrid(left,right,top,bottom);
     for(const o of obstacles){
-      if(o.terrain==="water")continue;
+      if(o.terrain==="water"||o.terrain==="tree-trunk")continue;
       ctx.fillStyle="#606b68";ctx.fillRect(o.x,o.y,o.w,o.h);
       ctx.fillStyle="#89938d";ctx.fillRect(o.x+5,o.y+5,o.w-10,o.h-10);
       ctx.fillStyle="#e2e8dc";ctx.beginPath();ctx.moveTo(o.x+o.w*.5,o.y+9);ctx.lineTo(o.x+o.w-13,o.y+o.h-12);ctx.lineTo(o.x+13,o.y+o.h-12);ctx.closePath();ctx.fill();
