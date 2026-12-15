@@ -81,7 +81,7 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 
 ## Latest update: Performance-friendly ground, join prompts and map-testing controls (v0.15.0)
 
-Removed per-tile animated grass blades and foreground redraws in favour of reusable pre-rendered static grass textures. Personal menus now fade after 10 seconds. The central late-join panel is replaced by subtle prompts in unused player corners. Water and mountain terrain blocks player movement again; press G to toggle god mode, which ignores terrain collision, and hold B for 5× movement speed. Keyboard layout 3 uses T/F/V/H because G is reserved for god mode. Source-level checks and deployment are pending; browser performance and collision behaviour need hands-on testing.
+Removed per-tile animated grass blades and foreground redraws in favour of reusable pre-rendered static grass textures. Personal menus now fade after 10 seconds. The central late-join panel is replaced by subtle prompts in unused player corners. Water and mountain terrain blocks player movement again; press G to toggle god mode, which ignores terrain collision, and hold B for 5× movement speed. Keyboard layout 3 uses T/F/V/H because G is reserved for god mode. JavaScript syntax and source-level feature checks passed. GitHub Pages deployment is not yet confirmed; browser performance, terrain collision and menu appearance need hands-on testing.
 
 ## Previous update: Explicit main menu and local co-op flow (v0.14.0)
 
