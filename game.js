@@ -767,7 +767,7 @@
     if(p.source==="keyboard1"){
       const x=(keys.has("ArrowRight")||keys.has("KeyD")?1:0)-(keys.has("ArrowLeft")||keys.has("KeyA")?1:0);
       const y=(keys.has("ArrowDown")||keys.has("KeyS")?1:0)-(keys.has("ArrowUp")||keys.has("KeyW")?1:0);
-      return {x,y,jump:keys.has("Space"),focus:keys.has("KeyQ"),mob:keys.has("KeyE"),special:keys.has("KeyF")};
+      return {x,y,jump:keys.has("Space"),focus:keys.has("KeyQ"),mob:keys.has("KeyE"),special:keys.has("KeyN")};
     }
     if(p.source==="keyboard2"){
       const x=(keys.has("KeyL")?1:0)-(keys.has("KeyJ")?1:0);
@@ -1288,7 +1288,7 @@
   document.getElementById("fullscreen").addEventListener("click",toggleFullscreen);
   document.getElementById("diagnostics-toggle").addEventListener("click",toggleDiagnostics);
   window.addEventListener("keydown",e=>{
-    const controls=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","KeyW","KeyA","KeyS","KeyD","KeyI","KeyJ","KeyK","KeyL","KeyU","KeyT","KeyF","KeyG","KeyH","KeyR","KeyY","KeyV","KeyB","KeyQ","KeyE","KeyO","KeyP","KeyZ","KeyX","KeyC","Semicolon","Numpad1","Numpad3","Numpad5","Backspace"];
+    const controls=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","KeyW","KeyA","KeyS","KeyD","KeyI","KeyJ","KeyK","KeyL","KeyU","KeyT","KeyF","KeyG","KeyH","KeyR","KeyY","KeyV","KeyB","KeyQ","KeyE","KeyN","KeyO","KeyP","KeyZ","KeyX","KeyC","Semicolon","Numpad1","Numpad3","Numpad5","Backspace"];
     if(controls.includes(e.code)||e.code==="Escape")e.preventDefault();
     const wasDown=keys.has(e.code);keys.add(e.code);
     if(e.code==="F3"&&!e.repeat)toggleDiagnostics();
