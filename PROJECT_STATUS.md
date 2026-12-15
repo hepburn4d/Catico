@@ -4,7 +4,7 @@ _Last updated: 2026-12-15_
 
 ## Current phase: First playable game foundation
 
-The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The former endless, chunk-generated landscape has now been replaced by a fixed, authored cylindrical atlas. Build v0.13.0 adds denser long grass with foreground occlusion, seeded trees/bushes/rocks/reeds and winding paths, softly blended regional palettes and vegetation density, plus 20-second idle menu fading. Build v0.12.0 added repeatable seed-based field details, waving grass and wildflowers, and moving water highlights. Build v0.11.0 expanded the atlas by another factor of ten in each dimension, added Player 1's exit option, clearer menu focus and analogue-stick navigation. The family has confirmed that three controllers work together on a PC. Build v0.8.0 added collision-aware party spawning and a cleaner HUD. Build v0.7.0 added visible Ranger/Mage projectiles and join-order player corners with three non-overlapping keyboard layouts. Build v0.6.2 replaced the abrupt co-op tether with a smooth slowdown curve. Build v0.6.1 added late-join guidance. Build v0.6.0 added the first exploration/reward loop: jar fragments, rescued cats, personal cat/class unlocks and distinct corrupted animals.
+The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The former endless, chunk-generated landscape has now been replaced by a fixed, authored cylindrical atlas. Build v0.14.0 adds a navigable main menu with explicit Start Adventure, Settings & Controls and Exit choices; controller input now navigates the title screen rather than silently joining and dismissing it. Build v0.13.0 adds denser long grass with foreground occlusion, seeded trees/bushes/rocks/reeds and winding paths, softly blended regional palettes and vegetation density, plus 20-second idle menu fading. Build v0.12.0 added repeatable seed-based field details, waving grass and wildflowers, and moving water highlights. Build v0.11.0 expanded the atlas by another factor of ten in each dimension, added Player 1's exit option, clearer menu focus and analogue-stick navigation. The family has confirmed that three controllers work together on a PC. Build v0.8.0 added collision-aware party spawning and a cleaner HUD. Build v0.7.0 added visible Ranger/Mage projectiles and join-order player corners with three non-overlapping keyboard layouts. Build v0.6.2 replaced the abrupt co-op tether with a smooth slowdown curve. Build v0.6.1 added late-join guidance. Build v0.6.0 added the first exploration/reward loop: jar fragments, rescued cats, personal cat/class unlocks and distinct corrupted animals.
 
 ## Agreed direction
 
@@ -62,6 +62,7 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [x] Expand deterministic world dressing with dense long grass, foreground grass occlusion, trees, bushes, rocks, reeds and winding paths.
 - [x] Add smoothly blended regional colour palettes and vegetation density derived from the persistent world seed.
 - [x] Fade inactive personal menus after 20 seconds and restore them on that player's next input.
+- [x] Add a navigable title menu with explicit Start Adventure, Settings & Controls and Exit options; controller input no longer starts the game merely by joining.
 - [x] Fix and verify Player 1 WASD/arrow movement in a browser-like input test.
 - [ ] Tune movement feel, collision, camera and attack balance through hands-on testing.
 - [x] Confirm three simultaneous controllers working on a desktop PC.
@@ -78,7 +79,11 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [ ] Replace placeholders with final pixel art only after mechanics are validated.
 - [ ] Verify the root Catico build on GitHub Pages.
 
-## Latest update: Living regions and local co-op focus (v0.13.0)
+## Latest update: Explicit main menu and local co-op flow (v0.14.0)
+
+The opening screen is now a navigable main menu with Start Adventure, Settings & Controls, and Exit Game. Keyboard players can navigate with Up/Down or W/S and confirm with Enter/Space. The first controller button press claims that controller for the title screen but does not start the game; use D-pad/left stick and the primary button to choose. Starting the adventure then opens the existing personal character menu, and the player must explicitly drop into the world. Settings exposes fullscreen and controller diagnostics. Source-level syntax and interaction-flow checks passed; hands-on controller/browser testing remains outstanding.
+
+## Previous update: Living regions and local co-op focus (v0.13.0)
 
 The world now uses its saved seed to create softly changing regional tones and vegetation density, denser long grass, trees, bushes, rocks, reeds and organic winding paths. Foreground grass is selectively redrawn over nearby cats to create the sensation of moving through long grass. Assets are deterministic from tile coordinates and the world seed, so streamed sectors rebuild consistently. Personal menus fade after 20 seconds without input; the owning player can wake their own menu with a controller or keyboard action. The project focus is now local-only desktop/TV play; mobile and online work are deferred. Source-level JavaScript syntax validation passed; visual layout, menu timing and performance need hands-on browser/controller testing.
 
