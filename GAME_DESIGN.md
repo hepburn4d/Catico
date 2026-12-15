@@ -603,3 +603,10 @@ Authored Pawhaven zones now have stable IDs and display names: Whiskerwick Villa
 Landmark coordinates are authored for Whiskerwick Village, Hollowroot Burrow, Northwatch Lookout, the Old Lighthouse, Shipwreck Cove and Gullrock Islet. The village and lighthouse appear as small markers on the existing full-world minimap. The dungeon, shipwreck and islet remain unmarked/hidden at this stage. These are location data only: no building interiors, dungeon gameplay, shipwreck interaction, sailing or village growth have been implemented yet.
 
 The world save identity advances to `catico-atlas-v4`. Existing v1/v2/v3 fixed-atlas saves remain recognised, preserving collected fragments, rescued cats and defeated enemy IDs. Existing player profile positions are retained where the new geography still provides walkable land; a saved position now in ocean, river or impassable mountain terrain safely falls back to the Pawhaven starting point without losing the character's unlocks. No atlas dimensions or sector sizes change.
+
+
+## 34. Fractured island coastlines (v0.24.0)
+
+The archipelago should read as a geologically fractured world rather than a collection of rounded blobs. Authored island outlines are refined into angular fault-cut silhouettes with short irregular facets, projecting headlands, notches and broken-looking edges. The established island footprints and positions remain the foundation; the starting coordinate, named Pawhaven zones, landmarks and encounter coordinates are retained.
+
+Coast terrain uses a target mix of approximately 50% sandy beach shoreline, with the remainder split between steep cliff sections and exposed rocky shore. Beach sections use warm pale sand; cliffs and rocky edges use darker, cooler stone colours. This is a visual geography treatment for now: cliff sections do not yet create separate traversal rules or fall hazards.
