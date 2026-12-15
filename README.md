@@ -2,7 +2,7 @@
 
 **Catico** is a family-made browser game about cats saving the world. The long-term vision is a colourful three-quarter top-down pixel-art action RPG for solo play and local co-op with up to four players.
 
-The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.23.0**; its version is also shown at the bottom of the game screen. This build introduces the authored Pawhaven starting island, named sub-zones and an archipelago atlas while retaining the existing world scale:
+The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.24.0**; its version is also shown at the bottom of the game screen. This build refines the archipelago with fractured, fault-cut island silhouettes and varied coastlines: roughly half sandy beach, with the remainder split between cliffs and exposed rock. Existing world scale, named zones and authored story locations are retained:
 
 **https://hepburn4d.github.io/Catico/**
 
