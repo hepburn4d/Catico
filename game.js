@@ -7,9 +7,16 @@
   const diagnostics = document.getElementById("diagnostics");
   const gamepadsEl = document.getElementById("gamepads");
   const playerListEl = document.getElementById("player-list");
+  const menuTitle = document.getElementById("menu-title");
+  const menuDescription = document.getElementById("menu-description");
+  const startButton = document.getElementById("start");
+  const addPlayer2Button = document.getElementById("add-player2");
+  const buildVersionEl = document.getElementById("build-version");
+  buildVersionEl.textContent = "Catico v" + BUILD_VERSION;
   const fpsEl = document.getElementById("fps");
   const toastEl = document.getElementById("toast");
   const TAU = Math.PI * 2;
+  const BUILD_VERSION = "0.3.0";
   const CHUNK_SIZE = 640;
   const worldSeed = Math.floor(Math.random() * 0x7fffffff);
   const chunks = new Map();
@@ -25,12 +32,14 @@
   let toastTimer = 0;
   let gamepadSnapshot = [];
   let nextPlayerId = 1;
+  let menuPlayerId = null;
+  let pendingKeyboardP2 = false;
 
   const players = [];
   const camera = {x:0,y:0,zoom:1};
   const playerColours = ["#f38bb5","#f4c96b","#8fd7d0"];
 
-  function makeEnemy(x,y){return {x,y,r:18,hp:3,maxHp:3,speed:56,attackTimer:0,flash:0};}
+  function makeEnemy(x,y){return {x,y,r:18,hp:3,maxHp:3,speed:56,attackTimer:0,flash:0,wanderX:Math.random()*2-1,wanderY:Math.random()*2-1,wanderTimer:1+Math.random()*3};}
   function seededRandom(seed){
     let state=seed>>>0;
     return ()=>{state=(state+0x6D2B79F5)|0;let t=state;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};
@@ -77,15 +86,61 @@
       obstacles.push(...chunk.obstacles);enemies.push(...chunk.enemies);
     }
   }
-  function makePlayer(source, gamepadIndex=null){
-    const index=players.length;
-    const p={id:nextPlayerId++,label:"Player "+(index+1),x:(index-1)*54,y:0,
+  function makePlayer(source, gamepadIndex=null, joined=true){
+    const index=source==="keyboard2"?1:(source==="keyboard1"?0:players.length);
+    const p={id:nextPlayerId++,label:"Player "+(index+1),x:index*54,y:0,
       vx:0,vy:0,faceX:1,faceY:0,r:15,speed:230,hp:5,maxHp:5,attackTimer:.2,abilityTimer:0,
-      abilityFlash:0,hitTimer:0,source,gamepadIndex,colour:playerColours[index],joined:true};
+      abilityFlash:0,hitTimer:0,source,gamepadIndex,colour:playerColours[index%playerColours.length],joined};
     players.push(p);
-    showToast(p.label+" joined"+(gamepadIndex===null?" with keyboard":" on controller "+gamepadIndex));
-    welcome.classList.add("hidden");
+    if(joined)showToast(p.label+" joined"+(gamepadIndex===null?" with keyboard":" on controller "+gamepadIndex));
     return p;
+  }
+  function findPlayer(source){return players.find(p=>p.source===source)||null;}
+  function updateMenu(player=null){
+    if(player){
+      menuTitle.textContent=player.label+" is taking a break";
+      menuDescription.textContent="Your cat is safely picked up. The world keeps going for anyone still playing.";
+      startButton.textContent="Return to adventure";
+    }else{
+      menuTitle.textContent="Welcome to Catico";
+      menuDescription.textContent="Choose your cat and head out into the wild. This first adventure starts with a ginger tabby and Sword & Shield.";
+      startButton.textContent="Play";
+    }
+    addPlayer2Button.textContent=pendingKeyboardP2?"Player 2 added for testing":"Add keyboard Player 2";
+  }
+  function openPlayerMenu(player){
+    if(player)player.joined=false;
+    menuPlayerId=player?player.id:null;
+    updateMenu(player);
+    welcome.classList.remove("hidden");
+  }
+  function playFromMenu(){
+    let player=menuPlayerId===null?findPlayer("keyboard1"):players.find(p=>p.id===menuPlayerId);
+    if(!player)player=makePlayer("keyboard1",null,false);
+    player.joined=true;
+    if(pendingKeyboardP2){
+      let second=findPlayer("keyboard2");
+      if(!second)second=makePlayer("keyboard2",null,false);
+      second.joined=true;
+      pendingKeyboardP2=false;
+      showToast("Player 2 joined with IJKL");
+    }
+    menuPlayerId=null;
+    welcome.classList.add("hidden");
+    showToast(player.label+" is back in the adventure");
+  }
+  function togglePendingKeyboardP2(){
+    pendingKeyboardP2=!pendingKeyboardP2;
+    updateMenu(menuPlayerId===null?null:players.find(p=>p.id===menuPlayerId));
+  }
+  function addKeyboardPlayer2(){
+    let player=findPlayer("keyboard2");
+    if(!player)player=makePlayer("keyboard2",null,false);
+    if(player.joined){showToast("Player 2 is already in the world");return;}
+    player.joined=true;
+    showToast("Player 2 joined — move with IJKL");
+    if(!welcome.classList.contains("hidden"))return;
+    if(menuPlayerId===player.id){menuPlayerId=null;welcome.classList.add("hidden");}
   }
 
   function showToast(message){
@@ -119,10 +174,15 @@
     return best;
   }
   function getInput(p){
-    if(p.source==="keyboard"){
-      let x=(keys.has("ArrowRight")||keys.has("KeyD")?1:0)-(keys.has("ArrowLeft")||keys.has("KeyA")?1:0);
-      let y=(keys.has("ArrowDown")||keys.has("KeyS")?1:0)-(keys.has("ArrowUp")||keys.has("KeyW")?1:0);
+    if(p.source==="keyboard1"){
+      const x=(keys.has("ArrowRight")||keys.has("KeyD")?1:0)-(keys.has("ArrowLeft")||keys.has("KeyA")?1:0);
+      const y=(keys.has("ArrowDown")||keys.has("KeyS")?1:0)-(keys.has("ArrowUp")||keys.has("KeyW")?1:0);
       return {x,y,ability:keys.has("Space")};
+    }
+    if(p.source==="keyboard2"){
+      const x=(keys.has("KeyL")?1:0)-(keys.has("KeyJ")?1:0);
+      const y=(keys.has("KeyK")?1:0)-(keys.has("KeyI")?1:0);
+      return {x,y,ability:keys.has("KeyU")};
     }
     const gp=gamepadSnapshot.find(g=>g&&g.index===p.gamepadIndex);
     if(!gp)return {x:0,y:0,ability:false};
@@ -168,11 +228,19 @@
     for(const e of enemies){
       if(e.hp<=0)continue;
       e.flash=Math.max(0,e.flash-dt);e.attackTimer-=dt;
-      const target=closestPlayer(e.x,e.y);if(!target)continue;
-      const dx=target.x-e.x,dy=target.y-e.y,d=Math.hypot(dx,dy)||1;
-      if(d>900)continue;
-      if(d>34){const step=e.speed*dt;const nx=e.x+dx/d*step,ny=e.y+dy/d*step;if(!collides(nx,e.y,e.r))e.x=nx;if(!collides(e.x,ny,e.r))e.y=ny;}
-      if(d<39&&e.attackTimer<=0&&target.hitTimer<=0){target.hp--;target.hitTimer=.8;e.attackTimer=1.1;showToast(target.label+" was bonked!");}
+      const target=closestPlayer(e.x,e.y);
+      const dx=target?target.x-e.x:0,dy=target?target.y-e.y:0,d=target?Math.hypot(dx,dy):Infinity;
+      if(target&&d<=900){
+        if(d>34){const step=e.speed*dt;const nx=e.x+dx/d*step,ny=e.y+dy/d*step;if(!collides(nx,e.y,e.r))e.x=nx;if(!collides(e.x,ny,e.r))e.y=ny;}
+        if(d<39&&e.attackTimer<=0&&target.hitTimer<=0){target.hp--;target.hitTimer=.8;e.attackTimer=1.1;showToast(target.label+" was bonked!");}
+      }else{
+        e.wanderTimer-=dt;
+        if(e.wanderTimer<=0){
+          const angle=Math.random()*TAU;e.wanderX=Math.cos(angle);e.wanderY=Math.sin(angle);
+          e.wanderTimer=2+Math.random()*3;
+        }
+        moveWithCollision(e,e.wanderX*18*dt,e.wanderY*18*dt);
+      }
     }
   }
 
@@ -228,7 +296,7 @@
   function pollGamepads(){
     const pads=Array.from(navigator.getGamepads?navigator.getGamepads():[]);
     gamepadSnapshot=pads;
-    const assigned=new Set(players.filter(p=>p.source==="gamepad"&&p.joined).map(p=>p.gamepadIndex));
+    const assigned=new Set(players.filter(p=>p.source==="gamepad").map(p=>p.gamepadIndex));
     for(const gp of pads){
       if(!gp||assigned.has(gp.index))continue;
       const pressed=gp.buttons.some(b=>b&&b.pressed);
@@ -251,7 +319,7 @@
       gamepadsEl.appendChild(row);
     });
     playerListEl.innerHTML="";
-    players.forEach(p=>{const row=document.createElement("div");row.className="player-row";row.innerHTML="<strong>"+p.label+"</strong> — "+(p.source==="keyboard"?"Keyboard":("Gamepad index "+p.gamepadIndex))+" · "+p.hp+"/"+p.maxHp+" hearts";playerListEl.appendChild(row);});
+    players.forEach(p=>{const row=document.createElement("div");row.className="player-row";const device=p.source==="keyboard1"?"Keyboard WASD":p.source==="keyboard2"?"Keyboard IJKL":"Gamepad index "+p.gamepadIndex;row.textContent=p.label+" — "+device+" · "+(p.joined?"In world":"In menu")+" · "+p.hp+"/"+p.maxHp+" hearts";playerListEl.appendChild(row);});
   }
 
   function loop(time){
@@ -269,22 +337,41 @@
   function start(){if(running)return;running=true;lastTime=performance.now();requestAnimationFrame(loop);}
   function toggleDiagnostics(){diagnostics.classList.toggle("hidden");}
 
-  document.getElementById("start").addEventListener("click",()=>{if(!players.length)makePlayer("keyboard");start();});
+  startButton.addEventListener("click",()=>{playFromMenu();start();});
+  addPlayer2Button.addEventListener("click",togglePendingKeyboardP2);
+  document.getElementById("pause").addEventListener("click",()=>{
+    const player=findPlayer("keyboard1")||activePlayers()[0];
+    if(player&&player.joined)openPlayerMenu(player);
+    else openPlayerMenu(player||null);
+  });
   document.getElementById("fullscreen").addEventListener("click",async()=>{
     try{if(!document.fullscreenElement)await document.getElementById("game-shell").requestFullscreen();else await document.exitFullscreen();}catch(e){showToast("Fullscreen is not available in this browser.");}
   });
   document.getElementById("diagnostics-toggle").addEventListener("click",toggleDiagnostics);
   window.addEventListener("keydown",e=>{
-    if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();
+    const controls=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","KeyW","KeyA","KeyS","KeyD","KeyI","KeyJ","KeyK","KeyL","KeyU","Backspace"];
+    if(controls.includes(e.code))e.preventDefault();
     keys.add(e.code);
-    if(e.code==="KeyD"&&!e.repeat)toggleDiagnostics();
-    if(e.code==="Enter"&&!e.repeat&&!players.length){makePlayer("keyboard");start();}
-  });
-  window.addEventListener("keyup",e=>keys.delete(e.code));
+    if(e.code==="F3"&&!e.repeat)toggleDiagnostics();
+    if(e.code==="Enter"&&!e.repeat&&!welcome.classList.contains("hidden")){playFromMenu();start();}
+    if(e.code==="Escape"&&!e.repeat&&welcome.classList.contains("hidden")){
+      const player=findPlayer("keyboard1")||activePlayers()[0];
+      if(player&&player.joined)openPlayerMenu(player);
+    }
+    if(e.code==="Backspace"&&!e.repeat&&welcome.classList.contains("hidden")){
+      const player=findPlayer("keyboard2");if(player&&player.joined)openPlayerMenu(player);
+    }
+    if(e.code==="Digit2"&&!e.repeat){
+      if(!welcome.classList.contains("hidden"))togglePendingKeyboardP2();
+      else addKeyboardPlayer2();
+    }
+  },true);
+  window.addEventListener("keyup",e=>keys.delete(e.code),true);
   window.addEventListener("gamepadconnected",e=>showToast("Controller detected: "+e.gamepad.id));
   window.addEventListener("gamepaddisconnected",e=>showToast("Controller disconnected: "+e.gamepad.id));
   document.addEventListener("visibilitychange",()=>{if(document.hidden){keys.clear();}});
   window.addEventListener("blur",()=>keys.clear());
+  updateMenu();
 
   // Keep the loop running so a gamepad can join before anyone uses the keyboard.
   start();
