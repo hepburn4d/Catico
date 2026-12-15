@@ -299,11 +299,12 @@
   }
   function saveGame(){
     try{
-      const world={version:1,worldId,seed:worldSeed,defeatedEnemies:Array.from(defeatedEnemyIds),discoveredChunks:Array.from(discoveredChunks),savedAt:Date.now()};
+      const world={version:2,worldId,seed:worldSeed,defeatedEnemies:Array.from(defeatedEnemyIds),collectedFragments:Array.from(collectedFragmentIds),rescuedCats:Array.from(rescuedCats,([id,catId])=>({id,catId})),fragments:jarFragments,discoveredChunks:Array.from(discoveredChunks),savedAt:Date.now()};
       const profilePlayers={...(loadedProfiles?.players||{})};
       for(const p of players){
         profilePlayers[p.slot]={x:p.x,y:p.y,hp:p.hp,maxHp:p.maxHp,characterSelected:p.characterSelected,
-          catId:"ginger-tabby",classId:"sword-shield",difficulty:p.difficulty||"normal"};
+          unlockedCats:p.unlockedCats,unlockedClasses:p.unlockedClasses,selectedCatId:p.selectedCatId,selectedClassId:p.selectedClassId,
+          difficulty:p.difficulty||"normal"};
       }
       localStorage.setItem(WORLD_SAVE_KEY,JSON.stringify(world));
       localStorage.setItem(PROFILE_SAVE_KEY,JSON.stringify({version:1,players:profilePlayers,savedAt:Date.now()}));
@@ -313,6 +314,28 @@
       if(saveStatus)saveStatus.textContent="Save unavailable";
       if(!saveToastShown){showToast("Local saving is unavailable in this browser.");saveToastShown=true;}
       return false;
+    }
+  }
+  function collectPickups(){
+    for(let i=pickups.length-1;i>=0;i--){
+      const item=pickups[i],collector=activePlayers().find(p=>Math.hypot(p.x-item.x,p.y-item.y)<34);
+      if(!collector)continue;
+      if(item.type==="fragment"){
+        if(collectedFragmentIds.has(item.id))continue;
+        collectedFragmentIds.add(item.id);jarFragments++;
+        activePlayers().forEach(p=>unlockClassesForPlayer(p,true));
+        showToast("Jar fragment recovered! "+jarFragments+" found.");
+      }else if(item.type==="rescue"){
+        if(rescuedCats.has(item.id))continue;
+        rescuedCats.set(item.id,item.catId);
+        const cat=getCatType(item.catId);
+        activePlayers().forEach(p=>{
+          if(!p.unlockedCats.includes(item.catId)){p.unlockedCats.push(item.catId);showToast(p.label+" unlocked "+cat.name+"!");}
+        });
+        if(activePlayers().every(p=>p.unlockedCats.includes(item.catId)))showToast(cat.name+" rescued!");
+      }
+      for(const chunk of chunks.values())chunk.pickups=chunk.pickups.filter(p=>p.id!==item.id);
+      pickups.splice(i,1);saveGame();
     }
   }
   function damageEnemy(enemy,amount){
@@ -390,20 +413,22 @@
       moveWithCollision(p,dx,dy);
       p.dropTimer=Math.max(0,p.dropTimer-dt);
       p.attackTimer-=dt;p.abilityTimer-=dt;p.abilityFlash=Math.max(0,p.abilityFlash-dt);p.hitTimer=Math.max(0,p.hitTimer-dt);
+      const combat=getClassType(p.selectedClassId);
       if(p.attackTimer<=0){
         const target=enemies.filter(e=>e.hp>0).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];
-        if(target&&Math.hypot(target.x-p.x,target.y-p.y)<105){
-          damageEnemy(target,1);p.attackTimer=.72;
-          showToast(p.label+" auto-attacked!");
+        if(target&&Math.hypot(target.x-p.x,target.y-p.y)<combat.range){
+          damageEnemy(target,combat.damage);p.attackTimer=combat.interval;
+          showToast(p.label+" attacked with "+combat.name+"!");
         }else p.attackTimer=.12;
       }
       if(input.ability&&p.abilityTimer<=0){
-        p.abilityTimer=3.2;p.abilityFlash=.32;
-        for(const e of enemies){if(e.hp>0&&Math.hypot(e.x-p.x,e.y-p.y)<145)damageEnemy(e,2);}
-        showToast(p.label+" used a paw-power burst!");
+        p.abilityTimer=combat.cooldown;p.abilityFlash=.32;
+        for(const e of enemies){if(e.hp>0&&Math.hypot(e.x-p.x,e.y-p.y)<combat.abilityRadius)damageEnemy(e,combat.abilityDamage);}
+        showToast(p.label+" used "+combat.name+" power!");
       }
       if(p.hp<=0){p.hp=p.maxHp;p.x=players[0]?.x??0;p.y=players[0]?.y??0;showToast(p.label+" caught their breath and rejoined!");}
     }
+    collectPickups();
     for(const e of enemies){
       if(e.hp<=0)continue;
       e.flash=Math.max(0,e.flash-dt);e.attackTimer-=dt;
@@ -449,9 +474,18 @@
       ctx.fillStyle="#58a45a";ctx.fillRect(o.x+7,o.y+7,o.w-14,o.h-14);
       ctx.fillStyle="#a6d37a";ctx.fillRect(o.x+12,o.y+12,Math.max(10,o.w-24),7);
     }
+    for(const item of pickups){
+      if(item.type==="fragment"){
+        ctx.fillStyle="#f5d46d";ctx.beginPath();ctx.moveTo(item.x,item.y-14);ctx.lineTo(item.x+10,item.y);ctx.lineTo(item.x,item.y+14);ctx.lineTo(item.x-10,item.y);ctx.closePath();ctx.fill();ctx.strokeStyle="#fff2b0";ctx.stroke();
+      }else{
+        ctx.fillStyle="#d8b99a";ctx.beginPath();ctx.arc(item.x,item.y,13,0,TAU);ctx.fill();
+        ctx.fillStyle="#59483e";ctx.fillRect(item.x-8,item.y-4,4,4);ctx.fillRect(item.x+4,item.y-4,4,4);
+        ctx.fillStyle="#d8b99a";ctx.beginPath();ctx.moveTo(item.x-10,item.y-7);ctx.lineTo(item.x-8,item.y-20);ctx.lineTo(item.x,item.y-10);ctx.fill();ctx.beginPath();ctx.moveTo(item.x+10,item.y-7);ctx.lineTo(item.x+8,item.y-20);ctx.lineTo(item.x,item.y-10);ctx.fill();
+      }
+    }
     for(const e of enemies){
       if(e.hp<=0)continue;
-      ctx.fillStyle=e.flash>0?"#fff0b0":"#d9534f";ctx.fillRect(e.x-e.r,e.y-e.r,e.r*2,e.r*2);
+      ctx.fillStyle=e.flash>0?"#fff0b0":e.kind==="possessed-fox"?"#d98a45":e.kind==="possessed-boar"?"#846d72":"#d9534f";ctx.fillRect(e.x-e.r,e.y-e.r,e.r*2,e.r*2);
       ctx.fillStyle="#522f37";ctx.fillRect(e.x-7,e.y-4,4,4);ctx.fillRect(e.x+3,e.y-4,4,4);
       ctx.fillStyle="#24352c";ctx.fillRect(e.x-19,e.y-29,38,5);
       ctx.fillStyle="#f4c96b";ctx.fillRect(e.x-19,e.y-29,38*(e.hp/e.maxHp),5);
@@ -468,6 +502,7 @@
     }
     ctx.restore();
     // Personal HUDs stay anchored to each player's joining corner.
+    ctx.fillStyle="#142622dd";ctx.fillRect(w-174,62,162,42);ctx.fillStyle="#fff0d9";ctx.font="bold 12px system-ui";ctx.textAlign="left";ctx.fillText("Jar fragments: "+jarFragments,w-164,79);ctx.fillText("Cats rescued: "+rescuedCats.size,w-164,94);
     const active=activePlayers();ctx.font="bold 12px system-ui";ctx.textAlign="left";
     active.forEach(p=>{
       const x=p.slot===1?w-158:12;
