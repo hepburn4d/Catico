@@ -120,10 +120,10 @@
     player.joined=true;
     if(pendingKeyboardP2){
       let second=findPlayer("keyboard2");
-      if(!second)second=makePlayer("keyboard2",null,false);
-      second.joined=true;
+      if(!second&&players.length<MAX_PLAYERS)second=makePlayer("keyboard2",null,false);
+      if(second){second.joined=true;showToast("Player 2 joined with IJKL");}
+      else showToast("The party is full — no room for keyboard Player 2");
       pendingKeyboardP2=false;
-      showToast("Player 2 joined with IJKL");
     }
     menuPlayerId=null;
     welcome.classList.add("hidden");
@@ -135,6 +135,7 @@
   }
   function addKeyboardPlayer2(){
     let player=findPlayer("keyboard2");
+    if(!player&&players.length>=MAX_PLAYERS){showToast("The party is full");return;}
     if(!player)player=makePlayer("keyboard2",null,false);
     if(player.joined){showToast("Player 2 is already in the world");return;}
     player.joined=true;
