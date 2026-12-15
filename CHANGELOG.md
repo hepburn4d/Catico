@@ -14,6 +14,11 @@ All notable project changes are recorded here.
 - Added the character selection/drop-in menu concept, including cats being picked up into the menu while the world continues.
 - Updated first playable slice and implementation priorities.
 
+- Added independently accessible player menus that do not pause the shared world; camera tracks active players only.
+- Added host-owned shared worlds with persistent individual player progression across worlds.
+- Added player loadout changes for personally unlocked classes and found weapons.
+- Added nine-heart lives and per-player Easy timeout / Hard permadeath with named grave concepts.
+
 ## 2026-12-14 – Coming Soon landing page
 
 - Added a responsive static landing page at `index.html`.
