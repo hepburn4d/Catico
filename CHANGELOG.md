@@ -2,6 +2,12 @@
 
 All notable project changes are recorded here.
 
+## 2026-12-15 – Performance and display preferences
+
+- Set 60 FPS as the target for the desktop browser/Steam Big Picture experience, with performance measured during testing.
+- Required full-viewport responsive presentation without stretching the world or sprites, preserving crisp pixel-art rendering where practical.
+- Added planned Performance/Quality graphics presets, optional-effects controls and reduced-motion preferences.
+
 ## 2026-12-15 – Placeholder-first prototype direction
 
 - Agreed to use simple coloured blocks and shapes for the first playable mechanics prototype rather than investing in finished character or environment art.
