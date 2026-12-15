@@ -163,7 +163,7 @@ The directional triangle has been removed from the placeholder cats. The top-lef
 
 ## Latest update: Fixed world atlas and sector streaming (v0.9.0)
 
-The endless seeded landscape was replaced with a fixed 8,192 × 4,096 cylindrical world in v0.9.0. Longitude wraps east/west; latitude is bounded by the polar edges. The authored atlas in `world-map.js` defines continent outlines, mountain regions, deserts, forests and river paths. The first pass uses climate bands to create polar ice, tundra, temperate land and warmer central regions.
+The endless seeded landscape was replaced with a fixed 8,192 × 4,096 cylindrical world in v0.9.0. Longitude wraps east/west; latitude is bounded by the polar edges. The authored atlas in `world-map.js` defines continent outlines, mountain regions, deserts, forests and river paths. The first pass uses climate bands to create polar ice, tundra, temperate land and warmer central regions. Oceans, rivers and mountain ranges are impassable; other land biomes are traversable.
 
 The world is divided into 16 × 8 sectors. Each sector contains 8 × 8 terrain tiles and is reconstructed from fixed map data when needed. Sectors outside the active party/camera radius are unloaded from the active sector cache. Authored fragments, rescued cats and enemy encounters are tied to fixed world coordinates.
 

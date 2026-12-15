@@ -29,7 +29,7 @@ The root page is the live Catico game. This first playable build is intentionall
 - Pink blocks represent cats.
 - Green blocks represent trees and solid obstacles.
 - Red blocks represent enemies.
-- The fixed authored atlas contains continents, polar climates, forests, deserts, rivers and mountains.
+- The fixed authored atlas contains continents, polar climates, forests, deserts, rivers and mountains. Oceans, rivers and mountain ranges block movement; other land biomes are traversable.
 - The world wraps east/west; the north and south ends are polar boundaries.
 - The opening area is kept clear so players can get moving before meeting enemies.
 

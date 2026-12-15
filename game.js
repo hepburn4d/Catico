@@ -134,7 +134,8 @@
       const tileX=canonicalX*SECTOR_TILES+tx,tileY=cy*SECTOR_TILES+ty;
       const type=worldTerrainAt(tileX,tileY),x=left+tx*TILE_SIZE,y=top+ty*TILE_SIZE;
       chunk.terrain.push({tileX,tileY,x,y,type});
-      if(type==="mountain")chunk.obstacles.push({x:x+7,y:y+7,w:TILE_SIZE-14,h:TILE_SIZE-14});
+      if(type==="mountain")chunk.obstacles.push({x:x+7,y:y+7,w:TILE_SIZE-14,h:TILE_SIZE-14,terrain:"mountain"});
+      else if(type==="ocean"||type==="river")chunk.obstacles.push({x,y,w:TILE_SIZE,h:TILE_SIZE,terrain:"water"});
     }
     for(const feature of window.CATICO_WORLD.features){
       if(Math.floor(feature.x/CHUNK_SIZE)!==canonicalX||Math.floor(feature.y/CHUNK_SIZE)!==cy)continue;
@@ -631,9 +632,10 @@
     drawWorldTerrain();
     drawCoordinateGrid(left,right,top,bottom);
     for(const o of obstacles){
-      ctx.fillStyle="#397c4c";ctx.fillRect(o.x,o.y,o.w,o.h);
-      ctx.fillStyle="#58a45a";ctx.fillRect(o.x+7,o.y+7,o.w-14,o.h-14);
-      ctx.fillStyle="#a6d37a";ctx.fillRect(o.x+12,o.y+12,Math.max(10,o.w-24),7);
+      if(o.terrain==="water")continue;
+      ctx.fillStyle="#606b68";ctx.fillRect(o.x,o.y,o.w,o.h);
+      ctx.fillStyle="#89938d";ctx.fillRect(o.x+5,o.y+5,o.w-10,o.h-10);
+      ctx.fillStyle="#e2e8dc";ctx.beginPath();ctx.moveTo(o.x+o.w*.5,o.y+9);ctx.lineTo(o.x+o.w-13,o.y+o.h-12);ctx.lineTo(o.x+13,o.y+o.h-12);ctx.closePath();ctx.fill();
     }
     for(const item of pickups){
       const itemX=nearestWorldX(item.x,camera.x);

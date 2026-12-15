@@ -271,7 +271,7 @@ Longitude wraps continuously: travelling east or west eventually returns to the 
 
 Permanent geography is authored in `world-map.js` as normalised continent, mountain, desert, forest and river shapes. Latitude establishes broad climate bands: polar ice, tundra, temperate regions and warmer central latitudes. The first atlas is a foundation and will need visual/geographical refinement.
 
-The atlas is divided into streamable sectors. Nearby sectors are loaded from fixed map data; distant sectors are removed from the active sector cache and reconstructed from the same authored data when revisited. Geography is stable regardless of load/unload cycles. Content encounters (enemy spawns, jar fragments and rescued cats) use authored coordinates and stable IDs rather than random chunk placement.
+The atlas is divided into streamable sectors. Nearby sectors are loaded from fixed map data; distant sectors are removed from the active sector cache and reconstructed from the same authored data when revisited. Geography is stable regardless of load/unload cycles. Content encounters (enemy spawns, jar fragments and rescued cats) use authored coordinates and stable IDs rather than random chunk placement. In this first pass, oceans, rivers and mountains are impassable; forest, desert, meadow, grass, tundra and ice tiles are traversable.
 
 The lower-right minimap shows the whole atlas, explored sectors, the starting-area marker and active party positions. A live coordinate readout reports world-unit coordinates (X0000–X8191, Y0000–Y4095) and sector coordinates (Q00-00–Q15-07). F4 toggles sector boundaries and labels in the playfield to help with collaborative map editing.
 

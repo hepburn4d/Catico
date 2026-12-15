@@ -5,6 +5,7 @@
 - Replaced endless seeded chunk terrain with a fixed 8,192 × 4,096 cylindrical world represented by an authored equirectangular atlas.
 - Added east/west wrap-around movement and camera framing, with north/south polar boundaries.
 - Added authored continent, mountain, desert, forest and river geography plus latitude-based ice, tundra, temperate and warm climate bands.
+- Made oceans, rivers and mountain ranges block movement, with mountain terrain drawn distinctly from water; safe spawning now respects the new terrain barriers.
 - Split the world into 16 × 8 sectors of 8 × 8 terrain tiles; sectors are loaded around the camera and unloaded when distant, then reconstructed from the fixed atlas data.
 - Replaced random chunk encounters with fixed-coordinate fragments, rescued cats and enemy encounters.
 - Added a lower-right whole-world minimap with explored-sector fog, start marker, party markers, live world-unit coordinates and sector IDs.
