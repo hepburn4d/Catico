@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#172c2a">
   <meta name="description" content="Catico — a family-made cat adventure. Explore, fight and play together.">
   <title>Catico — A Cat Adventure</title>
-  <link rel="stylesheet" href="style.css?v=0.4.0">
+  <link rel="stylesheet" href="style.css?v=0.5.0">
 </head>
 <body>
   <main id="game-shell">
@@ -15,6 +15,7 @@
       <div class="brand">CAT<strong>ICO</strong> <span>THE CAT ADVENTURE</span></div>
       <div class="top-actions">
         <span id="fps">-- FPS</span>
+        <span id="save-status" class="save-status">New world</span>
         
         <button id="diagnostics-toggle" type="button">Diagnostics <kbd>F3</kbd></button>
         <button id="fullscreen" type="button">Fullscreen</button>
@@ -35,10 +36,17 @@
         </div>
         <button id="start" class="primary" type="button">Join as Player 1</button>
         <button id="add-player2" class="secondary" type="button">Join as keyboard Player 2</button>
+        <button id="touch-join" class="secondary touch-join" type="button">Join on this touchscreen</button>
         <p class="small">Keyboard: P1 WASD / arrows, Escape for menu. P2 IJKL, Backspace for menu. Press 2 to join P2.</p>
       </div>
     </section>
     <div id="player-menus" aria-live="polite"></div>
+    <div id="touch-controls" aria-label="Touch controls">
+      <div id="touch-stick" aria-label="Movement joystick"><div id="touch-knob"></div></div>
+      <button id="touch-menu" type="button">MENU</button>
+      <button id="touch-ability" type="button">PAW POWER</button>
+    </div>
+    <div id="rotate-prompt">For the best adventure, turn your device sideways.</div>
     <aside id="diagnostics" class="diagnostics hidden">
       <div class="diag-heading"><strong>Controller diagnostics</strong><span>Press F3 to hide</span></div>
       <div id="gamepads">Waiting for controller information…</div>
@@ -50,9 +58,9 @@
       <span><b>Menu</b> P1 Esc · P2 Backspace</span>
       <span><b>Diagnostics</b> F3</span>
     </footer>
-    <div id="build-version" class="build-version">Catico v0.4.0</div>
+    <div id="build-version" class="build-version">Catico v0.5.0</div>
     <div id="toast" role="status" aria-live="polite"></div>
   </main>
-  <script src="game.js?v=0.4.0"></script>
+  <script src="game.js?v=0.5.0"></script>
 </body>
 </html>
