@@ -2,7 +2,7 @@
 
 **Catico** is a family-made browser game about cats saving the world. The long-term vision is a colourful three-quarter top-down pixel-art action RPG for solo play and local co-op with up to three players.
 
-The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.15.0**; its version is also shown at the bottom of the game screen:
+The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.16.0**; its version is also shown at the bottom of the game screen:
 
 **https://hepburn4d.github.io/Catico/**
 
@@ -26,18 +26,14 @@ Each player can be picked up independently while the world continues for anyone 
 
 ## Current build
 
-The root page is the live Catico game. This first playable build is intentionally small and uses placeholder shapes:
-
-- Pink blocks represent cats.
-- Green blocks represent trees and solid obstacles.
-- Red blocks represent enemies.
+The root page is the live Catico game. The first player character now uses an original pixel-art cat soldier sprite with front, back and side-facing views. Trees/obstacles and enemies still use simple prototype artwork.
 - The fixed authored atlas contains continents, polar climates, forests, deserts, rivers and mountains. Water and mountains block player movement by default; press **G** to toggle god mode and pass through terrain while exploring. Hold **B** for 5× movement speed. Enemies continue to respect terrain obstacles.
 - The world wraps east/west; the north and south ends are polar boundaries.
 - The starting meadow is at X81920, Y40960 near the expanded map centre. Water and mountains block players by default; use G for god mode when scanning the map.
 - Green fields now use a lightweight static, seed-varied grass texture instead of animated individual blades. Seeded trees, bushes, rocks, reeds and winding footpaths add variety. Regional palettes and vegetation density drift gradually across the map. Ocean and river tiles have continuously moving water highlights. Decoration is rebuilt from the saved world seed, so returning to an area produces the same layout.
 - A player who leaves their cat in their personal menu for 10 seconds without interacting sees that menu fade away. Their next controller or keyboard menu input brings it back; their cat remains safely out of the world.
 
-The current build includes individual player menus with cat/class selection, visible Ranger arrows and Mage orbs that travel to enemies before applying damage, join-order corner assignment for three players and three non-overlapping keyboard layouts, static textured ground and animated water, a persistent exploration loop with collectible jar fragments and rescued cats, three combat classes, five playable cat types including the starter, three corrupted animal enemy variants, independent player profiles and world saves, keyboard/controller local co-op controls, and the existing local co-op camera and combat foundation. The build number is centred at the bottom of the screen. Press **G** to toggle god mode (ignore water and mountain collision), and hold **B** to move at 5× speed while scanning the map.
+The current build includes the pixel-art cat soldier player sprite, individual player menus with cat/class selection, visible Ranger arrows and Mage orbs that travel to enemies before applying damage, join-order corner assignment for three players and three non-overlapping keyboard layouts, static textured ground and animated water, a persistent exploration loop with collectible jar fragments and rescued cats, three combat classes, five playable cat types including the starter, three corrupted animal enemy variants, independent player profiles and world saves, keyboard/controller local co-op controls, and the existing local co-op camera and combat foundation. The build number is centred at the bottom of the screen. Press **G** to toggle god mode (ignore water and mountain collision), and hold **B** to move at 5× speed while scanning the map.
 
 This is an early playable foundation, not the full RPG yet. The expanded fixed atlas identity, explored sectors, defeated authored enemy spawns, collected fragments and rescued cats now persist locally, but most world state and story progression are not yet implemented. Player profiles locally retain position, hearts, unlocked cats/classes and selected cat/class; cloud sync and cross-device progression are not implemented. The prototype roster currently includes Ginger Tabby plus unlockable Tuxedo, Calico, Black Cat and Siamese cats, and Sword & Shield, Ranger and Mage classes. Ranger unlocks after three jar fragments and Mage after six. This is an initial progression slice, not the full target roster of around 20 classes. Equipment, missions, bosses, the full lives/difficulty system, all 20 planned classes, cloud saves and online play are not implemented. The current implementation uses browser Canvas and has no external runtime dependencies. Existing player profiles are retained; positions from the old endless world are safely reset to the atlas starting area on first entry. We can decide whether to move to Phaser or keep the lightweight custom renderer as the game grows.
 
