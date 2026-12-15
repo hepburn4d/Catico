@@ -4,7 +4,7 @@ _Last updated: 2026-12-15_
 
 ## Current phase: First playable game foundation
 
-The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The fixed test arena has been replaced with an endless, chunk-generated landscape. Build v0.5.0 adds independent corner menus for each player, controller-specific pause, keyboard-specific menus, corner-anchored hearts HUDs and a visible drop-in animation.
+The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The fixed test arena has been replaced with an endless, chunk-generated landscape. Build v0.5.0 adds a first local persistence layer and touchscreen input alongside independent per-player corner menus.
 
 ## Agreed direction
 
@@ -24,7 +24,7 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - Each player can independently open a compact menu; their cat is picked up while other players continue. Camera tracks active players only.
 - Each player has nine hearts/lives and chooses their own difficulty. Easy: ten-second timeout. Hard: permanent character death and a named grave.
 - The first player establishes the shared world; guests advance it while earning eligible personal unlock progress.
-- Remote joining/WebRTC and mobile touch are later phases, after desktop local co-op is reliable.
+- First-pass touchscreen input is implemented for solo/local testing; remote joining/WebRTC remains a later phase, after desktop local co-op is reliable.
 - Main story: a cat breaks an ancient jar, releasing an evil that possesses animals but not cats. Recover jar fragments, repair the jar and recapture the evil.
 - Current implementation is vanilla JavaScript and browser Canvas with no external runtime dependency; Phaser remains an option only if a concrete need emerges.
 
@@ -58,15 +58,15 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [ ] Test a USB-connected Xbox controller on Steam Deck as a separate player alongside built-in controls.
 - [ ] Record browser/SteamOS mode, Gamepad API mappings, input assignment and measured frame rate for each test setup.
 - [ ] Expand the starter menu into full cat/class selection and player-specific loadouts.
-- [ ] Design and implement host-owned world saves plus portable player profiles.
+- [x] Add a first local world save and separate local player profiles; host-owned online world saves and portable/cloud profiles remain future work.
 - [ ] Prototype nine-heart HUD, per-player difficulty, Easy timeout and Hard permadeath/grave.
-- [ ] Add unlocked cat/class selection and local save support.
+- [ ] Add unlocked cat/class selection and expand local save coverage to full progression.
 - [ ] Replace placeholders with final pixel art only after mechanics are validated.
 - [ ] Verify the root Catico build on GitHub Pages.
 
-## Next milestone: Validate independent menus and local co-op controls
+## Next milestone: Hands-on validation and expand the RPG foundations
 
-Join Player 1 with a controller or keyboard, select the Ginger Tabby and drop into the world. Join Player 2 and confirm their menu appears in a different corner. Open Player 1's menu and then Player 2's menu: both should remain visible independently, and neither should pause the other player. Test each controller's own Menu/Start button, plus Escape for keyboard Player 1 and Backspace for keyboard Player 2. Confirm the hearts HUD stays in each player's corner and the cat drops in from that corner. Check that the build label says v0.5.0.
+Try the new local save by joining, moving to a recognisable area, then reloading the page and joining again. The same world layout should return, the player's position and hearts should be restored, and enemies defeated before reload should remain defeated. On a touchscreen, join as the touchscreen player and test the virtual joystick, Paw Power and personal menu button in landscape. Also validate the independent corner menus with two controllers.
 
 Use Catico to answer these practical questions before expanding the game:
 
@@ -76,7 +76,7 @@ Use Catico to answer these practical questions before expanding the game:
 4. Does the world continue generating, and do enemies wander when the party is away?
 5. Does the camera remain comfortable with two players at different distances?
 
-Suggested first test: use the keyboard for both players, try opening both menus at once, then test one controller followed by two independent controllers. On Steam Deck, test the built-in controls and USB Xbox controller together. Use Diagnostics to record what the browser actually detects.
+Suggested first test: verify save/load on desktop first, then try touch controls on a phone/tablet in landscape, followed by the two-controller corner-menu test. On Steam Deck, test the built-in controls and USB Xbox controller together. Use Diagnostics to record what the browser actually detects.
 
 After feedback, tune movement, collision, attack balance and camera behaviour. Then expand the core game systems in small playable steps.
 
@@ -85,12 +85,12 @@ After feedback, tune movement, collision, attack balance and camera behaviour. T
 - Catico is the main playable site at the repository root; it is an early mechanics build.
 - GitHub Pages settings and public deployment have not been verified.
 - The current Catico build has not yet been manually tested in a browser, Steam Big Picture/SteamOS, Steam Deck or with a USB Xbox controller. Its displayed FPS is an in-game estimate, not a verified performance result.
-- The current game uses browser Canvas with no external runtime dependency. Procedural chunks are generated for the current session only; world persistence and save/load are not implemented. Phaser 3 remains a provisional option for the fuller game and has not been installed or verified.
-- The current build has only a starter character menu and basic combat/camera/co-op logic. Full character/class selection, loadouts, difficulty/lives, save features and the wider RPG systems are not implemented.
+- The current game uses browser Canvas with no external runtime dependency. The world seed, discovered chunk coordinates and defeated enemy spawns are saved locally. Most other world events and progression are not yet persisted. Phaser 3 remains a provisional option for the fuller game and has not been installed or verified.
+- The current build has only a starter character menu and basic combat/camera/co-op logic. Full character/class selection, loadouts, difficulty/lives consequences, cloud saves and the wider RPG systems are not implemented.
 - The final cat roster, classes, personalities, story details and future mobile/online support remain design concepts to refine.
 
 
-### v0.5.0 — Independent corner menus
+### v0.4.0 — Independent corner menus
 
 - Replaced the single shared pause overlay with separate per-player corner menus.
 - Controllers join into their own menu; Gamepad button 9 toggles only that controller's menu and button 0 confirms menu choices.
@@ -107,4 +107,4 @@ After feedback, tune movement, collision, attack balance and camera behaviour. T
 - Added periodic autosave and save-on-page-hide, plus a visible save status indicator.
 - Added a touchscreen join option, virtual joystick, ability button and personal menu button. Touch controls are shown only for a joined touchscreen player on coarse-pointer devices.
 - Added a portrait-orientation hint recommending landscape.
-- Validation: JavaScript syntax passed. Simulated storage round-trip and touch pointer tests are in progress; real device testing remains outstanding.
+- Validation: JavaScript syntax passed. Simulated storage round-trip (world seed, defeated enemies, player position and hearts) and touch pointer input passed. Real browser and physical device testing remain outstanding.
