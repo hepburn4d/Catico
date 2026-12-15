@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.6.0";
+  const BUILD_VERSION = "0.6.1";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -23,6 +23,7 @@
   buildVersionEl.textContent = "Catico v" + BUILD_VERSION;
   const fpsEl = document.getElementById("fps");
   const toastEl = document.getElementById("toast");
+  const joinHintEl = document.getElementById("join-hint");
   const TAU = Math.PI * 2;
   const CHUNK_SIZE = 640;
   const WORLD_SAVE_KEY = "catico.world.v1";
@@ -191,10 +192,17 @@
       menuPrevConfirm:false,menuPrevPause:false,menuPrevUp:false,menuPrevDown:false};
     players.push(p);
     unlockClassesForPlayer(p,false);
+    updateJoinHint();
     if(joined)showToast(p.label+" joined"+(gamepadIndex===null?" with keyboard":" on controller "+gamepadIndex));
     return p;
   }
   function findPlayer(source){return players.find(p=>p.source===source)||null;}
+  function updateJoinHint(){
+    if(!joinHintEl)return;
+    const playerOneHasJoined=players.length>0;
+    const playerTwoSlotTaken=players.some(p=>p.slot===1);
+    joinHintEl.classList.toggle("visible",playerOneHasJoined&&!playerTwoSlotTaken&&players.length<MAX_PLAYERS);
+  }
   function updateMenu(){
     menuTitle.textContent="Welcome to Catico";
     menuDescription.textContent="Explore to find lost jar fragments and rescue cats. Fragments unlock new classes; rescued cats join your personal roster.";
