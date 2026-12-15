@@ -465,7 +465,7 @@
           if(combat.projectile)launchProjectile(p,target,combat);
           else damageEnemy(target,combat.damage*(1+.1*p.bondBonus));
           p.attackTimer=combat.interval*(1-.1*p.bondBonus);
-          if(combat.projectile)showToast(p.label+" fired "+combat.name+"!");
+          // The visible projectile provides feedback without repeatedly covering the screen with combat toasts.
         }else p.attackTimer=.12;
       }
       if(input.ability&&p.abilityTimer<=0){
