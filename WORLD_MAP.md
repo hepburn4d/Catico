@@ -2,15 +2,19 @@
 
 ## Coordinate system
 
-The atlas is a fixed cylindrical 2D world, represented as an equirectangular map. v0.11.0 multiplies both world dimensions by ten; the map geometry is normalised, so continents and climate bands keep their relative shapes.
+The atlas is a fixed cylindrical 2D world, represented as an equirectangular map. v0.12.0 multiplies both world dimensions by ten; the map geometry is normalised, so continents and climate bands keep their relative shapes.
 
-- World size: 163,840 × 81,920 world units (v0.11.0).
+- World size: 163,840 × 81,920 world units (v0.12.0).
 - Tile size: 64 × 64 world units.
 - World-unit coordinates: X000000–X163839 (wraps east/west), Y000000–Y081919 (north to south). These are the exact coordinates displayed in-game.
 - Sector size: 512 × 512 world units (8 × 8 tiles); 320 sectors east-west and 160 north-south.
 - Sector coordinates: Q000-000 through Q319-159.
 - Sector X wraps from Q319 back to Q000. Sector Y does not wrap.
 - The current starting area is centred near world position X81920, Y40960, sector Q160-080.
+
+## Seeded natural detail
+
+The world save contains a persistent seed used to place grass tufts and occasional wildflowers in meadow/grass tiles. Their positions and visual variants are derived from the seed and tile coordinates, so they remain identical when a sector is rebuilt. Grass animation and water highlights are time-based presentation effects and do not change the saved world layout.
 
 ## Reporting a change
 
