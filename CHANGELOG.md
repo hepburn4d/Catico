@@ -2,6 +2,15 @@
 
 All notable project changes are recorded here.
 
+## 2026-12-15 – Endless procedural world
+
+- Replaced the fixed rectangular test arena with a chunk-generated landscape that expands as the camera moves.
+- Generate simple obstacles and enemy spawn points deterministically from the session world seed and chunk coordinates, so revisiting generated areas preserves their current-session state.
+- Removed outer world movement and camera bounds so players can keep exploring beyond the screen in every direction.
+- Kept the opening area around the initial spawn clear to give the party a safe start.
+- Updated the README, project status and game design to describe the new world-generation foundation and its current-session-only limitation.
+
+
 ## 2026-12-15 – Catico becomes the main game
 
 - Named the game **Catico**.
