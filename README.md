@@ -8,16 +8,21 @@ The game now lives directly at the repository root and is served from the main G
 
 ## Play
 
-Open the site and join with the keyboard or a connected controller.
+The opening menu lets you choose the starter Ginger Tabby (Sword & Shield) and press **Play** to enter the world.
 
-- **Move:** WASD or arrow keys; controller left stick or D-pad.
-- **Automatic attack:** move close to a red enemy.
-- **Paw-power burst:** hold Space or controller A; it recharges automatically.
-- **Join another player:** press Enter on the keyboard or any button on another controller.
-- **Diagnostics:** press D or select Diagnostics to see connected gamepads, indices, mappings, axes, pressed buttons and player assignments.
+- **Player 1 movement:** WASD or arrow keys.
+- **Player 1 ability:** Space.
+- **Pause / pick up Player 1:** Escape or the Pause button. Press Play/Return to drop back into the world.
+- **Add keyboard Player 2:** choose the menu button or press **2** during play.
+- **Player 2 movement:** IJKL.
+- **Player 2 ability:** U.
+- **Pause / pick up Player 2:** Backspace. Press Return to drop back in.
+- **Controller:** press any button on an unassigned controller to join.
+- **Diagnostics:** F3 opens the controller panel.
 - **Fullscreen:** use the Fullscreen button.
 
-Up to three local players can join. Controller assignment is independent: each unassigned controller joins when a button is pressed.
+Each player can be picked up independently while the world continues for anyone still playing. When no players are in the world, enemies wander slowly rather than standing still. Up to three local players can join; keyboard Player 2 is a testing aid and uses IJKL so both players can play on one keyboard.
+
 
 ## Current build
 
@@ -30,9 +35,9 @@ The root page is the live Catico game. This first playable build is intentionall
 - There is no fixed arena edge: keep walking and the camera follows into newly generated areas.
 - The opening area is kept clear so players can get moving before meeting enemies.
 
-The current build includes keyboard and Gamepad API input, obstacle collision, an endless procedurally generated placeholder world, a solo-follow camera, early co-op camera zoom and separation behaviour, enemies that chase players, automatic close-range attacks and a cooldown area ability.
+The current build includes a starter character menu, independent pick-up/return menus, working two-player keyboard controls, Gamepad API input, obstacle collision, an endless procedurally generated placeholder world, a solo-follow camera, early co-op camera zoom and separation behaviour, enemies that chase active players or wander slowly when nobody is nearby, automatic close-range attacks and a cooldown area ability. The build number is shown at the bottom of the screen.
 
-This is an early playable foundation, not the full RPG yet. The procedural world is generated locally in deterministic chunks for the current session; it is not yet saved, and its terrain/obstacle variety is deliberately simple. It does not include character selection, classes, equipment, progression, missions, saves, bosses, the full lives/difficulty system or online play. The current implementation uses browser Canvas and has no external runtime dependencies. We can decide whether to move to Phaser or keep the lightweight custom renderer as the game grows.
+This is an early playable foundation, not the full RPG yet. The procedural world is generated locally in deterministic chunks for the current session; it is not yet saved, and its terrain/obstacle variety is deliberately simple. The character menu currently offers only the starter Ginger Tabby and Sword & Shield; it is not yet a full roster or class-selection system. Equipment, progression, missions, saves, bosses, the full lives/difficulty system and online play are not implemented. The current implementation uses browser Canvas and has no external runtime dependencies. We can decide whether to move to Phaser or keep the lightweight custom renderer as the game grows.
 
 ## The story we're building towards
 
