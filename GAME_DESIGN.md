@@ -393,3 +393,8 @@ For each setup, record browser/version, SteamOS or desktop OS mode, controller c
 ## 23. Scope discipline
 
 Do not build all 20 classes, the full world, online multiplayer or complex progression before testing movement and the basic auto-attack loop. Build the small core first, then add co-op camera and proximity mechanics early enough to validate the game's defining social experience.
+
+
+### Independent player corner menus (v0.4.0)
+
+Each player owns an independent menu anchored to a distinct screen corner. Opening a menu picks up only that player's cat; the shared world continues for the remaining players. Controller players use their own Gamepad menu/Start button (standard button index 9) to open/close their menu and the primary action button (index 0) to navigate/confirm. Keyboard Player 1 uses Escape, WASD/arrows and Space; keyboard Player 2 uses Backspace, IJKL and U. The menu presents the currently available Ginger Tabby / Sword & Shield starter choice and a separate drop-in action. When selected, the cat visibly drops into the world from that menu's corner. Each player's hearts HUD remains anchored to their joining corner while active.
