@@ -1,4 +1,4 @@
-## v0.28.0 — Solid tree trunks
+## v0.29.0 — Nature sprite atlas integration\n\n- Replaced procedural tree and bush shapes with the uploaded pixel-art nature atlas.\n- Added six tree variants and five bush variants, selected deterministically per world tile.\n- Kept rocks and reeds procedural, preserving the existing world decoration mix.\n- Preserved solid trunk collision and depth-aware walk-behind rendering; increased the collision width slightly to match the new visible trunk.\n- Atlas loads as one cached image with a procedural fallback while loading.\n- Validation: JavaScript syntax and source-level atlas/collision checks passed; live browser appearance, sprite alignment, multiplayer and controller testing remain outstanding.\n\n## v0.28.0 — Solid tree trunks
 
 - Added collision obstacles matching the visible trunk of each generated tree.
 - Cats can no longer walk vertically through tree trunks and must move around them; the canopy remains non-solid.
