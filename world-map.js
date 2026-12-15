@@ -37,20 +37,20 @@ window.CATICO_WORLD = {
     [[.58,.56],[.55,.60],[.52,.64],[.49,.67]]
   ],
   features: [
-    {id:"atlas-fragment-01",type:"fragment",x:3136,y:2368},
-    {id:"atlas-fragment-02",type:"fragment",x:5696,y:4416},
-    {id:"atlas-fragment-03",type:"fragment",x:8384,y:2496},
-    {id:"atlas-fragment-04",type:"fragment",x:10304,y:5312},
-    {id:"atlas-fragment-05",type:"fragment",x:13632,y:3008},
-    {id:"atlas-fragment-06",type:"fragment",x:14784,y:5824},
-    {id:"atlas-rescue-01",type:"rescue",catId:"tuxedo",x:3520,y:3776},
-    {id:"atlas-rescue-02",type:"rescue",catId:"calico",x:5952,y:6208},
-    {id:"atlas-rescue-03",type:"rescue",catId:"black-cat",x:9536,y:3648},
-    {id:"atlas-rescue-04",type:"rescue",catId:"siamese",x:12224,y:4544},
-    {id:"atlas-enemy-01",type:"enemy",kind:"possessed-rabbit",x:2496,y:3008},
-    {id:"atlas-enemy-02",type:"enemy",kind:"possessed-fox",x:4928,y:5696},
-    {id:"atlas-enemy-03",type:"enemy",kind:"possessed-boar",x:7744,y:2752},
-    {id:"atlas-enemy-04",type:"enemy",kind:"possessed-rabbit",x:10432,y:4032},
-    {id:"atlas-enemy-05",type:"enemy",kind:"possessed-fox",x:14528,y:4800}
+    {id:"atlas-fragment-01",type:"fragment",x:31360,y:23680},
+    {id:"atlas-fragment-02",type:"fragment",x:56960,y:44160},
+    {id:"atlas-fragment-03",type:"fragment",x:83840,y:24960},
+    {id:"atlas-fragment-04",type:"fragment",x:103040,y:53120},
+    {id:"atlas-fragment-05",type:"fragment",x:136320,y:30080},
+    {id:"atlas-fragment-06",type:"fragment",x:147840,y:58240},
+    {id:"atlas-rescue-01",type:"rescue",catId:"tuxedo",x:35200,y:37760},
+    {id:"atlas-rescue-02",type:"rescue",catId:"calico",x:59520,y:62080},
+    {id:"atlas-rescue-03",type:"rescue",catId:"black-cat",x:95360,y:36480},
+    {id:"atlas-rescue-04",type:"rescue",catId:"siamese",x:122240,y:45440},
+    {id:"atlas-enemy-01",type:"enemy",kind:"possessed-rabbit",x:24960,y:30080},
+    {id:"atlas-enemy-02",type:"enemy",kind:"possessed-fox",x:49280,y:56960},
+    {id:"atlas-enemy-03",type:"enemy",kind:"possessed-boar",x:77440,y:27520},
+    {id:"atlas-enemy-04",type:"enemy",kind:"possessed-rabbit",x:104320,y:40320},
+    {id:"atlas-enemy-05",type:"enemy",kind:"possessed-fox",x:145280,y:48000}
   ]
 };
