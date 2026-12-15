@@ -441,7 +441,7 @@ When two or more active party members are within 220 world units of an ally, eac
 
 ### Late-join guidance (v0.6.1)
 
-The active game displays a compact Player 2 invitation in the opposite corner after Player 1 joins. It explicitly lists both supported join methods: press any button on a second controller, or press **2** on the keyboard. It also reminds keyboard Player 2 of IJKL movement and U for Paw Power. The invitation disappears when Player 2 occupies the slot, keeping the player's own corner HUD/menu clear.
+The active game displays a subtle join prompt in each unused player corner. It gives a short reminder that an unassigned controller can join with any button, or a keyboard player can press 2 or 3. Each prompt disappears as soon as that player slot is filled, keeping occupied corners clear.
 
 
 ### Smooth co-op tether (v0.6.2)
