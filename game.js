@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.13.0";
+  const BUILD_VERSION = "0.14.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -18,7 +18,13 @@
   const menuTitle = document.getElementById("menu-title");
   const menuDescription = document.getElementById("menu-description");
   const startButton = document.getElementById("start");
-  const addPlayer2Button = document.getElementById("add-player2");
+  const titleSettingsButton = document.getElementById("title-settings");
+  const titleExitButton = document.getElementById("title-exit");
+  const titleMainOptions = document.getElementById("title-main-options");
+  const titleSettingsPanel = document.getElementById("title-settings-panel");
+  const settingsFullscreenButton = document.getElementById("settings-fullscreen");
+  const settingsDiagnosticsButton = document.getElementById("settings-diagnostics");
+  const settingsBackButton = document.getElementById("settings-back");
   const buildVersionEl = document.getElementById("build-version");
   buildVersionEl.textContent = "Catico v" + BUILD_VERSION;
   const fpsEl = document.getElementById("fps");
@@ -94,7 +100,14 @@
   let toastTimer = 0;
   let gamepadSnapshot = [];
   let nextPlayerId = 1;
-
+  let titleControllerIndex = null;
+  let titleMenuFocus = 0;
+  let settingsMenuFocus = 0;
+  let titleSettingsOpen = false;
+  let titlePrevConfirm = false;
+  let titlePrevUp = false;
+  let titlePrevDown = false;
+  let titlePrevBack = false;
 
   const players = [];
   const camera = {x:WORLD_START.x,y:WORLD_START.y,zoom:1};
@@ -315,9 +328,85 @@
   }
   function updateMenu(){
     menuTitle.textContent="Welcome to Catico";
-    menuDescription.textContent="Explore to find lost jar fragments and rescue cats. Fragments unlock new classes; rescued cats join your personal roster.";
-    startButton.textContent="Join as Player 1";
-    addPlayer2Button.textContent="Join on keyboard";
+    menuDescription.textContent="A cosy little world, a big adventure. Gather your party, choose your cats and set off when you're ready.";
+    startButton.textContent="Start Adventure";
+    titleSettingsButton.textContent="Settings & Controls";
+    titleExitButton.textContent="Exit Game";
+    updateTitleFocus();
+  }
+  function titleFocusButtons(){
+    return titleSettingsOpen
+      ?[settingsFullscreenButton,settingsDiagnosticsButton,settingsBackButton]
+      :[startButton,titleSettingsButton,titleExitButton];
+  }
+  function updateTitleFocus(){
+    const buttons=titleFocusButtons();
+    const focus=titleSettingsOpen?settingsMenuFocus:titleMenuFocus;
+    buttons.forEach((button,index)=>button.classList.toggle("menu-focused",index===focus));
+  }
+  function moveTitleFocus(direction){
+    if(titleSettingsOpen)settingsMenuFocus=(settingsMenuFocus+direction+3)%3;
+    else titleMenuFocus=(titleMenuFocus+direction+3)%3;
+    updateTitleFocus();
+  }
+  function openTitleSettings(){
+    titleSettingsOpen=true;titleSettingsPanel.classList.remove("hidden");titleMainOptions.classList.add("hidden");
+    settingsMenuFocus=0;updateTitleFocus();
+  }
+  function closeTitleSettings(){
+    titleSettingsOpen=false;titleSettingsPanel.classList.add("hidden");titleMainOptions.classList.remove("hidden");
+    updateTitleFocus();
+  }
+  function activateTitleOption(source="keyboard1",gamepadIndex=null){
+    if(titleSettingsOpen){
+      if(settingsMenuFocus===0)toggleFullscreen();
+      else if(settingsMenuFocus===1)toggleDiagnostics();
+      else closeTitleSettings();
+      return;
+    }
+    if(titleMenuFocus===0)startAdventure(source,gamepadIndex);
+    else if(titleMenuFocus===1)openTitleSettings();
+    else attemptExitGame();
+  }
+  function startAdventure(source="keyboard1",gamepadIndex=null){
+    if(!welcome.classList.contains("hidden")) {
+      const player=makePlayer(source,gamepadIndex,false);
+      if(!player)return;
+      if(gamepadIndex!==null){
+        const gp=Array.from(navigator.getGamepads?navigator.getGamepads():[]).find(pad=>pad&&pad.index===gamepadIndex);
+        player.menuPrevConfirm=!!gp?.buttons[0]?.pressed;
+        player.menuPrevPause=!!gp?.buttons[9]?.pressed;
+        player.menuPrevUp=!!gp?.buttons[12]?.pressed||(gp?.axes[1]||0)<-.55;
+        player.menuPrevDown=!!gp?.buttons[13]?.pressed||(gp?.axes[1]||0)>.55;
+      }
+      welcome.classList.add("hidden");
+      renderPlayerMenus();
+      showToast(player.label+" joined — choose your cat");
+    }
+  }
+  function handleTitleGamepad(pads){
+    if(titleControllerIndex===null){
+      const joiningPad=pads.find(gp=>gp&&gp.buttons.some(button=>button&&button.pressed));
+      if(!joiningPad)return;
+      titleControllerIndex=joiningPad.index;
+      titlePrevConfirm=!!joiningPad.buttons[0]?.pressed;
+      titlePrevUp=!!joiningPad.buttons[12]?.pressed||(joiningPad.axes[1]||0)<-.55;
+      titlePrevDown=!!joiningPad.buttons[13]?.pressed||(joiningPad.axes[1]||0)>.55;
+      titlePrevBack=!!joiningPad.buttons[1]?.pressed;
+      showToast("Controller ready — choose Start Adventure");
+      return;
+    }
+    const gp=pads.find(pad=>pad&&pad.index===titleControllerIndex);
+    if(!gp){titleControllerIndex=null;titlePrevConfirm=titlePrevUp=titlePrevDown=titlePrevBack=false;return;}
+    const confirm=!!gp.buttons[0]?.pressed;
+    const back=!!gp.buttons[1]?.pressed;
+    const up=!!gp.buttons[12]?.pressed||(gp.axes[1]||0)<-.55;
+    const down=!!gp.buttons[13]?.pressed||(gp.axes[1]||0)>.55;
+    if(up&&!titlePrevUp)moveTitleFocus(-1);
+    if(down&&!titlePrevDown)moveTitleFocus(1);
+    if(confirm&&!titlePrevConfirm)activateTitleOption("gamepad",titleControllerIndex);
+    if(back&&!titlePrevBack&&titleSettingsOpen)closeTitleSettings();
+    titlePrevConfirm=confirm;titlePrevUp=up;titlePrevDown=down;titlePrevBack=back;
   }
   function createPlayerMenu(player){
     const panel=document.createElement("section");
@@ -980,6 +1069,11 @@
   function pollGamepads(){
     const pads=Array.from(navigator.getGamepads?navigator.getGamepads():[]);
     gamepadSnapshot=pads;
+    if(!welcome.classList.contains("hidden")){
+      handleTitleGamepad(pads);
+      renderDiagnostics(pads);
+      return;
+    }
     const assigned=new Set(players.filter(p=>p.source==="gamepad").map(p=>p.gamepadIndex));
     const justJoined=new Set();
     for(const gp of pads){
@@ -989,7 +1083,7 @@
         const p=makePlayer("gamepad",gp.index,false);
         p.menuOpen=true;p.menuPrevConfirm=!!gp.buttons[0]?.pressed;p.menuPrevPause=!!gp.buttons[9]?.pressed;
         assigned.add(gp.index);justJoined.add(p.id);
-        welcome.classList.add("hidden");renderPlayerMenus();
+        renderPlayerMenus();
         showToast(p.label+" joined — choose your cat");
       }
     }
@@ -1052,10 +1146,17 @@
   }
   function start(){if(running)return;running=true;lastTime=performance.now();requestAnimationFrame(loop);}
   function toggleDiagnostics(){diagnostics.classList.toggle("hidden");}
+  async function toggleFullscreen(){
+    try{if(!document.fullscreenElement)await document.getElementById("game-shell").requestFullscreen();else await document.exitFullscreen();}
+    catch(e){showToast("Fullscreen is not available in this browser.");}
+  }
 
-  startButton.addEventListener("click",()=>joinKeyboardPlayer("keyboard1"));
-  const touchJoinButton=document.getElementById("touch-join");
-  if(touchJoinButton)touchJoinButton.addEventListener("click",()=>joinKeyboardPlayer("touch"));
+  startButton.addEventListener("click",()=>startAdventure("keyboard1"));
+  titleSettingsButton.addEventListener("click",openTitleSettings);
+  titleExitButton.addEventListener("click",attemptExitGame);
+  settingsFullscreenButton.addEventListener("click",toggleFullscreen);
+  settingsDiagnosticsButton.addEventListener("click",toggleDiagnostics);
+  settingsBackButton.addEventListener("click",closeTitleSettings);
   if(touchMenu)touchMenu.addEventListener("click",()=>togglePlayerMenu(findPlayer("touch")));
   if(touchStick){
     const updateStick=e=>{
@@ -1074,11 +1175,8 @@
     const releaseAbility=()=>{touchInput.ability=false;};
     touchAbility.addEventListener("pointerup",releaseAbility);touchAbility.addEventListener("pointercancel",releaseAbility);touchAbility.addEventListener("lostpointercapture",releaseAbility);
   }
-  addPlayer2Button.addEventListener("click",joinNextKeyboardPlayer);
   if(lateKeyboardJoinButton)lateKeyboardJoinButton.addEventListener("click",joinNextKeyboardPlayer);
-  document.getElementById("fullscreen").addEventListener("click",async()=>{
-    try{if(!document.fullscreenElement)await document.getElementById("game-shell").requestFullscreen();else await document.exitFullscreen();}catch(e){showToast("Fullscreen is not available in this browser.");}
-  });
+  document.getElementById("fullscreen").addEventListener("click",toggleFullscreen);
   document.getElementById("diagnostics-toggle").addEventListener("click",toggleDiagnostics);
   window.addEventListener("keydown",e=>{
     const controls=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","KeyW","KeyA","KeyS","KeyD","KeyI","KeyJ","KeyK","KeyL","KeyU","KeyT","KeyF","KeyG","KeyH","KeyR","KeyY","Backspace"];
@@ -1086,9 +1184,16 @@
     const wasDown=keys.has(e.code);keys.add(e.code);
     if(e.code==="F3"&&!e.repeat)toggleDiagnostics();
     if(e.code==="F4"&&!e.repeat){showCoordinateGrid=!showCoordinateGrid;showToast("Coordinate grid "+(showCoordinateGrid?"enabled":"hidden"));}
+    if(!welcome.classList.contains("hidden")){
+      if(e.code==="Enter"||e.code==="Space")e.preventDefault();
+      if(!wasDown&&(e.code==="ArrowUp"||e.code==="KeyW"))moveTitleFocus(-1);
+      if(!wasDown&&(e.code==="ArrowDown"||e.code==="KeyS"))moveTitleFocus(1);
+      if(!e.repeat&&(e.code==="Enter"||e.code==="Space"))activateTitleOption("keyboard1");
+      if(!e.repeat&&e.code==="Escape"&&titleSettingsOpen)closeTitleSettings();
+      return;
+    }
     if(e.code==="Enter"&&!e.repeat){
-      if(!welcome.classList.contains("hidden"))joinKeyboardPlayer("keyboard1");
-      else {const p=findPlayer("keyboard1");if(p&&p.menuOpen)activateMenuFocus(p);}
+      const p=findPlayer("keyboard1");if(p&&p.menuOpen)activateMenuFocus(p);
     }
     if(e.code==="Escape"&&!e.repeat)togglePlayerMenu(findPlayer("keyboard1"));
     if(e.code==="Backspace"&&!e.repeat)togglePlayerMenu(findPlayer("keyboard2"));
