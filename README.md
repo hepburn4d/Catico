@@ -2,7 +2,7 @@
 
 **Catico** is a family-made browser game about cats saving the world. The long-term vision is a colourful three-quarter top-down pixel-art action RPG for solo play and local co-op with up to three players.
 
-The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.4.0**; its version is also shown at the bottom of the game screen:
+The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.5.0**; its version is also shown at the bottom of the game screen:
 
 **https://hepburn4d.github.io/Catico/**
 
@@ -78,6 +78,17 @@ The target is 60 FPS on desktop and Steam Deck, measured on the actual hardware.
 - Do not add a formal project licence without an explicit decision.
 
 
-## v0.4.0 — Independent player corners
+## v0.5.0 — Saving and mobile controls
 
 Each player now has an independent menu anchored to their own screen corner. Controllers join with any button, use the menu/Start button (Gamepad button 9) to pick up or return their own cat, and use A / the primary button to select and drop in. Keyboard Player 1 uses Escape and keyboard Player 2 uses Backspace; their movement keys also navigate their own menu. Player HUDs, including each cat's nine hearts, stay in each player's corner. A cat visibly drops in from the corner where its menu was shown.
+
+
+## v0.5.0 — Persistent worlds and touch controls
+
+- Catico stores a versioned world save and separate local player profiles in browser storage.
+- The world seed, discovered chunk list and defeated enemy spawns persist across reloads. Returning to a saved area keeps its generated layout and defeated enemies stay defeated.
+- Player profiles save their last position, hearts, selected starter character and difficulty setting separately by player slot.
+- Saves are written automatically during play and when the page is hidden or closed. A small status in the top bar reports whether the world loaded or has been saved.
+- Added an optional touchscreen player with a virtual movement stick, a Paw Power button and a personal menu button. Touch controls appear when a touchscreen player joins. A portrait hint recommends landscape orientation.
+
+Saves are local to the browser/device. They are not cloud-synchronised or shared between devices yet. Clearing browser site data can remove them.
