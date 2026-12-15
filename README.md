@@ -8,20 +8,20 @@ The game now lives directly at the repository root and is served from the main G
 
 ## Play
 
-The opening menu lets you choose the starter Ginger Tabby (Sword & Shield) and press **Play** to enter the world.
+Join with a controller or keyboard. Each player gets a separate menu in their own screen corner. Select the starter Ginger Tabby (Sword & Shield), then choose **Drop into the world**.
 
 - **Player 1 movement:** WASD or arrow keys.
 - **Player 1 ability:** Space.
-- **Pause / pick up Player 1:** Escape or the Pause button. Press Play/Return to drop back into the world.
-- **Add keyboard Player 2:** choose the menu button or press **2** during play.
+- **Keyboard Player 1 menu:** Escape opens/closes Player 1's own menu. Use WASD/arrows to move the menu focus and Space or Enter to confirm.
+- **Join keyboard Player 2:** choose the join button or press **2** at any time.
 - **Player 2 movement:** IJKL.
 - **Player 2 ability:** U.
-- **Pause / pick up Player 2:** Backspace. Press Return to drop back in.
-- **Controller:** press any button on an unassigned controller to join.
+- **Keyboard Player 2 menu:** Backspace opens/closes Player 2's own menu. Use I/K to move the menu focus and U to confirm.
+- **Controller:** press any button on an unassigned controller to open that player's corner menu. Use the D-pad and primary button (standard Gamepad button 0) to select the cat and drop into the world. The controller's Menu/Start button (standard Gamepad button 9) opens or closes only that player's menu.
 - **Diagnostics:** F3 opens the controller panel.
 - **Fullscreen:** use the Fullscreen button.
 
-Each player can be picked up independently while the world continues for anyone still playing. When no players are in the world, enemies wander slowly rather than standing still. Up to three local players can join; keyboard Player 2 is a testing aid and uses IJKL so both players can play on one keyboard.
+Each player can be picked up independently while the world continues for anyone still playing. The global Pause button has been removed so one player cannot accidentally open another player's menu. When no players are in the world, enemies wander slowly rather than standing still. Up to three local players can join; keyboard Player 2 is a testing aid and uses IJKL so both players can play on one keyboard.
 
 
 ## Current build
@@ -35,7 +35,7 @@ The root page is the live Catico game. This first playable build is intentionall
 - There is no fixed arena edge: keep walking and the camera follows into newly generated areas.
 - The opening area is kept clear so players can get moving before meeting enemies.
 
-The current build includes a starter character menu, independent pick-up/return menus, working two-player keyboard controls, Gamepad API input, obstacle collision, an endless procedurally generated placeholder world, a solo-follow camera, early co-op camera zoom and separation behaviour, enemies that chase active players or wander slowly when nobody is nearby, automatic close-range attacks and a cooldown area ability. The build number is shown at the bottom of the screen.
+The current build includes a starter character menu, independent pick-up/return menus, independent per-player corner menus and hearts HUDs, two-player keyboard controls, Gamepad API input, obstacle collision, an endless procedurally generated placeholder world, a solo-follow camera, early co-op camera zoom and separation behaviour, enemies that chase active players or wander slowly when nobody is nearby, automatic close-range attacks and a cooldown area ability. The build number is shown at the bottom of the screen.
 
 This is an early playable foundation, not the full RPG yet. The procedural world is generated locally in deterministic chunks for the current session; it is not yet saved, and its terrain/obstacle variety is deliberately simple. The character menu currently offers only the starter Ginger Tabby and Sword & Shield; it is not yet a full roster or class-selection system. Equipment, progression, missions, saves, bosses, the full lives/difficulty system and online play are not implemented. The current implementation uses browser Canvas and has no external runtime dependencies. We can decide whether to move to Phaser or keep the lightweight custom renderer as the game grows.
 
