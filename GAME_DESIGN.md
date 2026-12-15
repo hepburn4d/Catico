@@ -610,3 +610,8 @@ The world save identity advances to `catico-atlas-v4`. Existing v1/v2/v3 fixed-a
 The archipelago should read as a geologically fractured world rather than a collection of rounded blobs. Authored island outlines are refined into angular fault-cut silhouettes with short irregular facets, projecting headlands, notches and broken-looking edges. The established island footprints and positions remain the foundation; the starting coordinate, named Pawhaven zones, landmarks and encounter coordinates are retained.
 
 Coast terrain uses a target mix of approximately 50% sandy beach shoreline, with the remainder split between steep cliff sections and exposed rocky shore. Beach sections use warm pale sand; cliffs and rocky edges use darker, cooler stone colours. This is a visual geography treatment for now: cliff sections do not yet create separate traversal rules or fall hazards.
+
+
+## 35. Pixel-noise ground surfaces (v0.25.0)
+
+Generated footpaths are removed from the world for now. Natural ground surfaces should provide the visual detail instead. Grass and meadows use clustered green pixel noise; forests use deeper greens; beaches and deserts use warm sand grains; cliffs, rocky shores and mountains use angular stone palettes; tundra, ice and snow use cool pale palettes. Textures are generated deterministically per loaded tile from world coordinates and a stable seed, so unloading and revisiting an area reproduces the same appearance. Texture canvases are small and generated only as sectors load. Keep the pixel detail readable at normal gameplay zoom and avoid excessive visual noise that competes with characters and enemies.
