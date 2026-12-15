@@ -2,7 +2,7 @@
 
 **Catico** is a family-made browser game about cats saving the world. The long-term vision is a colourful three-quarter top-down pixel-art action RPG for solo play and local co-op with up to four players.
 
-The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.19.0**; its version is also shown at the bottom of the game screen:
+The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.20.0**; its version is also shown at the bottom of the game screen:
 
 **https://hepburn4d.github.io/Catico/**
 
@@ -12,18 +12,18 @@ The game opens on a main menu. Choose **Start Adventure** when you're ready; the
 
 On the title screen, a controller's first button press only claims it for menu navigation. Use its D-pad or left analogue stick to choose an option and the primary button to confirm. Keyboard players can use Up/Down (or W/S) and Enter/Space. Once the adventure has started, additional controllers can join by pressing any button. Each player gets a separate menu in their own screen corner. Walk over golden jar shards to collect them and approach stranded cats to rescue them.
 
-- **Keyboard layout 1:** WASD or arrow keys; Space for Paw Power; Escape for that player's menu. Use W/S or arrows to move between cat, class and drop-in choices; Space or Enter confirms.
+- **Keyboard layout 1:** WASD or arrow keys; Space to jump, Q for a focused attack, E for a mob ability, N for a special power; Escape opens that player's menu. Use W/S or arrows to move between cat, class and drop-in choices; Space or Enter confirms.
 - **Join the next player after the game has started:** press any button on an unassigned controller, or press **2**, **3** or **4** on the keyboard. Subtle prompts appear in unused player corners to show where another player can join. The next player always receives the next free screen corner, regardless of input type.
 - **Keyboard layouts are assigned in order of availability:** WASD / Space / Escape; IJKL / U / Backspace; TFVH / R / Y. G is the keyboard god-mode toggle, so keyboard layout 3 uses V for down. If two controllers join first, the next keyboard player gets WASD.
-- **Keyboard layout 2 menu:** Backspace opens/closes that player's own menu. Use I/K to move between cat, class and drop-in choices; U confirms.
-- **Keyboard layout 3 menu:** Y opens/closes that player's own menu. Use T/V to move between choices; R confirms.
+- **Keyboard layout 2 menu:** Backspace opens/closes that player's own menu. Use I/K to move between choices; U jumps, O focuses an attack, P uses the mob ability and semicolon uses the special power.
+- **Keyboard layout 3 menu:** Y opens/closes that player's own menu. Use T/V to move between choices; R jumps, Z focuses an attack, X uses the mob ability and C uses the special power. Y opens the menu.
 - **Keyboard layout 4:** use the numeric keypad (8/4/5/6 to move, 0 for Paw Power, Decimal to open the menu; 8/2 to navigate the menu and 0 to confirm). Press **4** to join the fourth keyboard player.
-- **God mode:** press **G** on the keyboard, **Y** on any connected controller (standard Gamepad button 3), or click the **GOD MODE** button in the top bar to toggle terrain collision on/off. The button shows whether god mode is active.
+- **God mode:** press **G** on the keyboard, **Select/Back** on any connected controller (standard Gamepad button 3), or click the **GOD MODE** button in the top bar to toggle terrain collision on/off. The button shows whether god mode is active.
 - **Controller:** press any button on an unassigned controller to open that player's corner menu. Use the D-pad or left analogue stick and primary button (standard Gamepad button 0) to navigate the menu, cycle cats/classes and drop into the world. The controller's Menu/Start button (standard Gamepad button 9) opens or closes only that player's menu. Player 1 also has an **Exit game** option in their menu. Browsers may block webpages from closing tabs they did not open, in which case use the browser's own close control.
 - **Diagnostics:** F3 opens the controller panel.
 - **Fullscreen:** use the Fullscreen button.
 
-Each player can be picked up independently while the world continues for anyone still playing. The global Pause button has been removed so one player cannot accidentally open another player's menu. When no players are in the world, enemies wander slowly rather than standing still. Up to three local players can join. Keyboard layouts are allocated to whichever player joins with a keyboard, so controllers and keyboard players can join in any order without taking another player's corner.
+Each player can be picked up independently while the world continues for anyone still playing. The global Pause button has been removed so one player cannot accidentally open another player's menu. When no players are in the world, enemies wander slowly rather than standing still. Up to four local players can join. Keyboard layouts are allocated to whichever player joins with a keyboard, so controllers and keyboard players can join in any order without taking another player's corner.
 
 
 ## Current build
@@ -102,7 +102,7 @@ Saves are local to the browser/device. They are not cloud-synchronised or shared
 
 ### Touchscreen controls
 
-On a phone or tablet with a touchscreen, choose **Join on this touchscreen**. Use the virtual joystick at the lower left to move, **Paw Power** at the lower right to use the ability, and **Menu** above it to pick up or return your cat. Landscape orientation is recommended. Keyboard and controller controls remain available.
+On a phone or tablet with a touchscreen, choose **Join on this touchscreen**. Use the virtual joystick at the lower left to move and **Mob Burst** at the lower right to hit nearby enemies, and **Menu** above it to pick up or return your cat. Landscape orientation is recommended. Keyboard and controller controls remain available.
 
 
 ## v0.6.2 — Smooth co-op tether
@@ -144,3 +144,4 @@ Players are assigned screen corners in the order they join, no matter whether th
 New and returning cats now spawn at a clear position near the active party. The game checks generated terrain, nearby enemies and other players before choosing a position, so a player should not appear inside an obstacle or directly on top of a teammate. A returning solo player resumes near their saved location, and the camera centres on that position rather than sweeping across the map to catch up. The drop-in animation now finishes at the cat's actual world position.
 
 The placeholder direction arrow has been removed from cats. The top-left Catico wordmark is hidden during play; FPS, save status, diagnostics and fullscreen controls sit at the bottom-right. The build number is centred along the bottom edge and layered above the lower screen shading.
+\n\n## v0.20.0 — Enemies and four-button combat\n\n- Added deterministic wild enemy encounters to newly explored land sectors, alongside the authored encounters. Defeated wild enemies remain defeated in the local world save.\n- Added controller actions: **A** jumps, **B** focuses a single nearby enemy for a stronger hit, **Y** releases a lower-damage area burst, and **X** triggers a class-specific special.\n- Added visible jump, focused slash/target lock, expanding mob pulse, Ranger triple-shot, Mage Arcane Nova and Sword & Shield Pawquake effects.\n- Controller **Select/Back** (Gamepad button 8) now toggles god mode; keyboard G and the clickable HUD toggle remain unchanged.\n- Added matching keyboard action bindings for all four player layouts.\n- Validation: source-level checks of action mappings and deterministic encounter IDs passed. Live browser/controller testing remains outstanding.\n
