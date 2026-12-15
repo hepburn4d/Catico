@@ -71,7 +71,7 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 
 ## Next milestone: Make exploration and combat feel like an adventure
 
-Explore until you find a golden shard and a stranded cat. Confirm the fragment counter increases, a rescue unlocks a new cat, and three fragments unlock Ranger. Reload the page and confirm collected items stay collected and your unlocked roster is still available. Try Ranger and compare its longer auto-attack range with Sword & Shield. Also validate the touch controls and independent player menus.
+Explore until you find a golden shard and a stranded cat. Confirm the fragment counter increases, a rescue unlocks a new cat, and three fragments unlock Ranger. Reload the page and confirm collected items stay collected and your unlocked roster is still available. Try Ranger and compare its longer auto-attack range with Sword & Shield. Bring two cats close together to see the Pack Bond indicator, then separate and confirm the bonus fades without slowing either player. Also validate the touch controls and independent player menus.
 
 Use Catico to answer these practical questions before expanding the game:
 
