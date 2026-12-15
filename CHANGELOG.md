@@ -1,5 +1,15 @@
 # Catico — Changelog
 
+## v0.18.0 – Cyan selection language and pixel-console polish
+
+- Kept god mode as a clearly labelled, clickable ON/OFF HUD toggle, with keyboard G and controller Y support.
+- Changed selected cat/class menu borders to the cyan/teal interaction accent so selection does not compete with warm gold UI trim.
+- Strengthened the stepped pixel-console focus treatment and kept the deep-teal, cream, leaf, gold and coral palette consistent.
+- Bumped the game build and stylesheet/script cache-busters.
+- Validation: source-level checks to be run; visual browser and physical controller testing remain required.
+
+# Catico — Changelog
+
 ## v0.17.0 – Pixel-console UI and accessible god-mode toggle
 
 - Added an on-screen GOD MODE button in the top bar; it clearly shows ON/OFF and toggles terrain collision.
