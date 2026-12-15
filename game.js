@@ -229,7 +229,7 @@
   function saveGame(){
     try{
       const world={version:1,worldId,seed:worldSeed,defeatedEnemies:Array.from(defeatedEnemyIds),discoveredChunks:Array.from(discoveredChunks),savedAt:Date.now()};
-      const profilePlayers={};
+      const profilePlayers={...(loadedProfiles?.players||{})};
       for(const p of players){
         profilePlayers[p.slot]={x:p.x,y:p.y,hp:p.hp,maxHp:p.maxHp,characterSelected:p.characterSelected,
           catId:"ginger-tabby",classId:"sword-shield",difficulty:p.difficulty||"normal"};
