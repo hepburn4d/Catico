@@ -521,3 +521,72 @@ When a player presses their Pause/Menu control, their cat is animated from its c
 ## 31. Render-loop regression fix (v0.22.1)
 
 The player render pass now retains a single active-player list for the later drop-in animation and empty-party overlay checks. This prevents a missing-variable runtime exception from terminating the animation frame loop after drawing the corner HUD. No gameplay or control mappings changed.
+
+## 32. Pawhaven Isle and the archipelago campaign (world-design agreement, 2026-12-15)
+
+### World scale and geography
+
+Retain the existing fixed cylindrical atlas dimensions as the scale reference: **163,840 × 81,920 world units**, with 320 × 160 sectors of 512 × 512 world units, east-west wraparound and bounded north/south polar edges. Do not enlarge the atlas to accommodate the archipelago. Rework the authored geography within the existing footprint so it reads as substantial islands separated by navigable ocean, rather than one or more continuous continents.
+
+Pawhaven Isle is the first playable home island and is centred around the existing starting coordinate **X81920, Y40960**. Preserve that starting coordinate during the first geography redesign. Its initial planning envelope is approximately 30,000 × 25,000 world units, with an irregular coastline and multiple connected sub-regions. This envelope is a design estimate, not a final polygon or collision boundary. Final shorelines must be checked against the current sector/tile scale and player movement.
+
+### Pawhaven Isle: proposed areas
+
+Pawhaven should feel like a complete small adventure region, not a tutorial corridor. Its proposed areas are:
+
+- **Whiskerwick Village:** the central home hub, close to the starting coordinate. It contains the village square, general store, blacksmith, tailor, cat sanctuary, adventurers' guild, workshop, tavern, player-home area and harbour services. Buildings and services are introduced gradually.
+- **Sunwhisker Meadows:** open fields, farms, footpaths, gentle hills, friendly wildlife and the first possessed animals. This is the safest broad exploration area.
+- **Mushroomwood:** dense woodland, clearings, giant mushrooms, hidden paths and woodland wildlife. It contains the first small dungeon, provisionally named **Hollowroot Burrow**.
+- **Pawprint Coast:** beaches, fishing spots, tide pools, cliffs and small coves. It provides access to the harbour and ship story.
+- **Northwatch Hills:** higher ground, rocky paths, caves and viewpoints. These introduce elevation and more challenging encounters without requiring flight.
+- **The Old Lighthouse:** a prominent coastal landmark. It provides clues about the wider archipelago, old sea routes and the island's abandoned vessel.
+- **The Shipwreck Cove:** a sheltered, initially inaccessible or easily overlooked cove containing the damaged vessel that becomes the party's permanent ship. Its exact position is to be chosen when the coastline is authored; it should be discoverable through exploration rather than simply appearing in the village.
+
+Suggested planning anchors, all provisional and relative to the existing atlas, are: village near X81920/Y40960; Mushroomwood west/north-west of the village; Sunwhisker Meadows east and south-east; Northwatch Hills to the north; Pawprint Coast along the southern/eastern shore; and the lighthouse on an exposed headland. These are layout guidance only, not committed feature coordinates.
+
+### First adventure and unlock sequence
+
+The first campaign slice should tell a complete local story and culminate in the first voyage:
+
+1. Begin in or just outside Whiskerwick Village, retaining the current world start coordinate.
+2. Meet a small cast of villagers and learn that strange corruption is affecting local wildlife.
+3. Explore Sunwhisker Meadows and Mushroomwood, learn the basic combat and rescue loop, and find clues to the ancient jar.
+4. Discover Hollowroot Burrow, defeat its guardian and recover an early jar fragment or other key story clue.
+5. Rescue the first stranded cats; rescued characters should become visible residents of the world and contribute to the village's growth.
+6. Follow clues from the Old Lighthouse to discover Shipwreck Cove and the damaged vessel.
+7. Complete a repair quest using materials and help gathered around Pawhaven. Recruit an initial navigator/shipwright from the island.
+8. Launch the restored ship from Whiskerwick harbour, opening access to the first neighbouring island group.
+
+The ocean beyond Pawhaven is a genuine progression boundary at the start. The player can see distant land and landmarks, but cannot reach other islands until the sailing vessel is restored. Do not use arbitrary character-level gates on ordinary island exploration; progression gates should be tied to transport capability, story events, keys, mechanisms or special abilities.
+
+### The persistent ship and travel
+
+The party owns **one persistent ship** throughout the campaign. Its name is undecided; “The Wandering Paw” is a working suggestion only. It is found damaged, repaired into a sailing vessel, upgraded over the course of the archipelago adventure, and eventually transformed into an airship. It remains recognisably the same vessel through every stage.
+
+Sailing is active gameplay in the shared world, not a destination-selection teleport. The initial sailing model should be approachable: direct steering, manageable acceleration/momentum, readable wind and wave feedback, and accessible co-op controls. Voyages can contain discoveries, shipwrecks, floating treasure, sea creatures, storms and coastal approaches. Avoid turning sailing into a complex simulation.
+
+The ship should be usable by one player and offer optional cooperative activities for additional players, such as steering, lookout, sail handling and defending the vessel. Roles are flexible and can be swapped; no player should be locked out of meaningful participation.
+
+The eventual airship upgrade adds flight as a second travel mode without removing sailing. It is unlocked through the main story and ancient civilisation technology (a sky-engine and its components/power source). Flight opens otherwise inaccessible mountain peaks, floating islands and sky destinations.
+
+### Whiskerwick's growth
+
+Whiskerwick is a persistent, growing home hub, not a static menu. Helping the island, completing quests and rescuing cats gradually brings new residents, buildings, services, decorations and activity. Rescued cats should appear as inhabitants where appropriate, not only as roster unlock icons. The harbour visibly develops alongside the ship.
+
+Village growth should be staged and authored so changes are legible and persistent. Avoid a large simulation of every villager; lightweight schedules, idle behaviours and visible population changes are sufficient for the first implementation. The village should remain useful and welcoming throughout the campaign, even after the ship and airship unlock.
+
+### Wider archipelago structure
+
+The existing atlas footprint will contain Pawhaven and the later island groups. The proposed island roster remains a working world-building plan: Golden Sands (desert and ancient ruins), Gloomwater (swamp and haunted woodland), Emberclaw (volcanic highlands), Frostpaw (snowy forests and frozen lakes), the Forgotten Isle (ruined civilisation) and later sky destinations such as Cloudpaw Isles. Each island can contain several connected zones and story-gated special locations.
+
+### Implementation principles
+
+- Keep the atlas dimensions and sector streaming architecture; redesign the authored geography rather than replacing the world system.
+- Keep land/sea access rules explicit so walking, sailing and flight are separate traversal capabilities.
+- Represent islands, zones, landmarks, settlements, special entrances and ship routes as authored world data with stable IDs.
+- Persist ship state/upgrades, village development, discovered landmarks, opened entrances, rescued residents and story milestones in the shared world save.
+- Keep personal character unlocks and equipment in player profiles, consistent with the existing save model.
+- Stream nearby world sectors and relevant vehicle/interior content only; do not load the entire archipelago or ship interiors continuously.
+- Treat all Pawhaven names, provisional landmark names and planning coordinates as editable creative decisions until the island layout is reviewed visually.
+- Build the first playable slice on Pawhaven before attempting the full archipelago, active sailing, ship upgrades or airship flight.
+
