@@ -1,5 +1,14 @@
 # Catico — Changelog
 
+## v0.25.0 — Pixel-noise ground textures
+
+- Removed generated winding footpaths from the landscape.
+- Replaced the limited grass/meadow overlay textures with deterministic pixel-noise surfaces for grass, meadow, forest, beach, desert, rocky shore, cliff, mountain, tundra, ice and snow.
+- Added clustered colour patches and fine pixel flecks to give each material a distinct tactile appearance.
+- Generate compact 32 × 32 textures per loaded terrain tile, using world-coordinate seeds so revisiting sectors recreates the same surface.
+- Preserved the authored atlas, coastline geometry, world scale, save identity, zones, landmarks and encounter locations.
+- Validation: JavaScript syntax and source-level checks passed; live browser, controller and Pages tests remain outstanding.
+
 ## v0.24.0 — Fractured coastlines and beaches
 
 - Refined authored island silhouettes into angular, fault-cut coastlines with irregular facets instead of rounded outlines.
