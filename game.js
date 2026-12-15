@@ -1,11 +1,17 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.4.0";
+  const BUILD_VERSION = "0.5.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
   const playerMenusEl = document.getElementById("player-menus");
+  const touchControls = document.getElementById("touch-controls");
+  const touchStick = document.getElementById("touch-stick");
+  const touchKnob = document.getElementById("touch-knob");
+  const touchAbility = document.getElementById("touch-ability");
+  const touchMenu = document.getElementById("touch-menu");
+  const saveStatus = document.getElementById("save-status");
   const diagnostics = document.getElementById("diagnostics");
   const gamepadsEl = document.getElementById("gamepads");
   const playerListEl = document.getElementById("player-list");
@@ -19,7 +25,20 @@
   const toastEl = document.getElementById("toast");
   const TAU = Math.PI * 2;
   const CHUNK_SIZE = 640;
-  const worldSeed = Math.floor(Math.random() * 0x7fffffff);
+  const WORLD_SAVE_KEY = "catico.world.v1";
+  const PROFILE_SAVE_KEY = "catico.profiles.v1";
+  function readLocalSave(key){
+    try{return JSON.parse(localStorage.getItem(key)||"null");}catch(e){return null;}
+  }
+  const loadedWorldSave = readLocalSave(WORLD_SAVE_KEY);
+  const loadedProfiles = readLocalSave(PROFILE_SAVE_KEY);
+  const worldSeed = Number.isInteger(loadedWorldSave?.seed)?loadedWorldSave.seed:Math.floor(Math.random()*0x7fffffff);
+  const worldId = loadedWorldSave?.worldId||("catico-"+worldSeed.toString(36));
+  const defeatedEnemyIds = new Set(Array.isArray(loadedWorldSave?.defeatedEnemies)?loadedWorldSave.defeatedEnemies:[]);
+  const discoveredChunks = new Set(Array.isArray(loadedWorldSave?.discoveredChunks)?loadedWorldSave.discoveredChunks:[]);
+  let saveTimer = 0;
+  let saveToastShown = false;
+  const touchInput = {x:0,y:0,ability:false,pointerId:null};
   const chunks = new Map();
   const obstacles = [];
   const enemies = [];
@@ -51,6 +70,7 @@
     const key=cx+","+cy;if(chunks.has(key))return;
     const random=seededRandom(chunkSeed(cx,cy));
     const chunk={obstacles:[],enemies:[]};
+    discoveredChunks.add(key);
     const left=cx*CHUNK_SIZE,top=cy*CHUNK_SIZE;
     const obstacleCount=3+Math.floor(random()*3);
     for(let i=0;i<obstacleCount;i++){
@@ -68,7 +88,8 @@
       const y=top+80+Math.floor(random()*(CHUNK_SIZE-160));
       if(Math.hypot(x,y)<520)continue;
       if(chunk.obstacles.some(o=>circleRect(x,y,30,o)))continue;
-      const enemy=makeEnemy(x,y);chunk.enemies.push(enemy);
+      const spawnId=key+":"+i;
+      if(!defeatedEnemyIds.has(spawnId)){const enemy=makeEnemy(x,y);enemy.spawnId=spawnId;chunk.enemies.push(enemy);}
     }
     chunks.set(key,chunk);
   }
@@ -98,10 +119,13 @@
       index=preferred;
     }else index=[0,1,2].find(slot=>!players.some(p=>p.slot===slot));
     if(index===undefined)index=players.length;
-    const p={id:nextPlayerId++,slot:index,label:"Player "+(index+1),x:0,y:0,
+    const savedProfile=loadedProfiles?.players?.[index]||null;
+    const p={id:nextPlayerId++,slot:index,label:"Player "+(index+1),x:Number.isFinite(savedProfile?.x)?savedProfile.x:0,y:Number.isFinite(savedProfile?.y)?savedProfile.y:0,
       vx:0,vy:0,faceX:1,faceY:0,r:15,speed:230,hp:9,maxHp:9,attackTimer:.2,abilityTimer:0,
       abilityFlash:0,hitTimer:0,source,gamepadIndex,colour:playerColours[index%playerColours.length],
-      joined,menuOpen:!joined,menuFocus:0,characterSelected:false,dropTimer:0,dropFrom:null,
+      joined,menuOpen:!joined,menuFocus:savedProfile?.characterSelected?1:0,characterSelected:!!savedProfile?.characterSelected,
+      hasSavedPosition:Number.isFinite(savedProfile?.x)&&Number.isFinite(savedProfile?.y),difficulty:savedProfile?.difficulty||"normal",
+      dropTimer:0,dropFrom:null,
       menuPrevConfirm:false,menuPrevPause:false,menuPrevUp:false,menuPrevDown:false};
     players.push(p);
     if(joined)showToast(p.label+" joined"+(gamepadIndex===null?" with keyboard":" on controller "+gamepadIndex));
@@ -161,16 +185,20 @@
   }
   function closePlayerMenu(player){
     if(!player||!player.menuOpen||!player.characterSelected)return;
+    const others=activePlayers().filter(p=>p!==player);
     player.menuOpen=false;player.joined=true;
-    player.x=activePlayers().filter(p=>p!==player).length
-      ?activePlayers().filter(p=>p!==player).reduce((s,p)=>s+p.x,0)/activePlayers().filter(p=>p!==player).length:camera.x;
-    player.y=activePlayers().filter(p=>p!==player).length
-      ?activePlayers().filter(p=>p!==player).reduce((s,p)=>s+p.y,0)/activePlayers().filter(p=>p!==player).length:camera.y;
+    if(others.length){
+      player.x=others.reduce((s,p)=>s+p.x,0)/others.length;
+      player.y=others.reduce((s,p)=>s+p.y,0)/others.length;
+    }else if(!player.hasSavedPosition){
+      player.x=camera.x;player.y=camera.y;
+    }
+    player.hasSavedPosition=false;
     const w=canvas.clientWidth,h=canvas.clientHeight;
     player.dropFrom={x:player.slot===1?w-28:28,y:player.slot===2?h-90:88};
     player.dropTimer=.7;
     renderPlayerMenus();
-    showToast(player.label+" dropped into the adventure!");
+    saveGame();showToast(player.label+" dropped into the adventure!");
   }
   function togglePlayerMenu(player){
     if(!player)return;
@@ -197,6 +225,29 @@
     start();
     showToast(player.label+" joined — choose your cat");
     return player;
+  }
+  function saveGame(){
+    try{
+      const world={version:1,worldId,seed:worldSeed,defeatedEnemies:Array.from(defeatedEnemyIds),discoveredChunks:Array.from(discoveredChunks),savedAt:Date.now()};
+      const profilePlayers={};
+      for(const p of players){
+        profilePlayers[p.slot]={x:p.x,y:p.y,hp:p.hp,maxHp:p.maxHp,characterSelected:p.characterSelected,
+          catId:"ginger-tabby",classId:"sword-shield",difficulty:p.difficulty||"normal"};
+      }
+      localStorage.setItem(WORLD_SAVE_KEY,JSON.stringify(world));
+      localStorage.setItem(PROFILE_SAVE_KEY,JSON.stringify({version:1,players:profilePlayers,savedAt:Date.now()}));
+      if(saveStatus)saveStatus.textContent="Saved";
+      return true;
+    }catch(e){
+      if(saveStatus)saveStatus.textContent="Save unavailable";
+      if(!saveToastShown){showToast("Local saving is unavailable in this browser.");saveToastShown=true;}
+      return false;
+    }
+  }
+  function damageEnemy(enemy,amount){
+    if(!enemy||enemy.hp<=0)return;
+    enemy.hp=Math.max(0,enemy.hp-amount);enemy.flash=.2;
+    if(enemy.hp<=0&&enemy.spawnId){defeatedEnemyIds.add(enemy.spawnId);saveGame();}
   }
   function showToast(message){
     toastEl.textContent=message;toastEl.classList.add("show");toastTimer=2.2;
@@ -239,6 +290,7 @@
       const y=(keys.has("KeyK")?1:0)-(keys.has("KeyI")?1:0);
       return {x,y,ability:keys.has("KeyU")};
     }
+    if(p.source==="touch")return {x:touchInput.x,y:touchInput.y,ability:touchInput.ability};
     const gp=gamepadSnapshot.find(g=>g&&g.index===p.gamepadIndex);
     if(!gp)return {x:0,y:0,ability:false};
     let x=gp.axes[0]||0,y=gp.axes[1]||0;
@@ -270,13 +322,13 @@
       if(p.attackTimer<=0){
         const target=enemies.filter(e=>e.hp>0).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];
         if(target&&Math.hypot(target.x-p.x,target.y-p.y)<105){
-          target.hp--;target.flash=.18;p.attackTimer=.72;
+          damageEnemy(target,1);p.attackTimer=.72;
           showToast(p.label+" auto-attacked!");
         }else p.attackTimer=.12;
       }
       if(input.ability&&p.abilityTimer<=0){
         p.abilityTimer=3.2;p.abilityFlash=.32;
-        for(const e of enemies){if(e.hp>0&&Math.hypot(e.x-p.x,e.y-p.y)<145){e.hp-=2;e.flash=.3;}}
+        for(const e of enemies){if(e.hp>0&&Math.hypot(e.x-p.x,e.y-p.y)<145)damageEnemy(e,2);}
         showToast(p.label+" used a paw-power burst!");
       }
       if(p.hp<=0){p.hp=p.maxHp;p.x=players[0]?.x??0;p.y=players[0]?.y??0;showToast(p.label+" caught their breath and rejoined!");}
@@ -366,6 +418,7 @@
       ctx.fillStyle="#26362c";ctx.fillRect(x-5,y+2,10,3);
     }
     if(!active.length){ctx.fillStyle="#142622aa";ctx.fillRect(0,0,w,h);}
+    renderTouchControls();
   }
 
   function pollGamepads(){
@@ -401,6 +454,11 @@
     }
     renderDiagnostics(pads);
   }
+  function renderTouchControls(){
+    const player=findPlayer("touch");
+    if(!touchControls)return;
+    touchControls.classList.toggle("active",!!player&&player.joined&&!player.menuOpen);
+  }
   function renderDiagnostics(pads){
     gamepadsEl.innerHTML="";
     const connected=pads.filter(Boolean);
@@ -426,6 +484,7 @@
     refreshActiveChunks(camera.x,camera.y,viewRadius);
     updatePlayers(dt);updateCamera(dt);draw();
     fpsFrames++;fpsTimer+=dt;if(fpsTimer>=.5){fps=Math.round(fpsFrames/fpsTimer);fpsFrames=0;fpsTimer=0;fpsEl.textContent=fps+" FPS";}
+    saveTimer+=dt;if(saveTimer>=3){saveTimer=0;saveGame();}
     if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)toastEl.classList.remove("show");}
     requestAnimationFrame(loop);
   }
@@ -433,6 +492,26 @@
   function toggleDiagnostics(){diagnostics.classList.toggle("hidden");}
 
   startButton.addEventListener("click",()=>joinKeyboardPlayer("keyboard1"));
+  const touchJoinButton=document.getElementById("touch-join");
+  if(touchJoinButton)touchJoinButton.addEventListener("click",()=>joinKeyboardPlayer("touch"));
+  if(touchMenu)touchMenu.addEventListener("click",()=>togglePlayerMenu(findPlayer("touch")));
+  if(touchStick){
+    const updateStick=e=>{
+      const rect=touchStick.getBoundingClientRect(),cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
+      const max=Math.min(rect.width,rect.height)*.34,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy),scale=d>max?max/d:1;
+      touchInput.x=clamp(dx*scale/max,-1,1);touchInput.y=clamp(dy*scale/max,-1,1);
+      touchKnob.style.transform="translate("+touchInput.x*max+"px,"+touchInput.y*max+"px)";
+    };
+    touchStick.addEventListener("pointerdown",e=>{e.preventDefault();touchInput.pointerId=e.pointerId;touchStick.setPointerCapture(e.pointerId);updateStick(e);});
+    touchStick.addEventListener("pointermove",e=>{if(touchInput.pointerId===e.pointerId)updateStick(e);});
+    const releaseStick=e=>{if(touchInput.pointerId!==e.pointerId)return;touchInput.pointerId=null;touchInput.x=0;touchInput.y=0;touchKnob.style.transform="translate(0,0)";};
+    touchStick.addEventListener("pointerup",releaseStick);touchStick.addEventListener("pointercancel",releaseStick);
+  }
+  if(touchAbility){
+    touchAbility.addEventListener("pointerdown",e=>{e.preventDefault();touchInput.ability=true;touchAbility.setPointerCapture(e.pointerId);});
+    const releaseAbility=()=>{touchInput.ability=false;};
+    touchAbility.addEventListener("pointerup",releaseAbility);touchAbility.addEventListener("pointercancel",releaseAbility);touchAbility.addEventListener("lostpointercapture",releaseAbility);
+  }
   addPlayer2Button.addEventListener("click",()=>joinKeyboardPlayer("keyboard2"));
   document.getElementById("fullscreen").addEventListener("click",async()=>{
     try{if(!document.fullscreenElement)await document.getElementById("game-shell").requestFullscreen();else await document.exitFullscreen();}catch(e){showToast("Fullscreen is not available in this browser.");}
@@ -465,9 +544,11 @@
   window.addEventListener("keyup",e=>keys.delete(e.code),true);
   window.addEventListener("gamepadconnected",e=>showToast("Controller detected: "+e.gamepad.id));
   window.addEventListener("gamepaddisconnected",e=>showToast("Controller disconnected: "+e.gamepad.id));
-  document.addEventListener("visibilitychange",()=>{if(document.hidden){keys.clear();}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){keys.clear();touchInput.x=0;touchInput.y=0;touchInput.ability=false;saveGame();}});
+  window.addEventListener("pagehide",saveGame);
   window.addEventListener("blur",()=>keys.clear());
   updateMenu();
+  if(saveStatus)saveStatus.textContent=loadedWorldSave?"World loaded":"New world";
 
   // Keep the loop running so a gamepad can join before anyone uses the keyboard.
   start();
