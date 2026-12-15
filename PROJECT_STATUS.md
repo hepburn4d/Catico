@@ -11,9 +11,9 @@ The repository currently contains a responsive Coming Soon landing page and the 
 - Browser-based three-quarter top-down cat adventure, with the final visual target being colourful pixel art.
 - **Prototype art is deliberately temporary:** player cats are pink blocks with a direction marker; trees/obstacles are green or neutral blocks; enemies are red blocks; ground is a flat grass colour; items use distinct simple shapes.
 - Keep rendering separate from simulation so placeholder blocks can later be replaced by cat sprites and environment art without rewriting gameplay.
-- Target 60 FPS on the desktop setup; use the full available viewport while preserving world/sprite proportions and crisp pixel rendering.
+- Target 60 FPS on desktop and Steam Deck; measure each target separately. Use the full available viewport while preserving world/sprite proportions and crisp pixel rendering.
 - Provide player-selectable graphics preferences, including Performance/Quality presets and controls for optional effects and reduced motion.
-- First target is a desktop browser launched through Steam Big Picture as a non-Steam shortcut, with one to three local players using controllers.
+- First target is a browser launched through Steam Big Picture/SteamOS, with one to three local players using controllers. Steam Deck is an explicit test device: test built-in controls and a USB-connected Xbox controller, as well as desktop PC controllers.
 - Solo play and a target of up to three local players.
 - Camera: smooth solo player-follow; co-op centroid framing, controlled zoom-out, a maximum separation tether and proximity bonus.
 - All player characters are cats. Start with a ginger tabby; unlock other cat types by rescuing cats.
@@ -47,7 +47,10 @@ The repository currently contains a responsive Coming Soon landing page and the 
 - [ ] Tune movement feel and collision using placeholder shapes.
 - [ ] Prototype automatic Sword and Shield attack and two-button interaction.
 - [ ] Add second-player input and co-op camera/tether/cohesion.
-- [ ] Expand local play to three controllers and test through Steam Big Picture.
+- [ ] Expand local play to three controllers and test through Steam Big Picture/SteamOS.
+- [ ] Test Steam Deck built-in controls in the browser.
+- [ ] Test a USB-connected Xbox controller on Steam Deck as a separate player alongside built-in controls.
+- [ ] Record browser/SteamOS mode, Gamepad API mappings, input assignment and measured frame rate for each test setup.
 - [ ] Implement player menus, class/weapon loadouts and active-player camera tracking.
 - [ ] Design and implement host-owned world saves plus portable player profiles.
 - [ ] Prototype nine-heart HUD, per-player difficulty, Easy timeout and Hard permadeath/grave.
@@ -73,7 +76,7 @@ Tune movement speed, acceleration, collision size, camera smoothing, attack rang
 
 - The current site is a static Coming Soon page, not a playable game.
 - GitHub Pages settings and public deployment have not been verified.
-- No browser, Steam Big Picture, frame-rate, full-screen scaling or controller testing has been performed.
+- No browser, Steam Big Picture/SteamOS, Steam Deck, USB Xbox controller, frame-rate, full-screen scaling or controller testing has been performed.
 - Phaser 3 is provisional and has not yet been installed or verified.
 - No combat, character progression, camera logic, co-op, player menus, difficulty/lives or save features are implemented.
 - The final cat roster, classes, personalities, story details and future mobile/online support remain design concepts to refine.
