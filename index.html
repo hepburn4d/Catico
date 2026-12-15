@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#172c2a">
   <meta name="description" content="Catico — a family-made cat adventure. Explore, fight and play together.">
   <title>Catico — A Cat Adventure</title>
-  <link rel="stylesheet" href="style.css?v=0.15.0">
+  <link rel="stylesheet" href="style.css?v=0.17.0">
 </head>
 <body>
   <main id="game-shell">
@@ -16,6 +16,7 @@
       <div class="top-actions">
         <span id="fps">-- FPS</span>
         <span id="save-status" class="save-status">New world</span>
+        <button id="god-mode-toggle" class="god-mode-toggle" type="button" aria-pressed="false" hidden>GOD MODE: OFF</button>
         
         <button id="diagnostics-toggle" type="button">Diagnostics <kbd>F3</kbd></button>
         <button id="fullscreen" type="button">Fullscreen</button>
@@ -43,7 +44,7 @@
           <h2>Settings &amp; Controls</h2>
           <p>Play with one to three controllers. The first controller to press a button can navigate this menu. Use the D-pad or left stick to move and A to select.</p>
           <p><strong>Keyboard:</strong> WASD / arrows to move · Space for Paw Power · Escape for your player menu.</p>
-          <p><strong>Map testing:</strong> G toggles god mode (ignore water and mountains) · hold B for 5× movement speed.</p>
+          <p><strong>Map testing:</strong> G on keyboard or Y on controller toggles god mode (ignore water and mountains). You can also use the GOD MODE button · hold B for 5× movement speed.</p>
           <div class="title-options">
             <button id="settings-fullscreen" class="secondary title-option" type="button">Toggle Fullscreen</button>
             <button id="settings-diagnostics" class="secondary title-option" type="button">Controller Diagnostics</button>
@@ -81,6 +82,6 @@
     <div id="toast" role="status" aria-live="polite"></div>
   </main>
   <script src="world-map.js?v=0.15.0"></script>
-  <script src="game.js?v=0.16.0"></script>
+  <script src="game.js?v=0.17.0"></script>
 </body>
 </html>
