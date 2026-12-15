@@ -70,12 +70,10 @@
   }
   function refreshActiveChunks(x,y,radius){
     obstacles.length=0;enemies.length=0;
-    for(const chunk of chunks.values()){
-      const first=chunk.obstacles[0]||chunk.enemies[0];
-      if(!first)continue;
-      const cx=(chunk.obstacles.length?chunk.obstacles.reduce((sum,o)=>sum+o.x+o.w/2,0)/chunk.obstacles.length:chunk.enemies.reduce((sum,e)=>sum+e.x,0)/chunk.enemies.length);
-      const cy=(chunk.obstacles.length?chunk.obstacles.reduce((sum,o)=>sum+o.y+o.h/2,0)/chunk.obstacles.length:chunk.enemies.reduce((sum,e)=>sum+e.y,0)/chunk.enemies.length);
-      if(Math.hypot(cx-x,cy-y)>radius+CHUNK_SIZE)continue;
+    const minX=Math.floor((x-radius)/CHUNK_SIZE),maxX=Math.floor((x+radius)/CHUNK_SIZE);
+    const minY=Math.floor((y-radius)/CHUNK_SIZE),maxY=Math.floor((y+radius)/CHUNK_SIZE);
+    for(let cy=minY;cy<=maxY;cy++)for(let cx=minX;cx<=maxX;cx++){
+      const chunk=chunks.get(cx+","+cy);if(!chunk)continue;
       obstacles.push(...chunk.obstacles);enemies.push(...chunk.enemies);
     }
   }
