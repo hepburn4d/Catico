@@ -87,7 +87,7 @@ Keep the controls deliberately simple:
 - **Button 1:** changes/selects the current attack type or attack mode.
 - **Button 2:** changes/selects or activates an ability option.
 
-The exact interaction model for the two buttons (cycle, hold, tap, contextual activation) remains to be prototyped. For map testing, G toggles god mode (ignores water/mountain collision) and holding B applies 5× movement speed. Menus and interactions should remain simple and accessible.
+The exact interaction model for the two buttons (cycle, hold, tap, contextual activation) remains to be prototyped. For map testing, G toggles god mode (ignores water/mountain collision), controller Y (standard Gamepad button 3) and a clickable HUD button do the same, and holding B applies 5× movement speed. Menus and interactions should remain simple and accessible.
 
 ### Automatic combat
 
@@ -143,7 +143,7 @@ The visual perspective is a **slightly angled three-quarter top-down view**, rat
 
 Cats should have clearly visible eyes, ears, muzzle and tail. Their eyes should be capable of expressive animation. One deliberately dramatic visual state is **Murder Mode**: the pupils dilate until the eyes appear almost entirely black, potentially accompanied by a lowered head, focused posture or twitching tail. This is currently a visual/gameplay concept, not a confirmed combat mechanic. It may later become a temporary combat state, personality quirk or class ability; its trigger, duration and gameplay effects are undecided.
 
-The world, characters, enemies and interface should share a consistent, colourful pixel-art style. The first player sprite is a grey tabby soldier with silver armour, gold trim, a red scarf-cape, sword and paw-emblem shield. It currently has front, back and side-facing views; left-facing movement mirrors the side view. Prioritise readable silhouettes, expressive sprite animation and strong contrast. Idle details such as blinking, ear twitches and tail movement can bring cats to life without obscuring gameplay.
+The world, characters, enemies and interface should share a consistent, colourful pixel-art style. The interface uses a restrained deep-teal/forest palette with warm cream text, leaf-green and gold accents, coral for danger, and cyan for controller focus; panels and buttons use crisp square edges. The first player sprite is a grey tabby soldier with silver armour, gold trim, a red scarf-cape, sword and paw-emblem shield. It currently has front, back and side-facing views; left-facing movement mirrors the side view. Prioritise readable silhouettes, expressive sprite animation and strong contrast. Idle details such as blinking, ear twitches and tail movement can bring cats to life without obscuring gameplay.
 
 Bosses should have memorable mechanics that play with feline instincts, not just larger health bars.
 
@@ -290,7 +290,7 @@ The atlas starting area is currently a safe meadow at X81920, Y40960 near the ma
 
 ## Controller menu navigation and exit
 
-Player 1's personal menu includes an Exit Game option. It attempts to close the browser window, but browser security may prevent a page from closing a tab opened directly by the user; the interface explains that the browser close control may be needed. All controller menus support D-pad and left analogue-stick vertical navigation. The focused menu item must have a strong, unmistakable visual highlight. Three simultaneous controllers have been confirmed working on a desktop PC by the family.
+Player 1's personal menu includes an Exit Game option. It attempts to close the browser window, but browser security may prevent a page from closing a tab opened directly by the user; the interface explains that the browser close control may be needed. All controller menus support D-pad and left analogue-stick vertical navigation. The focused menu item must have a strong, unmistakable cyan/teal visual highlight that is distinct from gold selection borders and accents. Three simultaneous controllers have been confirmed working on a desktop PC by the family.
 
 ## 16. First playable slice: placeholder-first foundation
 
