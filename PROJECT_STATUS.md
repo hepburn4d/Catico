@@ -50,7 +50,7 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [x] Add enemy pursuit, automatic close-range attacks, a simple cooldown ability and slow idle wandering when no players are nearby.
 - [x] Add the starter Ginger Tabby / Sword & Shield selection and drop-in flow.
 - [x] Add separate screen-corner menus for each player, independent controller pause, keyboard-specific menu controls and corner-anchored hearts HUDs.
-- [x] Add a versioned local world save for the world seed, discovered chunks and defeated enemy spawns.
+- [x] Add a versioned local world save for the fixed atlas identity, explored sectors, defeated authored enemies, collected fragments and rescued cats.
 - [x] Add separate local player profiles for position, hearts, starter selection and difficulty.
 - [x] Add touchscreen join, virtual joystick, Paw Power, personal menu control and landscape guidance.
 - [x] Allow players to pick up their own character into the menu without pausing other players.
@@ -119,7 +119,7 @@ After that, continue the exploration/rescue loop, test touch controls on a phone
 
 ### v0.5.0 — Persistent saves and touchscreen input
 
-- Added versioned local world storage: stable world ID/seed, discovered chunk coordinates and defeated enemy spawn IDs.
+- Added versioned local world storage: stable fixed-atlas ID, explored sector coordinates, defeated enemy spawn IDs, collected fragment IDs and rescued-cat records.
 - Added separate local player profiles by player slot, storing last position, current hearts, starter selection and difficulty setting.
 - Added periodic autosave and save-on-page-hide, plus a visible save status indicator.
 - Added a touchscreen join option, virtual joystick, ability button and personal menu button. Touch controls are shown only for a joined touchscreen player on coarse-pointer devices.
