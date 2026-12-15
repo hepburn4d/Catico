@@ -87,7 +87,7 @@ Keep the controls deliberately simple:
 - **Button 1:** changes/selects the current attack type or attack mode.
 - **Button 2:** changes/selects or activates an ability option.
 
-The exact interaction model for the two buttons (cycle, hold, tap, contextual activation) remains to be prototyped. For map testing, G toggles god mode (ignores water/mountain collision), controller Select/Back (standard Gamepad button 8) and a clickable HUD button do the same, and holding B applies 5× movement speed. Menus and interactions should remain simple and accessible.
+The v0.20.0 action mapping is A jump, B focused single-target attack, Y multi-target Mob Burst and X class-specific special. For map testing, G toggles god mode (ignores water/mountain collision), as do controller Select/Back (standard Gamepad button 8) and the clickable HUD button. Holding keyboard B applies 5× movement speed. Menus and interactions should remain simple and accessible.
 
 ### Automatic combat
 
@@ -230,7 +230,7 @@ Other difficulty settings (including a possible middle/standard mode) and assist
 
 ## 13. Multiplayer
 
-- Target one to three players.
+- Target one to four local players.
 - **Landscape is the primary orientation** on phones and tablets, matching the wide-screen presentation on PCs and TVs. Design touch controls for landscape: movement on the left, action buttons on the right, with HUD information kept around the edges.
 - If a phone opens the game in portrait, show a clear rotate-device prompt. Request a landscape screen orientation lock where supported, but never depend on it because browser/device support varies.
 - Keep the layout responsive for desktop and tablet screens; landscape-first does not mean desktop-only.
@@ -379,7 +379,7 @@ The first real-world validation targets are:
 
 - **Steam Deck built-in controls:** launch the browser game from the Steam interface and verify the integrated controls are detected and mapped correctly.
 - **Steam Deck + USB Xbox controller:** connect an Xbox controller by USB and verify it can join as a separate player without stealing or duplicating the Deck's built-in input.
-- **Desktop PC + controllers:** test Steam Big Picture with one to three controllers, including 8BitDo where available.
+- **Desktop PC + controllers:** test Steam Big Picture with up to four controllers, including 8BitDo where available.
 
 For each setup, record browser/version, SteamOS or desktop OS mode, controller connection type, reported Gamepad API mapping, player assignment, input latency/consistency, full-screen behaviour and measured frame rate. Steam Input may transform or remap controller input before the browser receives it, so validate the actual browser-exposed gamepad rather than assuming a particular physical button layout. Controller diagnostics should make connected devices, indices, mappings, axes and button activity visible.
 
@@ -494,7 +494,7 @@ Starting the adventure creates Player 1 and opens the existing personal cat/clas
 - Use a compact pixel-console style: square corners, crisp borders, monospaced type and stepped shadows.
 - Keep the palette consistent: deep teal/blue-green surfaces, cream text, muted green secondary text, warm gold for primary actions and small accents, coral for warnings or active debug states.
 - Use cyan/mint as the interaction and selection colour. A selected menu item must not gain a gold outline or glow that competes with the gold panel/action trim.
-- God mode is a reversible toggle, available from the HUD button, keyboard G and controller Y. The HUD label and pressed state must always reflect the current mode.
+- God mode is a reversible toggle, available from the HUD button, keyboard G and controller Select/Back. The HUD label and pressed state must always reflect the current mode.
 
 
 ## Four-player screen layout and map (v0.19.0)
