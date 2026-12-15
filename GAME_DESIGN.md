@@ -8,7 +8,7 @@ An original browser-based, three-quarter top-down pixel-art action RPG about cat
 
 Cats are immune to the evil's possession of animals. Players explore, rescue cats, unlock cat types and classes, recover scattered jar fragments, repair the jar and capture the evil. The tone should be adventurous, funny, warm and occasionally chaotic.
 
-The first target is a desktop browser game played on one computer, with one to three local players using separate controllers. Design the architecture and presentation so mobile/tablet support and remote play can be added later without rebuilding the game.
+The first target is a desktop browser game launched through **Steam Big Picture** as a non-Steam shortcut, played on one computer with one to three local players using separate controllers. Design the architecture and presentation so mobile/tablet support and remote play can be added later without rebuilding the game.
 
 ## 2. Design pillars
 
@@ -322,7 +322,7 @@ Use browser storage for local saves when progression is introduced. Keep depende
 - Smooth camera movement and configurable visual intensity where practical.
 - Personality and boss disruptions should be brief, telegraphed and recoverable.
 - Support solo play and do not require a second player to progress.
-- Test on phone, tablet and desktop, including gamepad navigation.
+- Test the intended Steam Big Picture + browser launch path with multiple controllers, including 8BitDo models.
 
 ## 19. Save system
 
