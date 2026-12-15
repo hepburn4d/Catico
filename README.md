@@ -2,7 +2,7 @@
 
 **Catico** is a family-made browser game about cats saving the world. The long-term vision is a colourful three-quarter top-down pixel-art action RPG for solo play and local co-op with up to three players.
 
-The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.6.0**; its version is also shown at the bottom of the game screen:
+The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.6.1**; its version is also shown at the bottom of the game screen:
 
 **https://hepburn4d.github.io/Catico/**
 
@@ -13,7 +13,8 @@ Join with a controller or keyboard. Each player gets a separate menu in their ow
 - **Player 1 movement:** WASD or arrow keys.
 - **Player 1 ability:** Space.
 - **Keyboard Player 1 menu:** Escape opens/closes Player 1's own menu. Use W/S or arrows to move between cat, class and drop-in choices; Space or Enter confirms.
-- **Join keyboard Player 2:** choose the join button or press **2** at any time.
+- **Join Player 2 after the game has started:** press any button on a second controller, or press **2** on the keyboard. An on-screen prompt appears in the opposite corner until Player 2 joins.
+- **Keyboard Player 2 movement:** IJKL; Paw Power: U.
 - **Player 2 movement:** IJKL.
 - **Player 2 ability:** U.
 - **Keyboard Player 2 menu:** Backspace opens/closes Player 2's own menu. Use I/K to move between cat, class and drop-in choices; U confirms.
@@ -98,6 +99,11 @@ Saves are local to the browser/device. They are not cloud-synchronised or shared
 
 On a phone or tablet with a touchscreen, choose **Join on this touchscreen**. Use the virtual joystick at the lower left to move, **Paw Power** at the lower right to use the ability, and **Menu** above it to pick up or return your cat. Landscape orientation is recommended. Keyboard and controller controls remain available.
 
+
+## v0.6.1 — Clear Player 2 join prompt
+
+- Added a persistent opposite-corner prompt after Player 1 joins, explaining that Player 2 can press any button on a second controller or press **2** on the keyboard.
+- The prompt also shows the keyboard Player 2 controls (IJKL movement and U for Paw Power) and disappears once Player 2 has joined.
 
 ## v0.6.0 — Rescue and discovery progression
 
