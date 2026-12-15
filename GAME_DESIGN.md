@@ -114,7 +114,7 @@ When multiple players are active:
 - It smoothly zooms out as players spread apart, up to a defined maximum zoom-out limit.
 - If players reach the maximum allowed separation, movement that would take them farther apart is blocked. The boundary should feel like a soft team tether where possible, with clear feedback when a player reaches it.
 - As players regroup, the camera smoothly zooms back in.
-- Camera bounds must remain within the world.
+- The current exploration world is unbounded, so the camera follows freely without clamping to an outer map edge. Individual generated regions should still keep terrain and collision data available around the active party.
 
 The maximum separation and zoom range will be tuned through playtesting. Camera behaviour should avoid sudden jumps and keep all active players visible.
 
@@ -261,7 +261,7 @@ For up to three players, a host-and-guests topology (each guest connects to the 
 
 The first world entry should be a **random starting location**, rather than always beginning in a fixed village or dungeon. The opening story sequence can establish the premise, then the party enters a suitable generated/selected starting area.
 
-Build the world as connected regions, not one enormous map at first. Initial terrain can include grass, paths, trees, rocks, water and simple landmarks. Later regions may add villages, forests, caves, dungeons, ruins and corrupted habitats.
+Build the world as connected regions, not one enormous hand-authored map at first. For the current playable foundation, generate an effectively endless landscape in deterministic chunks around the party. Initial chunks use grass, simple obstacles and enemy spawn points; later regions can add paths, trees, rocks, water, landmarks, villages, forests, caves, dungeons, ruins and corrupted habitats. Chunk generation should be reproducible from a world seed and chunk coordinates so revisiting an area does not create a different layout.
 
 Random starting placement must be fair: spawn players together in a safe, navigable area, away from enemies, hazards and blocked terrain.
 
@@ -285,7 +285,7 @@ The first implementation is a **mechanics prototype**, not an art-production mil
 - Trees, rocks and other solid obstacles represented by simple green or neutral-coloured blocks with clearly defined collision bounds.
 - A flat grass-coloured ground, optionally with a subtle grid or tile pattern to help judge movement.
 - Enemies represented by contrasting red blocks; items, interactables and objectives use distinct simple shapes/colours.
-- A small, safe outdoor test arena with a few obstacle arrangements or spawn points rather than a full procedural world.
+- An endless placeholder landscape generated in chunks around the camera, with a safe opening area, procedural obstacles and enemy spawn points. Keep generation ahead of the party so movement can continue beyond the screen without hitting an arena boundary.
 - Smooth eight-direction movement, collision and a solo following camera.
 - Gamepad input with independent player assignment, plus keyboard support for solo testing.
 - A simple enemy and one automatic Sword and Shield attack, visualised with basic shapes, hit flashes and range/cooldown indicators.
@@ -294,11 +294,11 @@ The first implementation is a **mechanics prototype**, not an art-production mil
 
 First make one controller feel good. Then add a second player and validate the co-op centroid camera, zoom limit, player tether and cohesion feedback. Expand to three players after the two-player experience is stable. Add complex menus, progression and save systems later.
 
-The first slice is successful when a player can join, move naturally around obstacles, understand collision and camera response, and see a basic automatic attack work reliably. The game should aim to sustain 60 FPS on the target desktop setup; record frame-time performance during testing. The placeholder visuals must make positions, facing, collision and attack ranges obvious; visual beauty is not a success criterion at this stage.
+The first slice is successful when a player can join, move naturally around obstacles in a world that continues generating beyond the screen, understand collision and camera response, and see a basic automatic attack work reliably. The game should aim to sustain 60 FPS on the target desktop setup; record frame-time performance during testing. The placeholder visuals must make positions, facing, collision and attack ranges obvious; visual beauty is not a success criterion at this stage.
 
 ## 17. Technical direction
 
-Current implementation: vanilla JavaScript and browser Canvas with browser-native APIs, hosted as static files on GitHub Pages. Phaser 3 remains an option to evaluate if its scene, animation or asset-management features become valuable; do not add it without a concrete benefit. The first target is desktop browser play with local gamepads; keep input adapters platform-neutral for later touch and remote play.
+Current implementation: vanilla JavaScript and browser Canvas with browser-native APIs, hosted as static files on GitHub Pages. The playable world is generated in deterministic chunks from a per-session world seed; chunks are created around the camera as the party explores, and the current session retains generated chunk state when revisiting areas. Phaser 3 remains an option to evaluate if its scene, animation or asset-management features become valuable; do not add it without a concrete benefit. The first target is desktop browser play with local gamepads; keep input adapters platform-neutral for later touch and remote play.
 
 Keep the simulation independent from how things are drawn. A cat should be a player entity with position, movement, collision and combat state; the placeholder renderer should simply draw that entity as a pink block. Later, a sprite renderer can draw an animated cat from the same state without changing the movement or combat rules.
 
