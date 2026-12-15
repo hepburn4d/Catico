@@ -4,6 +4,9 @@ All notable project changes are recorded here.
 
 ## 2026-12-15 – Cat adventure design refinement
 
+- Refined the visual direction to a slightly angled three-quarter top-down pixel-art perspective so cat faces and expressions remain visible.
+- Added expressive cat animation direction and the fully dilated-eye 'Murder Mode' visual concept; its gameplay role remains open.
+
 - Reframed player races as cat types, starting with a ginger tabby and unlocking further cats through rescues.
 - Set Sword and Shield as the starting class and established a target of approximately 20 unlockable RPG classes.
 - Added the ancient jar story, corrupted animal premise, jar-fragment campaign and New Game+ opening gag.
