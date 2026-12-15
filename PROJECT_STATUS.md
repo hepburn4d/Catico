@@ -9,6 +9,7 @@ The repository contains the responsive Coming Soon landing page and design found
 ## Agreed direction
 
 - Browser-based three-quarter top-down pixel-art cat adventure for phones, tablets and PCs. Use a slight angle rather than a strict overhead view so players can see their cats' faces.
+- Landscape is the primary phone/tablet orientation, matching the wide-screen PC/TV presentation. Touch movement sits on the left and action buttons on the right; portrait should show a rotate prompt, with orientation lock requested only where supported.
 - Solo play and a target of up to three local players.
 - Camera option A: smooth player-follow camera in solo; in co-op, centre on the average player position, zoom out within a limit and prevent players moving beyond a maximum separation.
 - Co-op proximity should reward staying together with a party-strengthening aura/bonus.
@@ -23,6 +24,7 @@ The repository contains the responsive Coming Soon landing page and design found
 - In their menu, players can equip personally unlocked classes and found weapons.
 - Each player has nine hearts/lives and chooses their own difficulty. Easy: ten-second timeout after all hearts are lost. Hard: permanent character death and a named grave.
 - The first player establishes the shared world. Guests advance that world while also earning eligible personal unlock progress that persists in their own profile/world.
+- Future remote joining should investigate WebRTC peer-to-peer data channels, with the host authoritative for the shared world. A shareable QR/copy-paste offer-and-answer exchange could avoid a matchmaking server for an early experiment; a short join code would normally require signalling infrastructure. STUN/TURN connectivity limitations are acknowledged.
 - Main story: a cat breaks an ancient jar, releasing an evil that possesses animals but not cats. Recover jar fragments, repair the jar and recapture the evil. New Game+ repeats the jar-breaking opening.
 - Phaser 3 remains the provisional technology recommendation.
 
@@ -70,4 +72,4 @@ Then add a second player to validate the defining co-op experience: average-posi
 - No browser/device testing has been performed.
 - Phaser 3 is a provisional recommendation, not yet installed or verified.
 - No combat, character progression, camera logic, co-op, player menus, difficulty/lives or save features are implemented.
-- The 20-class target, cat roster, personality system, Murder Mode gameplay role and story details are design concepts to be refined.
+- The 20-class target, cat roster, personality system, Murder Mode gameplay role, online invitation/connection design and story details are design concepts to be refined.
