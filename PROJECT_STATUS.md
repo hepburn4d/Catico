@@ -167,7 +167,7 @@ The endless seeded landscape was replaced with a fixed cylindrical world in v0.9
 
 The world is divided into 32 × 16 sectors. Each sector contains 8 × 8 terrain tiles and is reconstructed from fixed map data when needed. Sectors outside the active party/camera radius are unloaded from the active sector cache. Authored fragments, rescued cats and enemy encounters are tied to fixed world coordinates.
 
-A compact whole-world minimap is displayed in the lower-right, with fog over unexplored sectors, a starting-area marker, party markers and a live world-unit coordinate plus sector ID. Coordinates are X0000–X8191 and Y0000–Y4095; sectors are Q00-00 through Q15-07. Press F4 to toggle sector grid labels in the playfield.
+A compact whole-world minimap is displayed in the lower-right, with fog over unexplored sectors, a starting-area marker, party markers and a live world-unit coordinate plus sector ID. Coordinates are X00000–X16383 and Y0000–Y8191; sectors are Q00-00 through Q31-15. Press F4 to toggle sector grid labels in the playfield.
 
 Existing player unlock/profile data is retained. On migration from the v0.9.0 atlas, saved player coordinates are scaled to their corresponding positions in the larger world, exploration fog is reset for the expanded sector grid, and the old atlas world record is backed up under `catico.world.atlas.v1`. The expanded atlas uses a new save identity.
 
