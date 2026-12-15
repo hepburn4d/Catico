@@ -159,7 +159,62 @@ The pause/menu interaction has a distinctive physical gag and gameplay concept:
 
 This is intentionally not a conventional full-game pause. It needs careful design for solo play, co-op fairness, safety during combat and menu accessibility. A player in the menu should not be vulnerable to unavoidable damage; possible approaches include temporary protection or a safe pickup state. Whether all players share one party menu or each player has a separate menu remains to be prototyped.
 
-## 10. Multiplayer
+## 10. Individual menus and drop-in/drop-out play
+
+Each player can independently open a compact, unobtrusive personal menu while the shared world continues running for anyone still playing.
+
+- Opening the menu picks that player's cat up out of the world and moves the player into their personal menu.
+- Other active players continue exploring and fighting; the game is not globally paused.
+- The camera follows and frames only players currently active in the world. If one player remains, it returns to the solo follow camera. If nobody is active, the world may enter a safe idle state.
+- Returning from the menu drops the cat back into the shared world.
+- A menu player is safe from world damage and cannot be targeted while absent.
+- The menu allows a player to change to any class they have personally unlocked and equip any weapon they have personally found/unlocked.
+- Menus remain small and unobtrusive so they do not obscure active players' gameplay.
+
+The initial party-selection menu uses the same character-selection concepts: choose available cats, confirm with **Done**, and drop into the world. During play, each player's menu is independently available. The exact touch/controller shortcut and visual layout will be prototyped.
+
+## 11. Shared worlds and personal progression
+
+A multiplayer session takes place in a persistent world established by the player who started it (the **world host/owner**).
+
+### World progression
+
+The host's world is the source of truth for that world's shared state, including its generated/selected world layout, discovered regions, world events, defeated bosses, rescued cats and recovered jar fragments. The world should have a stable world ID and be saved independently of any one character.
+
+### Personal progression
+
+Each player also has an individual profile/save that travels with them between worlds. It tracks their own cats, discovered/unlocked classes, weapons/equipment, achievements and personal unlock progress.
+
+When a guest joins another player's world:
+- They participate in the host's shared adventure and can help advance that world.
+- Eligible progress and unlock credit is also recorded against their own personal profile.
+- Their personal unlocks remain available when they later return to their own world or join another host.
+- Their own world is not overwritten by the host's shared state.
+
+Rewards should reflect meaningful participation/contribution where appropriate, rather than automatically granting every reward to someone who briefly joins. Exact contribution rules and how unique rescued cats are represented across different worlds remain to be designed.
+
+## 12. Lives, hearts and difficulty
+
+Each player character starts an adventure with **nine hearts/lives**. The heart display should be clear and visible in the player's personal HUD. The exact relationship between damage, losing a heart and recovery/checkpoints is to be tuned in playtesting.
+
+Each player chooses their own difficulty in their personal menu. Difficulty belongs to the player, not the host world, so players in the same party can have different consequences.
+
+### Easy mode
+
+- When the player loses all nine hearts, their cat is placed in a **10-second timeout** in their menu.
+- After the timeout, the player can drop the cat back into the world.
+- The exact number of hearts restored on return is a balance decision to test.
+
+### Hard mode
+
+- When the player loses all nine hearts, that cat permanently dies.
+- Leave a small grave in the world bearing the cat's name as a memorial.
+- The grave is a persistent, respectful record of the character's adventure.
+- The handling of that character's equipment and any unlocked content on death must be decided before implementation.
+
+Other difficulty settings (including a possible middle/standard mode) and assist options remain open. Difficulty should affect the consequence of losing all hearts, and may later tune enemy pressure, but should not prevent players with different settings from adventuring together.
+
+## 13. Multiplayer
 
 - Target one to three players locally.
 - Solo play remains fully supported.
@@ -170,7 +225,7 @@ This is intentionally not a conventional full-game pause. It needs careful desig
 
 Future online multiplayer is not part of the first playable prototype. Keep player commands and serialisable game state cleanly separated so a network layer could be considered later without paying for a hosted service.
 
-## 11. World and exploration
+## 14. World and exploration
 
 The first world entry should be a **random starting location**, rather than always beginning in a fixed village or dungeon. The opening story sequence can establish the premise, then the party enters a suitable generated/selected starting area.
 
@@ -178,7 +233,7 @@ Build the world as connected regions, not one enormous map at first. Initial ter
 
 Random starting placement must be fair: spawn players together in a safe, navigable area, away from enemies, hazards and blocked terrain. The world layout and starting region can become more varied as content grows.
 
-## 12. Core gameplay loop
+## 15. Core gameplay loop
 
 1. Select a cat and class from the currently unlocked roster.
 2. Drop into the world at a suitable starting location.
@@ -189,7 +244,7 @@ Random starting placement must be fair: spawn players together in a safe, naviga
 7. Recover jar fragments, defeat bosses and open new regions.
 8. Grow stronger and progress towards repairing the jar and recapturing the evil.
 
-## 13. First playable slice
+## 16. First playable slice
 
 The first implementation should validate the foundations before attempting the full story or roster:
 
@@ -207,7 +262,7 @@ After solo movement and combat feel good, add two-player local input and validat
 
 The first slice is successful when a player can select the ginger tabby, enter a world, move naturally, automatically attack a nearby enemy and understand the two-button controls.
 
-## 14. Technical direction
+## 17. Technical direction
 
 Provisional recommendation: Phaser 3 with JavaScript and browser-native APIs, hosted as static files on GitHub Pages.
 
@@ -218,12 +273,15 @@ Keep clear boundaries between:
 - player, cat personality and class data;
 - enemy AI, automatic targeting and attacks;
 - party/co-op systems (camera framing, separation tether and cohesion bonuses);
-- menus and player lifecycle (selected, active in world, temporarily in menu);
+- menus and player lifecycle (selected, active in world, independently in menu, timeout, dead);
+- world-session ownership and persistent shared-world state;
+- individual player profiles and portable unlock progression;
+- hearts/lives, per-player difficulty and character-death consequences;
 - save/load and serialisation.
 
 Use browser storage for local saves when progression is introduced. Keep dependencies free/open-source, document their licences and avoid paid services. Confirm the Phaser version and dependency/licence details when implementation begins.
 
-## 15. Accessibility and usability
+## 18. Accessibility and usability
 
 - Large touch targets and clear feedback.
 - Readable text and simple menus.
@@ -233,11 +291,11 @@ Use browser storage for local saves when progression is introduced. Keep depende
 - Support solo play and do not require a second player to progress.
 - Test on phone, tablet and desktop, including gamepad navigation.
 
-## 16. Save system
+## 19. Save system
 
 Local saves should preserve unlocked cat types, classes, character identities/personality seeds, progress, recovered jar fragments and relevant world state. Use a versioned serialisable format. Online/cloud saves are out of scope until online play is designed.
 
-## 17. Art, audio and licensing
+## 20. Art, audio and licensing
 
 - Establish a consistent original pixel-art style.
 - Create original cat sprites, animations, environments, enemies, bosses and interface artwork.
@@ -245,7 +303,7 @@ Local saves should preserve unlocked cat types, classes, character identities/pe
 - Use free/open-source tools and dependencies.
 - No formal repository licence has been selected.
 
-## 18. Open design questions
+## 21. Open design questions
 
 - Final game title, world name, evil's identity and lore.
 - Exact cat roster, passive bonuses and rescue structure.
@@ -254,12 +312,18 @@ Local saves should preserve unlocked cat types, classes, character identities/pe
 - How attack targeting and automatic attacks prioritise enemies.
 - Co-op cohesion radius, scaling and bonus types.
 - Maximum camera zoom-out and player separation distance.
+- Exact menu layout and input shortcut for each player.
+- How inactive menu players are protected while the world continues.
 - Whether party members can be temporarily picked up during boss fights and how safety works.
-- Whether the character menu is shared or per-player.
 - How personality quirks are generated, revealed and configured.
+- How nine hearts map to damage, healing and checkpoints.
+- Whether Standard/Normal difficulty sits between Easy and Hard.
+- What Easy timeout restores after ten seconds.
+- What happens to equipment and character-specific unlocks after Hard-mode permadeath.
+- Rules for contribution-based unlock credit in a guest's host world.
 - First region, enemy, NPC, boss and jar fragment.
 - New Game+ variations and persistent progression.
 
-## 19. Scope discipline
+## 22. Scope discipline
 
 Do not build all 20 classes, the full world, online multiplayer or complex progression before testing movement and the basic auto-attack loop. Build the small core first, then add co-op camera and proximity mechanics early enough to validate the game's defining social experience.
