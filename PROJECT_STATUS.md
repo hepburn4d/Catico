@@ -4,7 +4,7 @@ _Last updated: 2026-12-15_
 
 ## Current phase: First playable game foundation
 
-The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The fixed test arena has been replaced with an endless, chunk-generated landscape. Build v0.6.2 replaces the abrupt co-op tether with a smooth slowdown curve. Build v0.6.1 added a clear late-join prompt for Player 2. Build v0.6.0 added the first exploration/reward loop: jar fragments, rescued cats, personal cat/class unlocks and distinct corrupted animals.
+The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The fixed test arena has been replaced with an endless, chunk-generated landscape. Build v0.7.0 adds visible Ranger/Mage projectiles and join-order player corners with three non-overlapping keyboard layouts. Build v0.6.2 replaced the abrupt co-op tether with a smooth slowdown curve. Build v0.6.1 added late-join guidance. Build v0.6.0 added the first exploration/reward loop: jar fragments, rescued cats, personal cat/class unlocks and distinct corrupted animals.
 
 ## Agreed direction
 
@@ -44,7 +44,7 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [x] Move the playable Catico experience to the repository root and remove the separate prototype area.
 - [x] Implement an endless chunk-generated placeholder world, eight-direction keyboard/gamepad movement and obstacle collision.
 - [x] Implement controller press-to-join, independent gamepad assignment and diagnostics.
-- [x] Show clear late-join instructions for Player 2 after Player 1 has entered the game.
+- [x] Show late-join instructions for the next available player, including controller and keyboard joining.
 - [x] Add solo-follow and early co-op centroid/zoom/tether camera behaviour for up to three players.
 - [x] Ease outward player movement smoothly from 420 units to a full stop at the 620-unit co-op tether limit.
 - [x] Add enemy pursuit, automatic close-range attacks, a simple cooldown ability and slow idle wandering when no players are nearby.
@@ -54,7 +54,9 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [x] Add separate local player profiles for position, hearts, starter selection and difficulty.
 - [x] Add touchscreen join, virtual joystick, Paw Power, personal menu control and landscape guidance.
 - [x] Allow players to pick up their own character into the menu without pausing other players.
-- [x] Add a second keyboard player for local testing (IJKL movement, U ability, 2 to join).
+- [x] Add up to three distinct keyboard layouts for local testing (WASD, IJKL and TFGH), assigned to the next available keyboard player.
+- [x] Assign player corner menus by join order, independent of keyboard/controller/touch input source.
+- [x] Add visible Ranger arrow and Mage orb projectiles; ranged damage is applied on projectile impact.
 - [x] Add a visible build version and cache-busted game asset URLs.
 - [x] Fix and verify Player 1 WASD/arrow movement in a browser-like input test.
 - [ ] Tune movement feel, collision, camera and attack balance through hands-on testing.
@@ -71,9 +73,11 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [ ] Replace placeholders with final pixel art only after mechanics are validated.
 - [ ] Verify the root Catico build on GitHub Pages.
 
-## Latest update: Smooth co-op tether (v0.6.2)
+## Latest update: Ranged attack feedback and flexible three-player joining (v0.7.0)
 
-The co-op tether now eases movement away from teammates rather than applying a sudden speed reduction. The slowdown begins at 420 world units from the other active player's/players' average position and follows a smoothstep curve to a complete stop at 620. Movement back towards the party remains unrestricted. The curve is a first-pass tuning choice for hands-on testing.
+Ranger auto-attacks now launch a visible arrow and Mage auto-attacks launch a glowing orb. Projectiles travel towards their target and apply damage on arrival, with a brief impact flash. Sword & Shield remains an immediate close-range attack. Player corner slots are assigned in join order, so controller, keyboard and touch joins all fill the next free corner. Three distinct keyboard layouts are allocated in order: WASD / Space / Escape, IJKL / U / Backspace, then TFGH / R / Y. Press 2 or 3 to join the next available keyboard layout during play. Opening a player menu picks up that cat into its original corner menu while the rest of the party continues.
+
+The co-op tether also continues to ease movement away from teammates rather than applying a sudden speed reduction. The slowdown begins at 420 world units from the other active player's/players' average position and follows a smoothstep curve to a complete stop at 620. Movement back towards the party remains unrestricted. The curve is a first-pass tuning choice for hands-on testing.
 
 ## Previous update: Player 2 join guidance (v0.6.1)
 
