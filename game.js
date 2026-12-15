@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.17.0";
+  const BUILD_VERSION = "0.18.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
