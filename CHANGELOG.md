@@ -1,5 +1,13 @@
 # Catico — Changelog
 
+## v0.24.0 — Fractured coastlines and beaches
+
+- Refined authored island silhouettes into angular, fault-cut coastlines with irregular facets instead of rounded outlines.
+- Added a seeded shoreline mix targeting approximately 50% sandy beach, with remaining coast divided between cliff and exposed-rock treatments.
+- Added distinct beach, cliff and rocky-shore terrain colours while keeping all shoreline terrain traversable under the existing rules.
+- Preserved atlas dimensions, island placements, Pawhaven zones, landmarks, encounters and the existing save identity.
+- Validation: JavaScript syntax and authored-coordinate checks passed; live browser, controller and Pages tests remain outstanding.
+
 ## v0.23.0 — Pawhaven and archipelago geography
 
 - Re-authored Pawhaven Isle's coastline around the existing X81920/Y40960 starting point without changing the 163,840 × 81,920 atlas dimensions or sector grid.
