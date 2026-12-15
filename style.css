@@ -12,6 +12,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top-actions{display:flex;align-items:center;gap:8px}
 .top-actions button,.top-actions #fps{border:1px solid #91a58a88;background:#203b35dd;border-radius:6px;padding:8px 10px;font-size:.75rem}
 .top-actions #fps{color:var(--gold);font-variant-numeric:tabular-nums}
+#sound-toggle[aria-pressed="false"]{opacity:.62}
 kbd{font-size:.65rem;color:#d4dbcb;margin-left:4px}
 .overlay{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:#10221f88;z-index:4}
 .overlay.hidden{display:none}
