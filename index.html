@@ -2,83 +2,49 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
   <meta name="theme-color" content="#172c2a">
-  <meta name="description" content="A little world of big adventures is coming soon. Our First Game is a family-made pixel-art fantasy adventure.">
-  <title>Our First Game — Adventure Awaits</title>
-  <style>
-    :root{color-scheme:dark;--ink:#f7f0d9;--muted:#c7d3bd;--gold:#f4c96b;--deep:#172c2a;--panel:#203b35;--line:#557365}
-    *{box-sizing:border-box}
-    html{min-height:100%;background:var(--deep)}
-    body{margin:0;min-height:100vh;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;background:radial-gradient(ellipse at 50% 0%,#34584a 0%,#203d37 44%,#142825 100%);display:grid;place-items:center;padding:24px;overflow-x:hidden}
-    .page{width:min(100%,980px);text-align:center;position:relative;padding:clamp(12px,3vw,30px) 0 20px}
-    .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid #78917a;border-radius:999px;color:#e6e7c9;background:#203b35aa;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase}
-    .spark{width:7px;height:7px;background:var(--gold);box-shadow:0 0 12px #f4c96b;border-radius:1px}
-    h1{font-size:clamp(2.7rem,8vw,5.8rem);line-height:.98;letter-spacing:-.065em;margin:25px 0 14px;text-shadow:0 5px 0 #172c2a,0 9px 22px #0b1715aa}
-    h1 span{color:var(--gold)}
-    .intro{max-width:570px;margin:0 auto;color:var(--muted);font-size:clamp(1rem,2.2vw,1.18rem);line-height:1.7}
-    .scene{position:relative;width:min(100%,760px);margin:34px auto 28px;aspect-ratio:16/7;overflow:hidden;border:4px solid #b8a875;border-radius:8px;background:#8dc879;box-shadow:0 12px 0 #10221f,0 24px 50px #08151288;image-rendering:pixelated}
-    .scene svg{width:100%;height:100%;display:block}
-    .scene:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 5px #fff2,inset 0 -22px 35px #172c2a22}
-    .status{display:inline-block;margin-top:2px;padding:11px 22px;background:var(--gold);color:#26362c;border:3px solid #ffe4a0;border-radius:5px;box-shadow:0 5px 0 #a77b39;font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem}
-    .sandbox-link{display:block;width:max-content;max-width:100%;margin:22px auto 0;padding:11px 18px;border:1px solid #9aaa83;border-radius:6px;color:#f7f0d9;background:#203b35;text-decoration:none;font-weight:800}.sandbox-link:hover{background:#2d5145}
-    .details{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 24px;margin:28px auto 0;color:#d7e0cb;font-size:.88rem}
-    .details span{display:inline-flex;align-items:center;gap:8px}
-    .pixel{width:8px;height:8px;background:#f4c96b;box-shadow:4px 4px 0 #c48b45}
-    footer{margin-top:44px;color:#9fb3a1;font-size:.78rem;letter-spacing:.04em}
-    @media(max-width:560px){body{padding:18px}.scene{aspect-ratio:4/3;margin:28px auto 24px}.details{gap:12px 16px}footer{margin-top:34px}}
-    @media(prefers-reduced-motion:no-preference){.spark{animation:twinkle 2.4s steps(2,end) infinite}@keyframes twinkle{50%{opacity:.35}}}
-  </style>
+  <meta name="description" content="Catico — a family-made cat adventure. Explore, fight and play together.">
+  <title>Catico — A Cat Adventure</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="page">
-    <div class="eyebrow"><i class="spark"></i> A new adventure is taking shape <i class="spark"></i></div>
-    <h1>Our First <span>Game</span></h1>
-    <p class="intro">A little world of big adventures. Create your hero, explore wild places, help new friends and discover what lies beyond the next hill.</p>
-    <div class="scene" role="img" aria-label="Pixel-art countryside with rolling green fields, a winding river, trees and a little cat adventurer">
-      <svg viewBox="0 0 800 350" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true">
-        <rect width="800" height="350" fill="#9bd47b"/>
-        <path d="M0 0H800V92H690V116H570V86H455V110H330V77H190V104H80V80H0Z" fill="#b9e28a"/>
-        <path d="M0 184H104V164H212V192H320V165H430V190H548V164H665V186H800V350H0Z" fill="#78bd68"/>
-        <path d="M0 278H145V255H268V281H402V253H536V275H670V250H800V350H0Z" fill="#5da85d"/>
-        <path d="M0 226H126V211H245V231H348V213H457V231H585V208H704V228H800" fill="none" stroke="#d3e99a" stroke-width="7"/>
-        <path d="M800 120H730V145H664V169H608V194H544V218H486V242H422V266H355V292H284V315H210V350H800Z" fill="#55b9c0"/>
-        <path d="M800 137H741V158H674V182H618V207H554V231H496V255H432V279H365V305H294V328H220V350" fill="none" stroke="#b4edf0" stroke-width="9"/>
-        <path d="M0 120H800M0 121H800" stroke="#8bc66d" stroke-width="2" opacity=".45"/>
-        <!-- stepping stones -->
-        <g fill="#d8d0a0"><rect x="575" y="220" width="20" height="9"/><rect x="600" y="210" width="15" height="8"/><rect x="626" y="199" width="18" height="8"/></g>
-        <!-- trees -->
-        <g><rect x="105" y="122" width="18" height="48" fill="#805638"/><rect x="78" y="91" width="70" height="49" fill="#397d4b"/><rect x="91" y="75" width="44" height="35" fill="#4e9955"/><rect x="86" y="108" width="14" height="13" fill="#76bd65"/></g>
-        <g><rect x="690" y="68" width="20" height="53" fill="#805638"/><rect x="660" y="38" width="82" height="54" fill="#34764a"/><rect x="677" y="20" width="49" height="37" fill="#4c9855"/></g>
-        <g><rect x="250" y="46" width="13" height="38" fill="#805638"/><rect x="229" y="25" width="56" height="37" fill="#438b50"/></g>
-        <!-- flowers -->
-        <g fill="#fff0b0"><rect x="170" y="204" width="6" height="6"/><rect x="184" y="224" width="6" height="6"/><rect x="314" y="119" width="6" height="6"/><rect x="380" y="184" width="6" height="6"/><rect x="515" y="105" width="6" height="6"/></g>
-        <g fill="#e98d91"><rect x="198" y="180" width="6" height="6"/><rect x="340" y="236" width="6" height="6"/><rect x="470" y="142" width="6" height="6"/></g>
-        <!-- tiny cat adventurer -->
-        <g transform="translate(365 155)">
-          <ellipse cx="22" cy="58" rx="22" ry="7" fill="#315d42" opacity=".3"/>
-          <path d="M6 34L4 10L17 20L28 20L42 9L39 36L35 48H12Z" fill="#f2e8cf" stroke="#604d43" stroke-width="3"/>
-          <path d="M8 17L7 2L18 12M30 12L42 1L40 18" fill="#d8a58c" stroke="#604d43" stroke-width="3"/>
-          <rect x="13" y="25" width="5" height="5" fill="#35443a"/><rect x="29" y="25" width="5" height="5" fill="#35443a"/>
-          <path d="M20 33L24 36L28 33" fill="none" stroke="#a76c69" stroke-width="2"/>
-          <path d="M9 44L4 56M34 44L39 56" stroke="#604d43" stroke-width="5"/>
-          <path d="M39 43Q56 42 52 29" fill="none" stroke="#f2e8cf" stroke-width="7"/>
-          <path d="M39 43Q56 42 52 29" fill="none" stroke="#604d43" stroke-width="2"/>
-          <path d="M8 35L-2 29L4 45" fill="#78a8c8" stroke="#604d43" stroke-width="2"/>
-        </g>
-        <!-- distant path -->
-        <path d="M0 312H100V300H176V315H250V302H310" fill="none" stroke="#e5cf91" stroke-width="13"/>
-        <path d="M0 312H100V300H176V315H250V302H310" fill="none" stroke="#f4e2ae" stroke-width="3"/>
-      </svg>
-    </div>
-    <div class="status">Coming soon</div>
-    <a class="sandbox-link" href="prototype/">Try the mechanics sandbox →</a>
-    <div class="details">
-      <span><i class="pixel"></i> Explore together</span>
-      <span><i class="pixel"></i> Make your hero</span>
-      <span><i class="pixel"></i> Adventure awaits</span>
-    </div>
-    <footer>Made with imagination, one pixel at a time.</footer>
+  <main id="game-shell">
+    <canvas id="game" aria-label="Catico game area"></canvas>
+    <header class="topbar">
+      <div class="brand">CAT<strong>ICO</strong> <span>THE CAT ADVENTURE</span></div>
+      <div class="top-actions">
+        <span id="fps">-- FPS</span>
+        <button id="diagnostics-toggle" type="button">Diagnostics <kbd>D</kbd></button>
+        <button id="fullscreen" type="button">Fullscreen</button>
+      </div>
+    </header>
+    <section id="welcome" class="overlay">
+      <div class="panel welcome-panel">
+        <p class="eyebrow">A LITTLE WORLD OF BIG ADVENTURES</p>
+        <h1>Welcome to <span>Catico</span></h1>
+        <p>The world needs its heroes — and they're cats. Join in, explore the arena and see how the first Catico adventure feels. Find the red critters: your cat attacks automatically when they get close.</p>
+        <div class="join-options">
+          <div><strong>Keyboard</strong><span>Press Enter to join</span></div>
+          <div><strong>Controller</strong><span>Press any button to join</span></div>
+        </div>
+        <p class="small">Up to three local players. Each controller joins independently when someone presses a button.</p>
+        <button id="start" class="primary" type="button">Join with keyboard</button>
+      </div>
+    </section>
+    <aside id="diagnostics" class="diagnostics hidden">
+      <div class="diag-heading"><strong>Controller diagnostics</strong><span>Press D to hide</span></div>
+      <div id="gamepads">Waiting for controller information…</div>
+      <div id="player-list"></div>
+    </aside>
+    <footer class="helpbar">
+      <span><b>Move</b> WASD / arrows / left stick</span>
+      <span><b>Ability</b> Space / A</span>
+      <span><b>Join</b> Enter / any controller button</span>
+      <span><b>Diagnostics</b> D</span>
+    </footer>
+    <div id="toast" role="status" aria-live="polite"></div>
   </main>
+  <script src="game.js"></script>
 </body>
 </html>
