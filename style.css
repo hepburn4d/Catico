@@ -258,3 +258,20 @@ button:focus-visible{
 .player-menu .menu-class.selected.menu-focused{
   background:#2c6260!important;
 }
+
+
+/* v0.19.0 — four-corner co-op, centred top HUD and lighter chunk rendering. */
+.player-menu.corner-0{top:104px;left:14px;bottom:auto;right:auto}
+.player-menu.corner-1{top:104px;right:14px;bottom:auto;left:auto}
+.player-menu.corner-2{bottom:88px;left:14px;top:auto;right:auto}
+.player-menu.corner-3{bottom:88px;right:14px;top:auto;left:auto}
+.join-corner-hint.corner-3{bottom:88px;right:14px;top:auto;left:auto}
+.topbar{top:96px!important;bottom:auto!important;left:50%!important;right:auto!important;width:max-content!important;max-width:calc(100% - 20px);transform:translateX(-50%);justify-content:center!important;padding:0!important}
+.top-actions{justify-content:center;flex-wrap:wrap}
+@media(max-width:680px){
+  .player-menu.corner-0,.player-menu.corner-1{top:150px}
+  .player-menu.corner-2,.player-menu.corner-3{bottom:78px}
+  .join-corner-hint.corner-3{bottom:78px;right:8px}
+  .topbar{top:96px!important;left:50%!important;right:auto!important;bottom:auto!important}
+  .top-actions{gap:4px}
+}
