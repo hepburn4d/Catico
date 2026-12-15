@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.21.0";
+  const BUILD_VERSION = "0.22.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -317,7 +317,7 @@
       selectedCatId:savedProfile?.selectedCatId||"ginger-tabby",selectedClassId:savedProfile?.selectedClassId||"sword-shield",
       hasSavedPosition:isFixedWorldSave&&Number.isFinite(savedProfile?.x)&&Number.isFinite(savedProfile?.y),difficulty:savedProfile?.difficulty||"normal",
       dropTimer:0,dropFrom:null,
-      menuPrevConfirm:false,menuPrevPause:false,menuPrevUp:false,menuPrevDown:false,menuPrevGod:false,menuPrevSpeed:false,combatMode:savedProfile?.combatMode||null};
+      menuPrevConfirm:false,menuPrevPause:false,menuPrevUp:false,menuPrevDown:false,menuPrevGod:false,menuPrevSpeed:false,combatMode:savedProfile?.combatMode||null,menuOpening:false,menuGrabTimer:0};
     players.push(p);
     unlockClassesForPlayer(p,false);
     updateJoinHint();
@@ -497,8 +497,14 @@
     return true;
   }
   function openPlayerMenu(player){
-    if(!player)return;
-    player.joined=false;player.menuOpen=true;player.menuFocus=player.characterSelected?2:0;player.menuIdleTimer=0;player.menuFaded=false;
+    if(!player||player.menuOpening)return;
+    player.menuFocus=player.characterSelected?2:0;player.menuIdleTimer=0;player.menuFaded=false;
+    if(player.joined&&player.characterSelected){
+      player.menuOpening=true;player.menuGrabTimer=.55;
+      showToast(player.label+" is heading to their menu");
+      return;
+    }
+    player.joined=false;player.menuOpen=true;
     renderPlayerMenus();
     showToast(player.label+" opened their menu");
   }
@@ -520,7 +526,7 @@
     saveGame();showToast(player.label+" dropped into the adventure!");
   }
   function togglePlayerMenu(player){
-    if(!player)return;
+    if(!player||player.menuOpening)return;
     if(player.menuOpen){if(wakeFadedMenu(player))return;if(player.characterSelected)closePlayerMenu(player);}
     else openPlayerMenu(player);
   }
@@ -811,6 +817,11 @@
   function updatePlayers(dt){
     const active=activePlayers();
     for(const p of active){
+      if(p.menuOpening){
+        p.menuGrabTimer=Math.max(0,p.menuGrabTimer-dt);
+        if(p.menuGrabTimer<=0){p.menuOpening=false;p.joined=false;p.menuOpen=true;renderPlayerMenus();}
+        continue;
+      }
       const nearestAlly=active.filter(other=>other!==p).reduce((best,other)=>Math.min(best,Math.hypot(shortestWorldDx(other.x,p.x),other.y-p.y)),Infinity);
       p.bondBonus=active.length>1?clamp(1-nearestAlly/220,0,1):0;
       const input=getInput(p);
@@ -1133,39 +1144,55 @@
     }
     for(const p of activePlayers()){
       if(p.dropTimer>0)continue;
-      const px=nearestWorldX(p.x,camera.x);
+      let renderX=p.x,renderY=p.y;
+      if(p.menuOpening){
+        const t=1-p.menuGrabTimer/.55,ease=t*t*(3-2*t);
+        const targetScreenX=p.slot===1||p.slot===3?w-38:38;
+        const targetScreenY=p.slot>=2?h-104:126;
+        const targetWorldX=camera.x+(targetScreenX-w/2)/zoom;
+        const targetWorldY=camera.y+(targetScreenY-h/2)/zoom;
+        renderX=p.x+shortestWorldDx(targetWorldX,p.x)*ease;
+        renderY=p.y+(targetWorldY-p.y)*ease;
+      }
+      const px=nearestWorldX(renderX,camera.x),py=renderY;
       const jumpProgress=p.jumpTimer>0?1-p.jumpTimer/.52:0;
       const jumpHeight=p.jumpTimer>0?Math.sin(jumpProgress*Math.PI)*30:0;
-      ctx.fillStyle="#315d42";ctx.beginPath();ctx.ellipse(px,p.y+17,18-jumpHeight*.12,7-jumpHeight*.045,0,0,TAU);ctx.fill();
+      ctx.fillStyle="#315d42";ctx.beginPath();ctx.ellipse(px,py+17,18-jumpHeight*.12,7-jumpHeight*.045,0,0,TAU);ctx.fill();
       if(catSoldierSprite.complete&&catSoldierSprite.naturalWidth>0){
         const frame=Math.abs(p.faceX)>Math.abs(p.faceY)?2:(p.faceY<0?1:0);
         ctx.save();
         if(frame===2&&p.faceX<0){ctx.translate(px*2,0);ctx.scale(-1,1);}
         ctx.imageSmoothingEnabled=false;
         if(p.hitTimer>0)ctx.globalAlpha=.72;
-        ctx.drawImage(catSoldierSprite,frame*64,0,64,64,px-24,p.y-30-jumpHeight,48,48);
+        ctx.drawImage(catSoldierSprite,frame*64,0,64,64,px-24,py-30-jumpHeight,48,48);
         ctx.restore();
       }else{
-        ctx.fillStyle=p.hitTimer>0?"#ffffff":getCatType(p.selectedCatId).colour;ctx.fillRect(px-p.r,p.y-p.r,p.r*2,p.r*2);
-        ctx.fillStyle="#604d43";ctx.fillRect(px-10,p.y-10,7,7);ctx.fillRect(px+4,p.y-10,7,7);
+        ctx.fillStyle=p.hitTimer>0?"#ffffff":getCatType(p.selectedCatId).colour;ctx.fillRect(px-p.r,py-p.r,p.r*2,p.r*2);
+        ctx.fillStyle="#604d43";ctx.fillRect(px-10,py-10,7,7);ctx.fillRect(px+4,py-10,7,7);
       }
-      if(p.abilityFlash>0){ctx.strokeStyle="#8de8d0";ctx.lineWidth=4;ctx.beginPath();ctx.arc(px,p.y,p.lastAbilityRadius*(1-p.abilityFlash/.42),0,TAU);ctx.stroke();}
+      if(p.abilityFlash>0){ctx.strokeStyle="#8de8d0";ctx.lineWidth=4;ctx.beginPath();ctx.arc(px,py,p.lastAbilityRadius*(1-p.abilityFlash/.42),0,TAU);ctx.stroke();}
       if(p.targetLockTimer>0&&p.targetEnemy&&p.targetEnemy.hp>0){
         const tx=nearestWorldX(p.targetEnemy.x,camera.x);ctx.strokeStyle="#ffdf76";ctx.lineWidth=3;ctx.setLineDash([5,4]);
         ctx.beginPath();ctx.arc(tx,p.targetEnemy.y,p.targetEnemy.r+10,0,TAU);ctx.stroke();ctx.setLineDash([]);
       }
-      ctx.fillStyle="#203b35";ctx.fillRect(px-20,p.y-32,40,5);ctx.fillStyle=p.colour;ctx.fillRect(px-20,p.y-32,40*(p.hp/p.maxHp),5);
+      ctx.fillStyle="#203b35";ctx.fillRect(px-20,py-43,40,5);ctx.fillStyle=p.colour;ctx.fillRect(px-20,py-43,40*(p.hp/p.maxHp),5);
       const modeIcon=p.combatMode==="focus"?"Ⅰ":p.combatMode==="mob"?"✹":p.combatMode==="special"?"✦":"·";
-      ctx.fillStyle="#142622dd";ctx.fillRect(px-9,p.y-24,18,12);ctx.fillStyle="#fff0d9";ctx.font="bold 10px monospace";ctx.textAlign="center";ctx.fillText(modeIcon,px,p.y-15);
+      ctx.fillStyle="#142622dd";ctx.fillRect(px-9,py-59,18,12);ctx.fillStyle="#fff0d9";ctx.font="bold 10px monospace";ctx.textAlign="center";ctx.fillText(modeIcon,px,py-50);
     }
     ctx.restore();
-    // Personal HUDs stay anchored to each player's joining corner.
+    // Compact player cards remain anchored to each player's own screen corner.
+    for(const p of activePlayers()){
+      const x=p.slot===1||p.slot===3?w-158:12;
+      const y=p.slot===2||p.slot===3?h-58:112;
+      ctx.fillStyle="#142622e8";ctx.fillRect(x,y,146,42);
+      ctx.fillStyle=p.colour;ctx.fillRect(x+7,y+7,5,28);
+      ctx.fillStyle="#fff0d9";ctx.font="bold 11px monospace";ctx.textAlign="left";ctx.fillText(p.label.toUpperCase(),x+18,y+15);
+      ctx.fillStyle="#f38b9b";ctx.fillText("♥ ".repeat(p.hp)+"♡ ".repeat(Math.max(0,p.maxHp-p.hp)),x+18,y+30);
+      const modeLabel=p.combatMode==="focus"?"1V1":p.combatMode==="mob"?"1V ALL":p.combatMode==="special"?"ABILITY":"AUTO";
+      ctx.fillStyle="#9dded0";ctx.textAlign="right";ctx.font="bold 9px monospace";ctx.fillText(modeLabel,x+138,y+15);
+    }
     const progressX=Math.max(12,(w-220)/2),progressY=h-62;ctx.fillStyle="#142622ee";ctx.fillRect(progressX,progressY,220,42);ctx.fillStyle="#fff0d9";ctx.font="bold 11px monospace";ctx.textAlign="center";ctx.fillText("FRAGMENTS "+jarFragments+"   CATS "+rescuedCats.size,w/2,progressY+16);
     ctx.fillStyle="#ffe28b";ctx.fillText((godMode?"GOD ":"")+(speedMode||keys.has("KeyB")?"5× SPEED":""),w/2,progressY+32);
-    const active=activePlayers();ctx.font="bold 12px system-ui";ctx.textAlign="left";
-    active.forEach(p=>{
-      // Player health and combat mode are displayed directly above each character.
-    });
     // A newly selected cat visibly drops in from the same corner as its menu.
     for(const p of active){
       if(p.dropTimer<=0||!p.dropFrom)continue;
