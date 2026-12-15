@@ -1,5 +1,14 @@
 # Catico — Changelog
 
+## v0.5.0 – Persistent saves and touchscreen controls
+
+- Added a versioned local world save with a stable seed/ID, discovered chunk tracking and persistent defeated enemies.
+- Added separate local player profiles storing position, hearts, selected starter and difficulty by player slot.
+- Added periodic autosave and save-on-page-hide, plus a visible save indicator.
+- Added touchscreen join, virtual joystick, Paw Power and independent touch-player menu controls.
+- Added a portrait orientation hint recommending landscape play.
+
+
 ## v0.4.0 – Independent player corner menus
 
 - Replaced the shared centre-screen menu and global Pause button with independent per-player menus anchored around the screen edges.
