@@ -1,10 +1,12 @@
 # The Cat Adventure
 
-A family-made, desktop-first browser-based three-quarter top-down pixel-art action RPG, with a slightly angled view that lets you see your cats' faces. Play solo or share one computer with friends using controllers, launched through Steam Big Picture. Create a party of cats, explore a strange world, automatically battle corrupted animals, rescue cats, unlock classes and recover the fragments of an ancient jar.
+A family-made, desktop-first browser-based cat adventure. The finished game is intended to be a colourful three-quarter top-down pixel-art action RPG, played solo or with up to three local players using controllers through Steam Big Picture.
 
-## Website
+## Website and prototype status
 
 The current GitHub Pages entry point is [index.html](index.html), a responsive **Coming Soon** landing page. The playable game has not yet been implemented.
+
+Our first playable build will use deliberately simple placeholder graphics: pink blocks for cats, green blocks for trees and obstacles, red blocks for enemies, and a flat grass-coloured arena. We will focus on movement, collision, camera behaviour, controller support and combat mechanics before investing time in finished pixel art. The placeholder renderer will be kept separate from the game simulation so proper sprites can be added later without rewriting mechanics.
 
 ## The story
 
@@ -13,33 +15,30 @@ A cat knocks an ancient jar off a shelf and accidentally releases an ancient evi
 ## How it plays
 
 - Play solo or in local co-op with up to three players.
-- Every hero is a cat. Start as a ginger tabby and rescue other cat types to unlock them. Cats have expressive faces, eyes, ears and tails.
+- Every hero is a cat. Start as a ginger tabby and rescue other cat types to unlock them.
 - Begin with Sword and Shield; discover and unlock a target roster of around 20 RPG classes.
 - Move while characters automatically attack nearby enemies.
 - Use two main buttons to manage attack modes and abilities.
 - Stay close to teammates to gain cooperative strength bonuses.
 - Open your own small menu without pausing the other players; change to unlocked classes and found weapons.
-- Start with nine hearts and choose your own difficulty: Easy offers a 10-second timeout; Hard means permanent character death and a named grave.
-- Join another player's world, help progress it and retain eligible personal unlocks for your own adventures. The world owner retains the shared world.
 - Explore regions, rescue cats, defeat bosses and find jar fragments.
 
-## Platforms and controls
+## First platform and controls
 
-- Modern mobile, tablet and desktop browsers.
-- Touch controls, keyboard and gamepads such as 8BitDo.
-- Solo camera follows the player. In local co-op, the camera centres between players, zooms out to a limit and keeps the party within a maximum separation.
+The first target is a desktop browser launched through Steam Big Picture as a non-Steam shortcut. The initial focus is one to three local players on one computer, using separate controllers such as 8BitDo. Keyboard input will also be available for solo development and testing. Mobile touch and remote multiplayer are later phases.
 
 ## Progression and co-op
 
-The world is established by its host, while every player keeps an individual profile and unlock progression. Each player's menu and difficulty are independent. Remote world invitations and mobile play are future possibilities; the first milestone focuses on local controller co-op on one computer.
+The world is established by its host, while every player keeps an individual profile and unlock progression. Each player's menu and difficulty are independent. The solo camera follows the player; local co-op centres the camera between active players, zooms out within a limit and keeps the party within a maximum separation.
 
 ## Project status
 
-We are at the design and prototype-planning stage. See [GAME_DESIGN.md](GAME_DESIGN.md) for the current design and [PROJECT_STATUS.md](PROJECT_STATUS.md) for the next implementation milestone.
+We are at the placeholder-first mechanics prototype planning stage; the playable game has not yet been implemented. See [GAME_DESIGN.md](GAME_DESIGN.md) for the current design and [PROJECT_STATUS.md](PROJECT_STATUS.md) for the next implementation milestone.
 
 ## Development principles
 
-- Build small playable increments and test on real devices.
+- Build small playable increments and test on the actual target setup.
+- Validate movement and mechanics with placeholder shapes before producing polished art.
 - Keep the game free and use free/open-source technology and appropriately licensed assets.
 - Maintain a playable build as the game grows.
 - Involve the family in creative decisions.
