@@ -31,7 +31,7 @@ A cat knocks an ancient jar off a shelf and accidentally releases an ancient evi
 
 ## Progression and co-op
 
-The world is established by its host, while every player keeps an individual profile and unlock progression. Each player's menu and difficulty are independent.
+The world is established by its host, while every player keeps an individual profile and unlock progression. Each player's menu and difficulty are independent. Remote world invitations are a future design goal; a peer-to-peer connection with QR/copy-paste invitations is being considered to avoid operating a traditional game server.
 
 ## Project status
 
