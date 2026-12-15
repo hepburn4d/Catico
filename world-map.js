@@ -134,7 +134,7 @@ window.CATICO_WORLD = {
         const radial=(mx-centre[0])*nx+(my-centre[1])*ny;
         if(radial<0){nx=-nx;ny=-ny;}
         const sign=hash(polyIndex,i*3+step)>.48?1:-1;
-        const amount=(.00065+hash(i+polyIndex*19,step)*.00125)*sign;
+        const amount=(.00015+hash(i+polyIndex*19,step)*.0003)*sign;
         result.push([mx+nx*amount,my+ny*amount]);
       }
     }
