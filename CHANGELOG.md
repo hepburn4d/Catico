@@ -12,7 +12,7 @@
 - Validation: source-level review only; browser, controller and save migration testing still required.
 
 
-## v0.21.0 — Enemies and four-button combat
+## v0.20.0 — Enemies and four-button combat
 
 - Restored enemy presence across the expanded world with one or two deterministic wild encounters in newly explored land sectors. Wild enemy defeats persist using stable encounter IDs.
 - Added A jump, B focused single-target attack, Y low-damage multi-target Mob Burst and X class-specific special power.
