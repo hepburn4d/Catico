@@ -129,13 +129,42 @@
     for(let cy=minY;cy<=maxY;cy++)for(let cx=minX;cx<=maxX;cx++)ensureChunk(cx,cy);
   }
   function refreshActiveChunks(x,y,radius){
-    obstacles.length=0;enemies.length=0;
+    obstacles.length=0;enemies.length=0;pickups.length=0;
     const minX=Math.floor((x-radius)/CHUNK_SIZE),maxX=Math.floor((x+radius)/CHUNK_SIZE);
     const minY=Math.floor((y-radius)/CHUNK_SIZE),maxY=Math.floor((y+radius)/CHUNK_SIZE);
     for(let cy=minY;cy<=maxY;cy++)for(let cx=minX;cx<=maxX;cx++){
       const chunk=chunks.get(cx+","+cy);if(!chunk)continue;
       obstacles.push(...chunk.obstacles);enemies.push(...chunk.enemies);pickups.push(...chunk.pickups);
     }
+  }
+  function getCatType(id){return CAT_TYPES.find(c=>c.id===id)||CAT_TYPES[0];}
+  function getClassType(id){return CLASS_TYPES.find(c=>c.id===id)||CLASS_TYPES[0];}
+  function cycleChoice(list,current){const index=list.findIndex(v=>v.id===current);return list[(index+1)%list.length];}
+  function unlockClassesForPlayer(player,notify=false){
+    const unlocked=[];
+    for(const type of CLASS_TYPES){
+      if(jarFragments>=type.unlockAt&&!player.unlockedClasses.includes(type.id)){
+        player.unlockedClasses.push(type.id);unlocked.push(type);
+      }
+    }
+    if(!player.unlockedClasses.includes("sword-shield"))player.unlockedClasses.unshift("sword-shield");
+    if(!player.unlockedCats.includes("ginger-tabby"))player.unlockedCats.unshift("ginger-tabby");
+    if(!player.unlockedCats.includes(player.selectedCatId))player.selectedCatId="ginger-tabby";
+    if(!player.unlockedClasses.includes(player.selectedClassId))player.selectedClassId="sword-shield";
+    if(notify)unlocked.forEach(type=>showToast("Class unlocked: "+type.name+"!"));
+    return unlocked;
+  }
+  function cycleCat(player){
+    const choices=CAT_TYPES.filter(c=>player.unlockedCats.includes(c.id));
+    const next=cycleChoice(choices,player.selectedCatId);
+    player.selectedCatId=next.id;player.characterSelected=true;renderPlayerMenus();
+    showToast(player.label+" chose "+next.name);
+  }
+  function cycleClass(player){
+    const choices=CLASS_TYPES.filter(c=>player.unlockedClasses.includes(c.id));
+    const next=cycleChoice(choices,player.selectedClassId);
+    player.selectedClassId=next.id;player.characterSelected=true;renderPlayerMenus();
+    showToast(player.label+" chose "+next.name);
   }
   function makePlayer(source, gamepadIndex=null, joined=false){
     let index;
@@ -153,11 +182,15 @@
     const p={id:nextPlayerId++,slot:index,label:"Player "+(index+1),x:Number.isFinite(savedProfile?.x)?savedProfile.x:0,y:Number.isFinite(savedProfile?.y)?savedProfile.y:0,
       vx:0,vy:0,faceX:1,faceY:0,r:15,speed:230,hp:Number.isFinite(savedProfile?.hp)?Math.max(1,Math.min(9,savedProfile.hp)):9,maxHp:9,attackTimer:.2,abilityTimer:0,
       abilityFlash:0,hitTimer:0,source,gamepadIndex,colour:playerColours[index%playerColours.length],
-      joined,menuOpen:!joined,menuFocus:savedProfile?.characterSelected?1:0,characterSelected:!!savedProfile?.characterSelected,
+      joined,menuOpen:!joined,menuFocus:savedProfile?.characterSelected?2:0,characterSelected:!!savedProfile?.characterSelected,
+      unlockedCats:Array.isArray(savedProfile?.unlockedCats)?savedProfile.unlockedCats.filter(id=>CAT_TYPES.some(c=>c.id===id)):["ginger-tabby"],
+      unlockedClasses:Array.isArray(savedProfile?.unlockedClasses)?savedProfile.unlockedClasses.filter(id=>CLASS_TYPES.some(c=>c.id===id)):["sword-shield"],
+      selectedCatId:savedProfile?.selectedCatId||"ginger-tabby",selectedClassId:savedProfile?.selectedClassId||"sword-shield",
       hasSavedPosition:Number.isFinite(savedProfile?.x)&&Number.isFinite(savedProfile?.y),difficulty:savedProfile?.difficulty||"normal",
       dropTimer:0,dropFrom:null,
       menuPrevConfirm:false,menuPrevPause:false,menuPrevUp:false,menuPrevDown:false};
     players.push(p);
+    unlockClassesForPlayer(p,false);
     if(joined)showToast(p.label+" joined"+(gamepadIndex===null?" with keyboard":" on controller "+gamepadIndex));
     return p;
   }
@@ -176,13 +209,14 @@
     const desc=document.createElement("p");desc.textContent="Your own menu. The adventure carries on for everyone else.";
     const hearts=document.createElement("div");hearts.className="menu-hearts";
     const cat=document.createElement("button");cat.type="button";cat.className="menu-cat";
-    cat.textContent="Ginger Tabby · Sword & Shield";
-    cat.addEventListener("click",()=>{player.characterSelected=true;player.menuFocus=1;renderPlayerMenus();});
+    cat.addEventListener("click",()=>cycleCat(player));
+    const classButton=document.createElement("button");classButton.type="button";classButton.className="menu-class";
+    classButton.addEventListener("click",()=>cycleClass(player));
     const drop=document.createElement("button");drop.type="button";drop.className="menu-drop";
     drop.textContent="Drop into the world";
     drop.addEventListener("click",()=>closePlayerMenu(player));
-    panel.append(title,desc,hearts,cat,drop);
-    panel._title=title;panel._catButton=cat;panel._dropButton=drop;panel._hearts=hearts;
+    panel.append(title,desc,hearts,cat,classButton,drop);
+    panel._title=title;panel._catButton=cat;panel._classButton=classButton;panel._dropButton=drop;panel._hearts=hearts;
     playerMenusEl.appendChild(panel);
     return panel;
   }
@@ -196,20 +230,26 @@
       let panel=Array.from(playerMenusEl.children).find(n=>Number(n.dataset.playerId)===p.id);
       if(!panel)panel=createPlayerMenu(p);
       panel.className="player-menu corner-"+Math.min(p.slot,2);
-      panel._title.textContent=p.label+" · Choose your cat";
+      panel._title.textContent=p.label+" · Your adventurer";
       panel._hearts.textContent="Hearts: "+ "♥ ".repeat(p.hp)+"♡ ".repeat(Math.max(0,p.maxHp-p.hp));
+      const cat=getCatType(p.selectedCatId),klass=getClassType(p.selectedClassId);
+      panel._catButton.textContent="Cat: "+cat.name+" · "+p.unlockedCats.length+"/"+CAT_TYPES.length+" rescued";
+      panel._classButton.textContent="Class: "+klass.name+" · "+p.unlockedClasses.length+" unlocked";
       panel._catButton.classList.toggle("selected",p.characterSelected);
       panel._catButton.setAttribute("aria-pressed",String(p.characterSelected));
+      panel._classButton.classList.toggle("selected",p.characterSelected);
+      panel._classButton.setAttribute("aria-pressed",String(p.characterSelected));
       panel._dropButton.disabled=!p.characterSelected;
       panel._dropButton.style.opacity=p.characterSelected?"1":".48";
       panel._catButton.style.outline=p.menuFocus===0?"2px solid #fff0a6":"none";
-      panel._dropButton.style.outline=p.menuFocus===1?"2px solid #fff0a6":"none";
-      panel._dropButton.textContent=p.characterSelected?"Drop into the world":"Choose your cat first";
+      panel._classButton.style.outline=p.menuFocus===1?"2px solid #fff0a6":"none";
+      panel._dropButton.style.outline=p.menuFocus===2?"2px solid #fff0a6":"none";
+      panel._dropButton.textContent=p.characterSelected?"Drop into the world":"Choose a cat or class first";
     }
   }
   function openPlayerMenu(player){
     if(!player)return;
-    player.joined=false;player.menuOpen=true;player.menuFocus=player.characterSelected?1:0;
+    player.joined=false;player.menuOpen=true;player.menuFocus=player.characterSelected?2:0;
     renderPlayerMenus();
     showToast(player.label+" opened their menu");
   }
@@ -237,12 +277,13 @@
   }
   function moveMenuFocus(player,direction){
     if(!player||!player.menuOpen)return;
-    player.menuFocus=clamp(player.menuFocus+direction,0,1);
+    player.menuFocus=(player.menuFocus+direction+3)%3;
     renderPlayerMenus();
   }
   function activateMenuFocus(player){
     if(!player||!player.menuOpen)return;
-    if(player.menuFocus===0){player.characterSelected=true;player.menuFocus=1;renderPlayerMenus();}
+    if(player.menuFocus===0)cycleCat(player);
+    else if(player.menuFocus===1)cycleClass(player);
     else closePlayerMenu(player);
   }
   function joinKeyboardPlayer(source){
