@@ -51,7 +51,7 @@
       if(Math.hypot(x+w/2,y+h/2)<390)continue;
       const candidate={x,y,w,h};
       if(chunk.obstacles.some(o=>x<o.x+o.w+28&&x+w+28>o.x&&y<o.y+o.h+28&&y+h+28>o.y))continue;
-      chunk.obstacles.push(candidate);obstacles.push(candidate);
+      chunk.obstacles.push(candidate);
     }
     const enemyCount=1+Math.floor(random()*2);
     for(let i=0;i<enemyCount;i++){
@@ -59,7 +59,7 @@
       const y=top+80+Math.floor(random()*(CHUNK_SIZE-160));
       if(Math.hypot(x,y)<520)continue;
       if(chunk.obstacles.some(o=>circleRect(x,y,30,o)))continue;
-      const enemy=makeEnemy(x,y);chunk.enemies.push(enemy);enemies.push(enemy);
+      const enemy=makeEnemy(x,y);chunk.enemies.push(enemy);
     }
     chunks.set(key,chunk);
   }
@@ -67,6 +67,17 @@
     const minX=Math.floor((x-radius)/CHUNK_SIZE),maxX=Math.floor((x+radius)/CHUNK_SIZE);
     const minY=Math.floor((y-radius)/CHUNK_SIZE),maxY=Math.floor((y+radius)/CHUNK_SIZE);
     for(let cy=minY;cy<=maxY;cy++)for(let cx=minX;cx<=maxX;cx++)ensureChunk(cx,cy);
+  }
+  function refreshActiveChunks(x,y,radius){
+    obstacles.length=0;enemies.length=0;
+    for(const chunk of chunks.values()){
+      const first=chunk.obstacles[0]||chunk.enemies[0];
+      if(!first)continue;
+      const cx=(chunk.obstacles.length?chunk.obstacles.reduce((sum,o)=>sum+o.x+o.w/2,0)/chunk.obstacles.length:chunk.enemies.reduce((sum,e)=>sum+e.x,0)/chunk.enemies.length);
+      const cy=(chunk.obstacles.length?chunk.obstacles.reduce((sum,o)=>sum+o.y+o.h/2,0)/chunk.obstacles.length:chunk.enemies.reduce((sum,e)=>sum+e.y,0)/chunk.enemies.length);
+      if(Math.hypot(cx-x,cy-y)>radius+CHUNK_SIZE)continue;
+      obstacles.push(...chunk.obstacles);enemies.push(...chunk.enemies);
+    }
   }
   function makePlayer(source, gamepadIndex=null){
     const index=players.length;
@@ -252,6 +263,7 @@
     pollGamepads();
     const viewRadius=Math.max(canvas.clientWidth,canvas.clientHeight)/(2*camera.zoom)+CHUNK_SIZE;
     ensureChunksAround(camera.x,camera.y,viewRadius);
+    refreshActiveChunks(camera.x,camera.y,viewRadius);
     updatePlayers(dt);updateCamera(dt);draw();
     fpsFrames++;fpsTimer+=dt;if(fpsTimer>=.5){fps=Math.round(fpsFrames/fpsTimer);fpsFrames=0;fpsTimer=0;fpsEl.textContent=fps+" FPS";}
     if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)toastEl.classList.remove("show");}
