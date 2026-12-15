@@ -473,13 +473,13 @@ The current project phase is focused on solo and local same-device co-op for des
 
 Each world has a persistent unique seed. Region-scale noise derived from that seed creates gradual shifts in ground tint, vegetation density and environmental character. The existing authored geography (forest, meadow, grassland, desert, tundra, mountains and water) remains the broad guide; seeded regional variation adds local identity without abruptly changing the underlying biome.
 
-Environmental decoration is deterministic from the world seed and tile coordinates. The current layer includes denser waving long grass, occasional wildflowers, trees, bushes, rocks, river reeds and winding footpaths. Some grass tufts are rendered again in a foreground pass over nearby cats, creating the impression of wading through tall grass. This is a visual depth effect only; decoration does not yet block movement or alter combat.
+Environmental decoration is deterministic from the world seed and tile coordinates. Grassland now uses reusable static textured ground rather than animated individual blades. Seeded trees, bushes, rocks, river reeds and winding footpaths provide additional environmental detail. Decorative assets are visual-only and do not block movement or alter combat.
 
 Paths are intended to feel like natural foot trails rather than a rigid road grid. Their placement, vegetation and palette transition gradually across the world. Future regional dressing can add settlements, fences, fields, ruins, bridges and culturally distinct landmarks, with each region using a coherent visual vocabulary.
 
 ## 26. Personal menu idle fade
 
-A player whose cat is safely in their personal menu sees that menu fade away after 20 seconds without interaction. Their cat remains out of the world and safe. The player's own controller or keyboard menu input restores the panel; the first input used to wake a faded menu should not accidentally activate a menu choice or drop the cat into the world. Other players continue uninterrupted.
+A player whose cat is safely in their personal menu sees that menu fade away after 10 seconds without interaction. Their cat remains out of the world and safe. The player's own controller or keyboard menu input restores the panel; the first input used to wake a faded menu should not accidentally activate a menu choice or drop the cat into the world. Other players continue uninterrupted.
 
 
 ## 27. Main menu and deliberate game start
