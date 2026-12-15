@@ -342,8 +342,7 @@
   startButton.addEventListener("click",()=>{playFromMenu();start();});
   addPlayer2Button.addEventListener("click",togglePendingKeyboardP2);
   document.getElementById("pause").addEventListener("click",()=>{
-    const first=findPlayer("keyboard1");
-    const player=(first&&first.joined)?first:(activePlayers()[0]||first);
+    const player=findPlayer("keyboard1")||activePlayers()[0];
     openPlayerMenu(player||null);
   });
   document.getElementById("fullscreen").addEventListener("click",async()=>{
@@ -357,12 +356,11 @@
     if(e.code==="F3"&&!e.repeat)toggleDiagnostics();
     if(e.code==="Enter"&&!e.repeat&&!welcome.classList.contains("hidden")){playFromMenu();start();}
     if(e.code==="Escape"&&!e.repeat){
-      const first=findPlayer("keyboard1");
-      const player=(first&&first.joined)?first:activePlayers()[0];
-      if(player&&player.joined)openPlayerMenu(player);
+      const player=findPlayer("keyboard1")||activePlayers()[0];
+      if(player)openPlayerMenu(player);
     }
     if(e.code==="Backspace"&&!e.repeat){
-      const player=findPlayer("keyboard2");if(player&&player.joined)openPlayerMenu(player);
+      const player=findPlayer("keyboard2");if(player)openPlayerMenu(player);
     }
     if(e.code==="Digit2"&&!e.repeat){
       if(!welcome.classList.contains("hidden"))togglePendingKeyboardP2();
