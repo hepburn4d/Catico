@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.31.0";
+  const BUILD_VERSION = "0.32.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -188,6 +188,9 @@
   const players = [];
   const camera = {x:WORLD_START.x,y:WORLD_START.y,zoom:1};
   const playerColours = ["#f38bb5","#f4c96b","#8fd7d0","#b69ae8"];
+  const groundTextureAtlas = new Image();
+  groundTextureAtlas.onload=()=>{for(const chunk of chunks.values())for(const tile of chunk.terrain)tile.texture=makePixelTerrainTexture(tile.type,tile.tileX,tile.tileY);};
+  groundTextureAtlas.src="assets/catico-ground-texture-atlas.png?v=0.32.0";
   const natureAtlasSprite = new Image();
   natureAtlasSprite.src = "assets/catico-nature-atlas-clean.png?v=0.31.0";
   const catSoldierSprite = new Image();
@@ -1061,12 +1064,50 @@
     ice:["#c8e1df","#d9ece5","#edf2e5","#a9d0d5","#f5f3e6"],
     snow:["#d7e2d6","#e7eadb","#f3f0df","#bdcfca","#faf5e8"]
   };
+  const TERRAIN_ATLAS_CELLS={
+    grass:[0,0],meadow:[1,0],forest:[2,0],beach:[3,0],desert:[0,1],
+    "rocky-shore":[1,1],cliff:[1,1],mountain:[1,1],tundra:[2,1],ice:[3,1],snow:[3,1]
+  };
   function makePixelTerrainTexture(type,tileX,tileY){
     const palette=TERRAIN_TEXTURE_PALETTES[type];if(!palette)return null;
-    const texture=document.createElement("canvas");texture.width=32;texture.height=32;
+    const texture=document.createElement("canvas");
+    const atlasReady=groundTextureAtlas.complete&&groundTextureAtlas.naturalWidth>0;
+    texture.width=atlasReady?64:32;texture.height=atlasReady?64:32;
     const textureCtx=texture.getContext("2d");
-    const base=palette[0];textureCtx.fillStyle=base;textureCtx.fillRect(0,0,32,32);
-    // Low-frequency patches make the surface read as natural material, not confetti.
+    if(atlasReady){
+      const cell=TERRAIN_ATLAS_CELLS[type]||[0,0];
+      // Each 4x4 tile block samples a different transformed part of its biome panel.
+      // The transform is seeded by block coordinates, so neighbouring tiles join cleanly
+      // within each block and the same area is rebuilt identically after streaming.
+      const blockX=Math.floor(tileX/4),blockY=Math.floor(tileY/4);
+      const localX=((tileX%4)+4)%4,localY=((tileY%4)+4)%4;
+      const rotation=Math.floor(seededValue(blockX,blockY,0x7421)*4);
+      const flipX=seededValue(blockX,blockY,0x7422)<.5;
+      const flipY=seededValue(blockX,blockY,0x7423)<.5;
+      let tx=flipX?3-localX:localX,ty=flipY?3-localY:localY;
+      let sourceX=tx,sourceY=ty;
+      if(rotation===1){sourceX=ty;sourceY=3-tx;}
+      else if(rotation===2){sourceX=3-tx;sourceY=3-ty;}
+      else if(rotation===3){sourceX=3-ty;sourceY=tx;}
+      const sx=cell[0]*256+sourceX*64,sy=cell[1]*256+sourceY*64;
+      textureCtx.save();textureCtx.translate(32,32);textureCtx.rotate(rotation*Math.PI/2);
+      textureCtx.scale(flipX?-1:1,flipY?-1:1);
+      textureCtx.imageSmoothingEnabled=false;
+      textureCtx.drawImage(groundTextureAtlas,sx,sy,64,64,-32,-32,64,64);
+      textureCtx.restore();
+      // Light seeded surface grain varies each tile without overpowering the painted texture.
+      textureCtx.save();textureCtx.globalAlpha=.12;
+      for(let i=0;i<10;i++){
+        const px=Math.floor(seededValue(tileX*13+i,tileY*17,0x7431)*64);
+        const py=Math.floor(seededValue(tileX*19,tileY*23+i,0x7432)*64);
+        const colour=palette[1+Math.floor(seededValue(tileX+i,tileY-i,0x7433)*(palette.length-1))];
+        textureCtx.fillStyle=colour;textureCtx.fillRect(px,py,1+Math.floor(seededValue(tileX+i,tileY+i,0x7434)*2),1);
+      }
+      textureCtx.restore();
+      return texture;
+    }
+    // Procedural fallback is retained for the brief period before the atlas image loads.
+    textureCtx.fillStyle=palette[0];textureCtx.fillRect(0,0,32,32);
     for(let patch=0;patch<18;patch++){
       const px=Math.floor(seededValue(tileX*37+patch,tileY*29,0x7301)*32);
       const py=Math.floor(seededValue(tileX*41,tileY*31+patch,0x7302)*32);
@@ -1075,7 +1116,6 @@
       const colour=palette[1+Math.floor(seededValue(tileX*11+patch,tileY*7,0x7305)*(palette.length-1))];
       textureCtx.fillStyle=colour;textureCtx.fillRect(px,py,width,height);
     }
-    // Fine 1-pixel flecks add grain while keeping each material's larger patches legible.
     for(let i=0;i<115;i++){
       const px=Math.floor(seededValue(tileX*97+i,tileY*53,0x7311)*32);
       const py=Math.floor(seededValue(tileX*61,tileY*89+i,0x7312)*32);
