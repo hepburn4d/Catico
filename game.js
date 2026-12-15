@@ -627,7 +627,7 @@
   }
   function buildMinimapFog(){
     minimapFogCtx.fillStyle="#10231fbb";minimapFogCtx.fillRect(0,0,minimapFogCanvas.width,minimapFogCanvas.height);
-    minimapFogCtx.globalCompositeOperation="destination-out";
+    minimapFogCtx.globalCompositeOperation="destination-out";minimapFogCtx.fillStyle="#000";
     for(const key of discoveredChunks){
       const parts=key.split(",");const sx=Number(parts[0]),sy=Number(parts[1]);
       minimapFogCtx.fillRect(sx*minimapFogCanvas.width/WORLD_SECTORS_X,sy*minimapFogCanvas.height/WORLD_SECTORS_Y,minimapFogCanvas.width/WORLD_SECTORS_X+.5,minimapFogCanvas.height/WORLD_SECTORS_Y+.5);
