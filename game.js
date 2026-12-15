@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.26.0";
+  const BUILD_VERSION = "0.27.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -32,6 +32,80 @@
   const godModeButton = document.getElementById("god-mode-toggle");
   const joinHintEls = Array.from(document.querySelectorAll(".join-corner-hint"));
   const TAU = Math.PI * 2;
+  const SOUND_KEY = "catico.sound.enabled";
+  let soundEnabled = localStorage.getItem(SOUND_KEY) !== "false";
+  let audioContext = null;
+  let ambienceStarted = false;
+  let ambienceTimer = null;
+  let ambienceNodes = [];
+  const soundToggle = document.getElementById("sound-toggle");
+  function syncSoundButton(){
+    if(!soundToggle)return;
+    soundToggle.textContent="SOUND: "+(soundEnabled?"ON":"OFF");
+    soundToggle.setAttribute("aria-pressed",String(soundEnabled));
+    soundToggle.title=soundEnabled?"Turn game audio off":"Turn game audio on";
+  }
+  function ensureAudio(){
+    if(!soundEnabled)return null;
+    try{
+      const AudioCtor=window.AudioContext||window.webkitAudioContext;
+      if(!AudioCtor)return null;
+      if(!audioContext)audioContext=new AudioCtor();
+      if(audioContext.state==="suspended")audioContext.resume().catch(()=>{});
+      return audioContext;
+    }catch(e){return null;}
+  }
+  function playMenuClick(){
+    const audio=ensureAudio();if(!audio)return;
+    const now=audio.currentTime,osc=audio.createOscillator(),gain=audio.createGain();
+    osc.type="square";osc.frequency.setValueAtTime(720,now);osc.frequency.exponentialRampToValueAtTime(410,now+.045);
+    gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.055,now+.006);gain.gain.exponentialRampToValueAtTime(.0001,now+.065);
+    osc.connect(gain);gain.connect(audio.destination);osc.start(now);osc.stop(now+.07);
+  }
+  function playJumpSound(){
+    const audio=ensureAudio();if(!audio)return;
+    const now=audio.currentTime,osc=audio.createOscillator(),gain=audio.createGain();
+    osc.type="triangle";osc.frequency.setValueAtTime(210,now);osc.frequency.exponentialRampToValueAtTime(570,now+.13);osc.frequency.exponentialRampToValueAtTime(360,now+.24);
+    gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.075,now+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+.25);
+    osc.connect(gain);gain.connect(audio.destination);osc.start(now);osc.stop(now+.26);
+  }
+  function playBirdsong(){
+    const audio=ensureAudio();if(!audio||!ambienceStarted)return;
+    const now=audio.currentTime,base=1650+Math.random()*850;
+    for(let i=0;i<2;i++){
+      const start=now+i*.12,osc=audio.createOscillator(),gain=audio.createGain();
+      osc.type="sine";osc.frequency.setValueAtTime(base,start);osc.frequency.exponentialRampToValueAtTime(base*(1.18+Math.random()*.18),start+.09);
+      gain.gain.setValueAtTime(.0001,start);gain.gain.linearRampToValueAtTime(.018,start+.025);gain.gain.exponentialRampToValueAtTime(.0001,start+.14);
+      osc.connect(gain);gain.connect(audio.destination);osc.start(start);osc.stop(start+.15);
+    }
+  }
+  function startNatureAmbience(){
+    const audio=ensureAudio();if(!audio||ambienceStarted)return;
+    ambienceStarted=true;
+    // Filtered noise makes a gentle breeze and rustling-leaf bed without external audio files.
+    const length=audio.sampleRate*3,buffer=audio.createBuffer(1,length,audio.sampleRate),data=buffer.getChannelData(0);
+    let smooth=0;
+    for(let i=0;i<length;i++){smooth=smooth*.985+(Math.random()*2-1)*.015;data[i]=smooth*3.2+(Math.random()*2-1)*.12;}
+    const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain();
+    source.buffer=buffer;source.loop=true;filter.type="lowpass";filter.frequency.value=720;filter.Q.value=.45;gain.gain.value=.23;
+    source.connect(filter);filter.connect(gain);gain.connect(audio.destination);source.start();
+    ambienceNodes=[source,filter,gain];
+    ambienceTimer=window.setInterval(()=>{if(soundEnabled&&!document.hidden)playBirdsong();},3900);
+    window.setTimeout(()=>{if(soundEnabled&&ambienceStarted)playBirdsong();},1400);
+  }
+  function stopNatureAmbience(){
+    ambienceStarted=false;
+    if(ambienceTimer!==null){window.clearInterval(ambienceTimer);ambienceTimer=null;}
+    for(const node of ambienceNodes){try{if(typeof node.stop==="function")node.stop();node.disconnect();}catch(e){}}
+    ambienceNodes=[];
+  }
+  function toggleSound(){
+    soundEnabled=!soundEnabled;
+    try{localStorage.setItem(SOUND_KEY,String(soundEnabled));}catch(e){}
+    if(soundEnabled){ensureAudio();if(!welcome.classList.contains("hidden")){}else startNatureAmbience();}
+    else stopNatureAmbience();
+    syncSoundButton();
+  }
   const WORLD_WIDTH = 163840;
   const WORLD_HEIGHT = 81920;
   const TILE_SIZE = 64;
@@ -378,10 +452,11 @@
   function moveTitleFocus(direction){
     const count=titleFocusButtons().length;
     titleMenuFocus=(titleMenuFocus+direction+count)%count;
-    updateTitleFocus();
+    playMenuClick();updateTitleFocus();
   }
   function activateTitleOption(source="keyboard1",gamepadIndex=null){
     const button=titleFocusButtons()[titleMenuFocus];
+    playMenuClick();
     if(button===continueButton)continueAdventure(source,gamepadIndex);
     else if(button===startButton)newGame(source,gamepadIndex);
     else if(button===titleExitButton)attemptExitGame();
@@ -406,7 +481,7 @@
       player.menuPrevSpeed=!!gp?.buttons[7]?.pressed;
     }
     camera.x=player.x;camera.y=player.y;
-    welcome.classList.add("hidden");document.getElementById("game-shell").classList.remove("title-screen");godModeButton.hidden=false;
+    welcome.classList.add("hidden");document.getElementById("game-shell").classList.remove("title-screen");godModeButton.hidden=false;startNatureAmbience();
     ensureChunksAround(player.x,player.y,CHUNK_SIZE*2);refreshActiveChunks(player.x,player.y,CHUNK_SIZE*2);
     updateJoinHint();renderPlayerMenus();start();showToast("Welcome back!");
   }
@@ -425,7 +500,7 @@
         player.menuPrevDown=!!gp?.buttons[13]?.pressed||(gp?.axes[1]||0)>.55;
       }
       welcome.classList.add("hidden");document.getElementById("game-shell").classList.remove("title-screen");
-      godModeButton.hidden=false;
+      godModeButton.hidden=false;startNatureAmbience();
       updateJoinHint();
       renderPlayerMenus();
       showToast(player.label+" joined — choose your cat");
@@ -566,10 +641,11 @@
     if(!player||!player.menuOpen)return;
     const count=menuOptionCount(player);
     player.menuFocus=(player.menuFocus+direction+count)%count;
-    renderPlayerMenus();
+    playMenuClick();renderPlayerMenus();
   }
   function activateMenuFocus(player){
     if(!player||!player.menuOpen)return;
+    playMenuClick();
     if(player.menuFocus===0)cycleCat(player);
     else if(player.menuFocus===1)cycleClass(player);
     else if(player.menuFocus===2)closePlayerMenu(player);
@@ -667,7 +743,7 @@
   }
   function triggerJump(player){
     if(player.jumpTimer>0)return;
-    player.jumpTimer=.52;combatEffects.push({type:"jump",x:player.x,y:player.y,life:.38,maxLife:.38});
+    player.jumpTimer=.52;playJumpSound();combatEffects.push({type:"jump",x:player.x,y:player.y,life:.38,maxLife:.38});
   }
   function triggerFocusAttack(player){
     if(player.focusCooldown>0)return;
@@ -1367,6 +1443,8 @@
     catch(e){showToast("Fullscreen is not available in this browser.");}
   }
 
+  document.addEventListener("click",e=>{if(e.target.closest("button"))playMenuClick();},true);
+  if(soundToggle)soundToggle.addEventListener("click",toggleSound);
   continueButton.addEventListener("click",()=>continueAdventure("keyboard1"));
   startButton.addEventListener("click",newGame);
   godModeButton.addEventListener("click",toggleGodMode);
@@ -1392,6 +1470,7 @@
   document.getElementById("fullscreen").addEventListener("click",toggleFullscreen);
   document.getElementById("diagnostics-toggle").addEventListener("click",toggleDiagnostics);
   window.addEventListener("keydown",e=>{
+    ensureAudio();
     const controls=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","KeyW","KeyA","KeyS","KeyD","KeyI","KeyJ","KeyK","KeyL","KeyU","KeyT","KeyF","KeyG","KeyH","KeyR","KeyY","KeyV","KeyB","KeyQ","KeyE","KeyN","KeyO","KeyP","KeyZ","KeyX","KeyC","Semicolon","Numpad1","Numpad3","Numpad5","Backspace"];
     if(controls.includes(e.code)||e.code==="Escape")e.preventDefault();
     const wasDown=keys.has(e.code);keys.add(e.code);
@@ -1446,6 +1525,7 @@
   window.addEventListener("blur",()=>keys.clear());
   updateMenu();
   syncGodModeButton();
+  syncSoundButton();
   try{
     const freshStart=JSON.parse(sessionStorage.getItem("catico.startFresh")||"null");
     if(freshStart){
