@@ -947,7 +947,7 @@
     const anchor=active.length?active[0].x:camera.x;
     const centreX=active.length?wrapX(anchor+active.reduce((s,p)=>s+shortestWorldDx(p.x,anchor),0)/active.length):camera.x;
     const centreY=active.length?active.reduce((s,p)=>s+p.y,0)/active.length:camera.y;
-    const mw=144,mh=72,x=Math.round((w-mw)/2),y=12;
+    const mw=144,mh=72,x=Math.round((w-mw)/2),y=20;
     ctx.save();ctx.fillStyle="#10231feF";ctx.fillRect(x-5,y-20,mw+10,mh+30);
     ctx.drawImage(minimapCanvas,x,y,mw,mh);
     ctx.strokeStyle="#dce8d0";ctx.lineWidth=1;ctx.strokeRect(x,y,mw,mh);
