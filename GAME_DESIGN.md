@@ -467,7 +467,7 @@ Future seeded decoration can extend to trees, rocks, reeds, shoreline plants and
 
 ## 24. Local-only development focus
 
-The current project phase is focused on solo and local same-device co-op for desktop/TV play, using one to three controllers and keyboard support where useful. Mobile and online play are deliberately out of scope for near-term development. Existing touch scaffolding may remain in the code, but it should not drive design or implementation priorities until the family chooses to revisit those platforms.
+The current project phase is focused on solo and local same-device co-op for desktop/TV play, using up to four controllers and keyboard support where useful. Mobile and online play are deliberately out of scope for near-term development. Existing touch scaffolding may remain in the code, but it should not drive design or implementation priorities until the family chooses to revisit those platforms.
 
 ## 25. Seeded regions and environmental dressing
 
