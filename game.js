@@ -87,7 +87,11 @@
     }
   }
   function makePlayer(source, gamepadIndex=null, joined=false){
-    const index=players.length;
+    let index;
+    if(source==="keyboard1")index=0;
+    else if(source==="keyboard2")index=1;
+    else index=[0,1,2].find(slot=>!players.some(p=>p.slot===slot));
+    if(index===undefined)index=players.length;
     const p={id:nextPlayerId++,slot:index,label:"Player "+(index+1),x:0,y:0,
       vx:0,vy:0,faceX:1,faceY:0,r:15,speed:230,hp:5,maxHp:5,attackTimer:.2,abilityTimer:0,
       abilityFlash:0,hitTimer:0,source,gamepadIndex,colour:playerColours[index%playerColours.length],
@@ -428,7 +432,7 @@
   document.getElementById("diagnostics-toggle").addEventListener("click",toggleDiagnostics);
   window.addEventListener("keydown",e=>{
     const controls=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","KeyW","KeyA","KeyS","KeyD","KeyI","KeyJ","KeyK","KeyL","KeyU","Backspace"];
-    if(controls.includes(e.code))e.preventDefault();
+    if(controls.includes(e.code)||e.code==="Escape")e.preventDefault();
     const wasDown=keys.has(e.code);keys.add(e.code);
     if(e.code==="F3"&&!e.repeat)toggleDiagnostics();
     if(e.code==="Enter"&&!e.repeat){
