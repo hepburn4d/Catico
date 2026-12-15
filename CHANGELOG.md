@@ -2,6 +2,15 @@
 
 All notable project changes are recorded here.
 
+## 2026-12-15 – First mechanics sandbox
+
+- Added a separate `prototype/` browser sandbox while preserving the Coming Soon landing page.
+- Added placeholder player blocks, obstacle collision, red chasing enemies, automatic close-range attacks and a cooldown ability.
+- Added keyboard and Gamepad API controls, press-to-join controller assignment for up to three players, and a controller diagnostics panel.
+- Added solo-follow and early co-op camera framing, zoom and separation tether behaviour.
+- Used browser Canvas with no external runtime dependency for this quick experiment; Phaser remains under consideration for the full game.
+- Added a link to the sandbox from the landing page and documented controls and known limitations.
+
 ## 2026-12-15 – Steam Deck and controller test targets
 
 - Added Steam Deck browser testing as an explicit target alongside desktop Steam Big Picture.
