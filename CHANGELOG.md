@@ -7,6 +7,7 @@
 - Added Tuxedo, Calico, Black Cat and Siamese as cat unlocks from rescues; each active local player's personal roster is saved.
 - Added Ranger at three fragments and Mage at six, with class-specific auto-attack and Paw Power tuning.
 - Added possessed rabbit, fox and boar enemies with different speed, health, size and placeholder silhouettes.
+- Added the first Pack Bond co-op bonus, rewarding nearby allies with up to 10% more damage and 10% faster attacks/ability recovery without penalising separation.
 - Expanded player menus to select unlocked cats and classes; cat selection changes placeholder appearance.
 
 
