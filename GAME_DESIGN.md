@@ -487,3 +487,11 @@ A player whose cat is safely in their personal menu sees that menu fade away aft
 The game opens on a navigable title screen rather than joining a player immediately when any controller button is pressed. The initial options are **Start Adventure**, **Settings & Controls**, and **Exit Game**. Keyboard navigation uses Up/Down (or W/S) and Enter/Space. The first controller button press claims that controller for title-screen navigation only; D-pad or left analogue stick moves focus and the primary button confirms. The controller must explicitly select Start Adventure.
 
 Starting the adventure creates Player 1 and opens the existing personal cat/class selection menu. The player must then explicitly choose **Drop into the world**. Additional controllers can join after the adventure has started. Settings currently exposes fullscreen and controller diagnostics, with further gameplay and accessibility settings to be added as they become meaningful.
+
+
+## UI visual language (v0.18.0)
+
+- Use a compact pixel-console style: square corners, crisp borders, monospaced type and stepped shadows.
+- Keep the palette consistent: deep teal/blue-green surfaces, cream text, muted green secondary text, warm gold for primary actions and small accents, coral for warnings or active debug states.
+- Use cyan/mint as the interaction and selection colour. A selected menu item must not gain a gold outline or glow that competes with the gold panel/action trim.
+- God mode is a reversible toggle, available from the HUD button, keyboard G and controller Y. The HUD label and pressed state must always reflect the current mode.
