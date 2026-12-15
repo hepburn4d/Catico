@@ -41,12 +41,12 @@ The repository contains the responsive Coming Soon landing page plus a first pla
 - [x] Agree placeholder-first development and separation of rendering from mechanics.
 - [x] Set 60 FPS as the target, full-viewport responsive presentation and configurable graphics preferences.
 - [ ] Confirm GitHub Pages deployment settings and verify the public page.
-- [ ] Implement Phaser game shell and placeholder test arena.
-- [ ] Implement solo movement, collision and following camera.
-- [ ] Implement keyboard/gamepad input and controller diagnostics.
-- [ ] Tune movement feel and collision using placeholder shapes.
-- [ ] Prototype automatic Sword and Shield attack and two-button interaction.
-- [ ] Add second-player input and co-op camera/tether/cohesion.
+- [x] Add a standalone browser mechanics sandbox at `prototype/` without disturbing the Coming Soon page.
+- [x] Implement placeholder arena, eight-direction keyboard/gamepad movement and obstacle collision.
+- [x] Implement controller press-to-join, independent gamepad assignment and diagnostics.
+- [x] Add solo-follow and early co-op centroid/zoom/tether camera behaviour for up to three players.
+- [x] Add enemy pursuit, automatic close-range attacks and a simple cooldown ability.
+- [ ] Tune movement feel, collision, camera and attack balance through hands-on testing.
 - [ ] Expand local play to three controllers and test through Steam Big Picture/SteamOS.
 - [ ] Test Steam Deck built-in controls in the browser.
 - [ ] Test a USB-connected Xbox controller on Steam Deck as a separate player alongside built-in controls.
@@ -74,7 +74,7 @@ Tune movement speed, acceleration, collision size, camera smoothing, attack rang
 
 ## Known limitations
 
-- The current site is a static Coming Soon page, not a playable game.
+- The main landing page remains a static Coming Soon page; the separate mechanics sandbox is playable but experimental.
 - GitHub Pages settings and public deployment have not been verified.
 - The prototype has not yet been manually tested in a browser, Steam Big Picture/SteamOS, Steam Deck or with a USB Xbox controller. Its displayed FPS is an in-game estimate, not a verified performance result.
 - The sandbox currently uses browser Canvas with no external runtime dependency. Phaser 3 remains a provisional option for the fuller game and has not been installed or verified.
