@@ -758,7 +758,7 @@
   function activePlayers(){return players.filter(p=>p.joined);}
   function closestPlayer(x,y){
     let best=null,bestD=Infinity;
-    for(const p of activePlayers()){const d=Math.hypot(shortestWorldDx(p.x,x),p.y-y);if(d<bestD){best=p;bestD=d;}}
+    for(const p of activePlayers()){if(p.menuOpening)continue;const d=Math.hypot(shortestWorldDx(p.x,x),p.y-y);if(d<bestD){best=p;bestD=d;}}
     return best;
   }
   function moveEnemyToward(enemy,target,dt,dx,dy,distance){
