@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.23.0";
+  const BUILD_VERSION = "0.24.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -140,6 +140,16 @@
     const nx=(x+.5)/WORLD_TILES_X,ny=(tileY+.5)/WORLD_TILES_Y;
     const land=window.CATICO_WORLD.land.some(poly=>pointInPolygon(nx,ny,poly));
     if(!land)return "ocean";
+    // Shoreline tiles are deliberately split into broad sandy beaches, steep cliff edges
+    // and exposed rock. The seeded distribution targets roughly half beach coastline.
+    let shoreline=false;
+    for(let oy=-1;oy<=1&&!shoreline;oy++)for(let ox=-1;ox<=1;ox++){
+      if(!ox&&!oy)continue;
+      const sx=((x+ox+WORLD_TILES_X)%WORLD_TILES_X+.5)/WORLD_TILES_X;
+      const sy=(tileY+oy+.5)/WORLD_TILES_Y;
+      if(tileY+oy<0||tileY+oy>=WORLD_TILES_Y||!window.CATICO_WORLD.land.some(poly=>pointInPolygon(sx,sy,poly))){shoreline=true;break;}
+    }
+    if(shoreline){const shore=seededValue(tileX,tileY,0x5a0e);return shore<.5?"beach":shore<.8?"cliff":"rocky-shore";}
     if(window.CATICO_WORLD.mountains.some(poly=>pointInPolygon(nx,ny,poly)))return "mountain";
     if(window.CATICO_WORLD.deserts.some(poly=>pointInPolygon(nx,ny,poly)))return "desert";
     if(window.CATICO_WORLD.rivers.some(path=>path.some((p,i)=>i>0&&distanceToSegment(nx,ny,path[i-1],p)<.006)))return "river";
@@ -951,7 +961,7 @@
   const minimapCanvas=document.createElement("canvas");
   minimapCanvas.width=256;minimapCanvas.height=128;
   const minimapCtx=minimapCanvas.getContext("2d");
-  const TERRAIN_COLOURS={ocean:"#285b79",river:"#4e9db4",ice:"#e5f2ee",tundra:"#a9c2b5",snow:"#d8e2d0",mountain:"#747a78",desert:"#d7b66e",forest:"#39734d",grass:"#86bd69",meadow:"#a3c878"};
+  const TERRAIN_COLOURS={beach:"#dfc58b",cliff:"#626b6a","rocky-shore":"#92958b",ocean:"#285b79",river:"#4e9db4",ice:"#e5f2ee",tundra:"#a9c2b5",snow:"#d8e2d0",mountain:"#747a78",desert:"#d7b66e",forest:"#39734d",grass:"#86bd69",meadow:"#a3c878"};
   function buildMinimap(){
     for(let ty=0;ty<minimapCanvas.height;ty++)for(let tx=0;tx<minimapCanvas.width;tx++){
       const tileX=Math.min(WORLD_TILES_X-1,Math.floor((tx+.5)*WORLD_TILES_X/minimapCanvas.width));
