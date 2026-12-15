@@ -1,5 +1,10 @@
 # Catico — Changelog
 
+## v0.6.2 – Smooth co-op tether
+
+- Replaced the abrupt tether slowdown with a smoothstep curve, beginning at 420 world units and reaching a full stop at 620.
+- Only movement away from the party is eased; movement back towards teammates remains unrestricted.
+
 ## v0.6.1 – Player 2 join guidance
 
 - Added an on-screen prompt in the opposite corner after Player 1 joins, so a second player can see how to join without returning to the welcome screen.
