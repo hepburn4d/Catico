@@ -8,7 +8,7 @@ An original browser-based, three-quarter top-down pixel-art action RPG about cat
 
 Cats are immune to the evil's possession of animals. Players explore, rescue cats, unlock cat types and classes, recover scattered jar fragments, repair the jar and capture the evil. The tone should be adventurous, funny, warm and occasionally chaotic.
 
-The game must be fun solo and support up to three players in local co-op. It should run on phones, tablets and PCs, with touch, keyboard and gamepad controls.
+The game must be fun solo and support up to three players in local co-op, with a future option for friends to join a host's world from their own devices. It should run on phones, tablets and PCs, with landscape as the primary play orientation and touch, keyboard and gamepad controls.
 
 ## 2. Design pillars
 
@@ -225,14 +225,38 @@ Other difficulty settings (including a possible middle/standard mode) and assist
 
 ## 13. Multiplayer
 
-- Target one to three players locally.
+- Target one to three players.
+- **Landscape is the primary orientation** on phones and tablets, matching the wide-screen presentation on PCs and TVs. Design touch controls for landscape: movement on the left, action buttons on the right, with HUD information kept around the edges.
+- If a phone opens the game in portrait, show a clear rotate-device prompt. Request a landscape screen orientation lock where supported, but never depend on it because browser/device support varies.
+- Keep the layout responsive for desktop and tablet screens; landscape-first does not mean desktop-only.
+- Local same-device co-op with multiple gamepads is the first multiplayer milestone.
 - Solo play remains fully supported.
 - Multiple gamepads should be supported where exposed by the browser, including common 8BitDo controllers.
-- Touch should support solo play first; multiple phones joining one session is a possible future online feature.
+- Touch should support solo play first; multiple phones joining one session is a later milestone.
+- Explore a shareable **world invite** (QR code and/or copyable invitation data) so guests can join the host's persistent world from another device.
 - Player input must be independently assigned to each player.
 - Shared world state, player positions, class abilities, camera framing and cohesion bonuses must work across the party.
 
-Future online multiplayer is not part of the first playable prototype. Keep player commands and serialisable game state cleanly separated so a network layer could be considered later without paying for a hosted service.
+Online multiplayer is not part of the first playable prototype. Keep player commands and serialisable game state cleanly separated so a network layer can be added later.
+
+### Server-light online world invitations (proposed)
+
+The preferred direction to investigate is browser-to-browser **WebRTC data channels**, with the world host acting as the authority for the shared world simulation and save. This could avoid a conventional game server that runs the simulation or stores world saves.
+
+A WebRTC connection still needs signalling: the browsers must exchange connection details before they can connect. A short human-readable join code normally requires a small rendezvous/signalling service, so a code by itself cannot make a serverless connection happen.
+
+A no-matchmaking-server first experiment could use a manual exchange:
+1. The host creates a session invitation containing WebRTC offer data, presented as a QR code and copyable text.
+2. The guest scans/pastes the invitation and creates a response containing the answer data.
+3. The guest shows or sends the response QR/text back to the host.
+4. The host scans/pastes the response and the browsers attempt a direct peer connection.
+5. After connection, game state and player inputs travel over the peer data channel; the host remains authoritative for the shared world.
+
+This exchange is less convenient than a short join code, especially when players are remote, but avoids operating a signalling service for an early experiment. QR codes are convenient in person; copy/paste or sharing the invitation text can support remote exchange.
+
+WebRTC may use STUN to discover viable network paths. Some network combinations cannot connect directly and require a TURN relay; a relay does carry traffic and must be hosted or provided by a service. Free public STUN services are not a guaranteed production solution. Do not promise that every player can connect without infrastructure.
+
+For up to three players, a host-and-guests topology (each guest connects to the host) is a reasonable first design to prototype. The host's world save remains local to the host; guests retain their own personal profiles locally. Connection recovery, host disconnection, save integrity, consent/privacy and abuse protections need design before release. Online play remains optional and must not compromise solo or local play.
 
 ## 14. World and exploration
 
