@@ -1,62 +1,71 @@
-# The Cat Adventure
+# Catico
 
-A family-made, desktop-first browser-based cat adventure. The finished game is intended to be a colourful three-quarter top-down pixel-art action RPG, played solo or with up to three local players using controllers through Steam Big Picture.
+**Catico** is a family-made browser game about cats saving the world. The long-term vision is a colourful three-quarter top-down pixel-art action RPG for solo play and local co-op with up to three players.
 
-## Website and prototype status
+The game now lives directly at the repository root and is served from the main GitHub Pages address:
 
-The current GitHub Pages entry point is [index.html](index.html), a responsive **Coming Soon** landing page. A first mechanics sandbox is available at [prototype/](prototype/). It is an experiment, not the first full game build.
+**https://hepburn4d.github.io/Catico/**
 
-The sandbox uses deliberately simple placeholder graphics: pink blocks for cats, green blocks for trees and obstacles, red blocks for enemies, and a flat grass-coloured arena. We will focus on movement, collision, camera behaviour, controller support and combat mechanics before investing time in finished pixel art. The placeholder renderer will be kept separate from the game simulation so proper sprites can be added later without rewriting mechanics.
+## Play
 
-## The story
-
-A cat knocks an ancient jar off a shelf and accidentally releases an ancient evil. The evil possesses animals throughout the world, but cats are immune. The cats must rescue others, recover the scattered jar fragments, repair the jar and capture the evil. New Game+ brings back the same fateful jar incident.
-
-## How it plays
-
-- Play solo or in local co-op with up to three players.
-- Every hero is a cat. Start as a ginger tabby and rescue other cat types to unlock them.
-- Begin with Sword and Shield; discover and unlock a target roster of around 20 RPG classes.
-- Move while characters automatically attack nearby enemies.
-- Use two main buttons to manage attack modes and abilities.
-- Stay close to teammates to gain cooperative strength bonuses.
-- Open your own small menu without pausing the other players; change to unlocked classes and found weapons.
-- Explore regions, rescue cats, defeat bosses and find jar fragments.
-
-## First platform and controls
-
-The first target is a browser launched through Steam Big Picture/SteamOS, with one to three local players on one computer. The Steam Deck is an explicit test target: we will test its built-in controls and a USB-connected Xbox controller, as well as desktop controllers such as 8BitDo. Keyboard input will also be available for solo development and testing. Mobile touch and remote multiplayer are later phases.
-
-## Progression and co-op
-
-The world is established by its host, while every player keeps an individual profile and unlock progression. Each player's menu and difficulty are independent. The solo camera follows the player; local co-op centres the camera between active players, zooms out within a limit and keeps the party within a maximum separation.
-
-## Performance and display
-
-The target is 60 FPS on both desktop and Steam Deck, measured on the actual devices. The game will adapt to the available viewport. The desktop target is 60 FPS, with the game adapting to the full available screen while preserving the proportions and clarity of its pixel graphics. Graphics preferences will let players favour performance or visual quality and adjust optional effects such as particles and screen shake. These are targets for the planned game; they are not implemented or tested yet.
-
-## Project status
-
-The first playable mechanics sandbox is now in the repository at [prototype/](prototype/); it is ready for initial hands-on testing, but has not yet been validated on target hardware. See [GAME_DESIGN.md](GAME_DESIGN.md) for the current design and [PROJECT_STATUS.md](PROJECT_STATUS.md) for the next implementation milestone.
-
-## Development principles
-
-- Build small playable increments and test on the actual target setup.
-- Validate movement and mechanics with placeholder shapes before producing polished art.
-- Keep the game free and use free/open-source technology and appropriately licensed assets.
-- Maintain a playable build as the game grows.
-- Involve the family in creative decisions.
-- Record third-party asset sources and licences in [ASSET_CREDITS.md](ASSET_CREDITS.md).
-- Do not add a formal project licence without an explicit decision.
-
-## Try the mechanics sandbox
-
-Open [the prototype](prototype/) in a desktop browser or on Steam Deck. Press Enter or select **Join with keyboard** to join with the keyboard, or press any button on a connected controller to join that controller as a separate player. Up to three local players can join.
+Open the site and join with the keyboard or a connected controller.
 
 - **Move:** WASD or arrow keys; controller left stick or D-pad.
 - **Automatic attack:** move close to a red enemy.
 - **Paw-power burst:** hold Space or controller A; it recharges automatically.
-- **Diagnostics:** press D or select the Diagnostics button to see connected gamepads, indices, mappings, axes, pressed buttons and player assignments.
+- **Join another player:** press Enter on the keyboard or any button on another controller.
+- **Diagnostics:** press D or select Diagnostics to see connected gamepads, indices, mappings, axes, pressed buttons and player assignments.
 - **Fullscreen:** use the Fullscreen button.
 
-This is a quick mechanics test. It does not yet include finished art, menus, saves, progression, proper class/weapon systems or the complete combat design. The prototype is implemented with browser Canvas and no external runtime dependencies; Phaser remains a candidate for the fuller game architecture.
+Up to three local players can join. Controller assignment is independent: each unassigned controller joins when a button is pressed.
+
+## Current build
+
+The root page is the live Catico game. This first playable build is intentionally small and uses placeholder shapes:
+
+- Pink blocks represent cats.
+- Green blocks represent trees and solid obstacles.
+- Red blocks represent enemies.
+- The grass-coloured arena, collision, camera and simple combat let us test the feel before making finished pixel art.
+
+The current build includes keyboard and Gamepad API input, obstacle collision, a solo-follow camera, early co-op camera zoom and separation behaviour, enemies that chase players, automatic close-range attacks and a cooldown area ability.
+
+This is an early playable foundation, not the full RPG yet. It does not include character selection, classes, equipment, progression, missions, saves, bosses, the full lives/difficulty system or online play. The current implementation uses browser Canvas and has no external runtime dependencies. We can decide whether to move to Phaser or keep the lightweight custom renderer as the game grows.
+
+## The story we're building towards
+
+A cat knocks an ancient jar off a shelf and accidentally releases an ancient evil. The evil possesses animals throughout the world, but cats are immune. The cats must rescue others, recover the scattered jar fragments, repair the jar and capture the evil. New Game+ brings back the same fateful jar incident.
+
+## Agreed game direction
+
+- Every hero is a cat. Start as a ginger tabby and rescue other cat types to unlock them.
+- Begin with Sword and Shield; discover and unlock a target roster of around 20 RPG classes.
+- Move while characters automatically attack nearby enemies.
+- Use two main buttons to manage attack modes and abilities.
+- Play solo or in local co-op with up to three players on one computer.
+- Stay close to teammates to gain cooperative strength bonuses.
+- Each player can open their own small menu without pausing the other players.
+- Explore connected regions, rescue cats, defeat bosses and find jar fragments.
+
+## Platforms and performance
+
+The first target is desktop browser play through Steam Big Picture/SteamOS, with the Steam Deck as an explicit test device. We intend to test its built-in controls and a USB-connected Xbox controller as separate players, as well as desktop controllers such as 8BitDo.
+
+The target is 60 FPS on desktop and Steam Deck, measured on the actual hardware. The game should use the available viewport without stretching the world or sprites. Mobile touch and remote multiplayer are later phases, after local co-op is reliable.
+
+## Project documentation
+
+- [GAME_DESIGN.md](GAME_DESIGN.md) — agreed game vision and design decisions.
+- [PROJECT_STATUS.md](PROJECT_STATUS.md) — implemented features, next steps and known limitations.
+- [CHANGELOG.md](CHANGELOG.md) — development history.
+- [ASSET_CREDITS.md](ASSET_CREDITS.md) — third-party asset sources and licences.
+
+## Development principles
+
+- Build small playable increments and test on the actual target setup.
+- Validate mechanics with placeholders before producing polished art.
+- Keep the game free and use free/open-source technology and appropriately licensed assets.
+- Maintain a playable build as the game grows.
+- Involve the family in creative decisions.
+- Record third-party asset sources and licences in ASSET_CREDITS.md.
+- Do not add a formal project licence without an explicit decision.
