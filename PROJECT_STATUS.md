@@ -48,6 +48,9 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [x] Add enemy pursuit, automatic close-range attacks, a simple cooldown ability and slow idle wandering when no players are nearby.
 - [x] Add the starter Ginger Tabby / Sword & Shield selection and drop-in flow.
 - [x] Add separate screen-corner menus for each player, independent controller pause, keyboard-specific menu controls and corner-anchored hearts HUDs.
+- [x] Add a versioned local world save for the world seed, discovered chunks and defeated enemy spawns.
+- [x] Add separate local player profiles for position, hearts, starter selection and difficulty.
+- [x] Add touchscreen join, virtual joystick, Paw Power, personal menu control and landscape guidance.
 - [x] Allow players to pick up their own character into the menu without pausing other players.
 - [x] Add a second keyboard player for local testing (IJKL movement, U ability, 2 to join).
 - [x] Add a visible build version and cache-busted game asset URLs.
