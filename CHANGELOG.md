@@ -1,5 +1,15 @@
 # Catico — Changelog
 
+## v0.17.0 – Pixel-console UI and accessible god-mode toggle
+
+- Added an on-screen GOD MODE button in the top bar; it clearly shows ON/OFF and toggles terrain collision.
+- Added controller Y (standard Gamepad button 3) as an edge-triggered god-mode toggle, alongside keyboard G.
+- Retained the safe relocation behaviour when god mode is disabled while a player is inside blocked terrain.
+- Refreshed the interface with a consistent deep-teal/forest palette, warm cream text, restrained gold/leaf/coral accents, square pixel-style panels and a cyan focus outline distinct from gold borders.
+- Updated cache-busters and project documentation.
+- Validation: JavaScript syntax and source-level checks pending; physical controller and visual browser testing still required.
+
+
 ## v0.16.0 – First pixel-art player character
 
 - Added an original SVG pixel-art cat soldier sprite with front, back and side-facing views.
