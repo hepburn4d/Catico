@@ -24,6 +24,7 @@
   const fpsEl = document.getElementById("fps");
   const toastEl = document.getElementById("toast");
   const joinHintEl = document.getElementById("join-hint");
+  const lateKeyboardJoinButton = document.getElementById("join-keyboard-late");
   const TAU = Math.PI * 2;
   const CHUNK_SIZE = 640;
   const WORLD_SAVE_KEY = "catico.world.v1";
@@ -689,6 +690,7 @@
     touchAbility.addEventListener("pointerup",releaseAbility);touchAbility.addEventListener("pointercancel",releaseAbility);touchAbility.addEventListener("lostpointercapture",releaseAbility);
   }
   addPlayer2Button.addEventListener("click",joinNextKeyboardPlayer);
+  if(lateKeyboardJoinButton)lateKeyboardJoinButton.addEventListener("click",joinNextKeyboardPlayer);
   document.getElementById("fullscreen").addEventListener("click",async()=>{
     try{if(!document.fullscreenElement)await document.getElementById("game-shell").requestFullscreen();else await document.exitFullscreen();}catch(e){showToast("Fullscreen is not available in this browser.");}
   });
