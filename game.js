@@ -1178,7 +1178,7 @@
     const wasDown=keys.has(e.code);keys.add(e.code);
     if(e.code==="F3"&&!e.repeat)toggleDiagnostics();
     if(e.code==="F4"&&!e.repeat){showCoordinateGrid=!showCoordinateGrid;showToast("Coordinate grid "+(showCoordinateGrid?"enabled":"hidden"));}
-    if(e.code==="KeyG"&&!e.repeat&&!welcome.classList.contains("hidden")){} else if(e.code==="KeyG"&&!e.repeat)toggleGodMode();
+    if(e.code==="KeyG"&&!e.repeat&&welcome.classList.contains("hidden"))toggleGodMode();
     if(!welcome.classList.contains("hidden")){
       if(e.code==="Enter"||e.code==="Space")e.preventDefault();
       if(!wasDown&&(e.code==="ArrowUp"||e.code==="KeyW"))moveTitleFocus(-1);
