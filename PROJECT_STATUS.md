@@ -70,6 +70,6 @@ First make one controller feel good, then add a second player to validate the de
 - The current site is a static Coming Soon page, not a playable game.
 - GitHub Pages settings and public deployment have not been verified.
 - No browser/device testing has been performed.
-- Phaser 3 is a provisional recommendation, not yet installed or verified.
+- Phaser 3 is a provisional recommendation, not yet installed or verified.\n- Steam Big Picture launch, Steam Input behaviour and multi-controller browser detection have not yet been tested.
 - No combat, character progression, camera logic, co-op, player menus, difficulty/lives or save features are implemented.
 - The 20-class target, cat roster, personality system, Murder Mode gameplay role, future mobile/online support and story details are design concepts to be refined.
