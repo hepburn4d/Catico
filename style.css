@@ -46,6 +46,10 @@ h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.05;margin:10px 0 14px}
 .player-menu .menu-cat,.player-menu .menu-class,.player-menu .menu-drop{display:block;width:100%;padding:11px 10px;border:1px solid #819b80;border-radius:7px;background:#172c2a;color:var(--ink);text-align:left;font-weight:800;margin-top:7px}
 .player-menu .menu-cat.selected,.player-menu .menu-class.selected{border:2px solid var(--gold);background:#315344}
 .player-menu .menu-drop{background:var(--gold);color:#26362c;text-align:center}
+.player-menu .menu-exit{display:block;width:100%;padding:10px;border:2px solid #d98b83;border-radius:7px;background:#572f32;color:#fff0e8;text-align:center;font-weight:900;margin-top:10px}
+.player-menu button.menu-focused{position:relative;border:3px solid #fff0a6!important;background:#466b50!important;color:#fff!important;box-shadow:0 0 0 3px #f4c96b66,0 0 18px #f4c96b88;transform:scale(1.015)}
+.player-menu .menu-drop.menu-focused{background:#ffe28b!important;color:#26362c!important}
+.player-menu .menu-exit.menu-focused{background:#8b3e43!important;border-color:#fff0a6!important}
 .player-menu button:focus-visible{outline:3px solid #fff0a6;outline-offset:2px}
 .player-menu .menu-hearts{font-size:.8rem;color:#fff0d9;margin:8px 0}
 .save-status{border:1px solid #91a58a88;background:#203b35dd;border-radius:6px;padding:8px 10px;font-size:.7rem;color:#bde0a6}
