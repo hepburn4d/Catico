@@ -2,6 +2,10 @@
 
 _Last updated: 2026-12-15_
 
+## 35. Vegetation depth and walk-behind rendering
+
+Trees and bushes use their ground-level base as a depth anchor. When a cat is positioned on the far side of the vegetation, the plant is drawn over the character; when the cat moves below the base, the character remains in front. This is a visual layering rule rather than a solid collision boundary, keeping ordinary exploration fluid.
+
 ## 1. High concept
 
 An original browser-based, three-quarter top-down pixel-art action RPG about cats saving the world from an ancient evil accidentally released when a cat knocks a mysterious jar from a shelf.
