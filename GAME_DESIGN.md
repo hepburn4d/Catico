@@ -2,10 +2,6 @@
 
 _Last updated: 2026-12-15_
 
-## 35. Vegetation depth and walk-behind rendering
-
-Trees and bushes use their ground-level base as a depth anchor. When a cat is positioned on the far side of the vegetation, the plant is drawn over the character; when the cat moves below the base, the character remains in front. This is a visual layering rule rather than a solid collision boundary, keeping ordinary exploration fluid.
-
 ## 1. High concept
 
 An original browser-based, three-quarter top-down pixel-art action RPG about cats saving the world from an ancient evil accidentally released when a cat knocks a mysterious jar from a shelf.
@@ -619,3 +615,7 @@ Coast terrain uses a target mix of approximately 50% sandy beach shoreline, with
 ## 35. Pixel-noise ground surfaces (v0.25.0)
 
 Generated footpaths are removed from the world for now. Natural ground surfaces should provide the visual detail instead. Grass and meadows use clustered green pixel noise; forests use deeper greens; beaches and deserts use warm sand grains; cliffs, rocky shores and mountains use angular stone palettes; tundra, ice and snow use cool pale palettes. Textures are generated deterministically per loaded tile from world coordinates and a stable seed, so unloading and revisiting an area reproduces the same appearance. Texture canvases are small and generated only as sectors load. Keep the pixel detail readable at normal gameplay zoom and avoid excessive visual noise that competes with characters and enemies.
+
+## 35. Vegetation depth and walk-behind rendering
+
+Trees and bushes use their ground-level base as a depth anchor. When a cat is positioned on the far side of the vegetation, the plant is drawn over the character; when the cat moves below the base, the character remains in front. This is a visual layering rule rather than a solid collision boundary, keeping ordinary exploration fluid.
