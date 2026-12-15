@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#172c2a">
   <meta name="description" content="Catico — a family-made cat adventure. Explore, fight and play together.">
   <title>Catico — A Cat Adventure</title>
-  <link rel="stylesheet" href="style.css?v=0.14.0">
+  <link rel="stylesheet" href="style.css?v=0.15.0">
 </head>
 <body>
   <main id="game-shell">
@@ -53,12 +53,11 @@
       </div>
     </section>
     <div id="player-menus" aria-live="polite"></div>
-    <aside id="join-hint" class="join-hint" aria-live="polite">
-      <strong>NEXT PLAYER — JOIN IN</strong>
-      <span>Controller: press any button on an unassigned controller.</span>
-      <span>Keyboard: press <kbd>2</kbd> or <kbd>3</kbd> for the next free layout: WASD, IJKL, then TFGH.</span>
-      <button id="join-keyboard-late" type="button">Join next keyboard player</button>
-    </aside>
+    <div id="join-hints" aria-live="polite">
+      <div class="join-corner-hint corner-0" data-slot="0"><span>Press controller or keyboard to join</span><small>Controller: any button · Keyboard: 2 / 3</small></div>
+      <div class="join-corner-hint corner-1" data-slot="1"><span>Press controller or keyboard to join</span><small>Controller: any button · Keyboard: 2 / 3</small></div>
+      <div class="join-corner-hint corner-2" data-slot="2"><span>Press controller or keyboard to join</span><small>Controller: any button · Keyboard: 2 / 3</small></div>
+    </div>
     <div id="touch-controls" aria-label="Touch controls">
       <div id="touch-stick" aria-label="Movement joystick"><div id="touch-knob"></div></div>
       <button id="touch-menu" type="button">MENU</button>
@@ -73,14 +72,14 @@
     <footer class="helpbar">
       <span><b>Keys 1</b> WASD / arrows · Space · Esc</span>
       <span><b>Keys 2</b> IJKL · U · Backspace</span>
-      <span><b>Keys 3</b> TFGH · R · Y menu</span>
-      <span><b>Join</b> press 2 or 3 for next keyboard</span>
+      <span><b>Keys 3</b> TFVH · R · Y menu</span>
+      <span><b>Join</b> controller button or press 2 / 3</span>
       <span><b>Diagnostics</b> F3</span>
     </footer>
-    <div id="build-version" class="build-version">Catico v0.14.0</div>
+    <div id="build-version" class="build-version">Catico v0.15.0</div>
     <div id="toast" role="status" aria-live="polite"></div>
   </main>
-  <script src="world-map.js?v=0.14.0"></script>
-  <script src="game.js?v=0.14.0"></script>
+  <script src="world-map.js?v=0.15.0"></script>
+  <script src="game.js?v=0.15.0"></script>
 </body>
 </html>
