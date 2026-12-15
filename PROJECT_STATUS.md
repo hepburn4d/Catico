@@ -60,7 +60,7 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 
 ## Next milestone: Hands-on Catico testing
 
-Use the prototype to answer four practical questions before expanding the game:
+Use Catico to answer four practical questions before expanding the game:
 
 1. Does eight-direction movement feel responsive at the current speed?
 2. Do the obstacle sizes and collision boundaries feel fair?
@@ -69,7 +69,7 @@ Use the prototype to answer four practical questions before expanding the game:
 
 Suggested first test: join with keyboard, move around every obstacle and approach the red enemies. Then test one controller, followed by two independent controllers. On Steam Deck, test the built-in controls and USB Xbox controller together. Use Diagnostics to record what the browser actually detects.
 
-After feedback, tune movement, collision, attack balance and camera behaviour. Only then should we decide whether to expand the combat prototype or move to the next systems.
+After feedback, tune movement, collision, attack balance and camera behaviour. Then expand the core game systems in small playable steps.
 
 ## Known limitations
 
