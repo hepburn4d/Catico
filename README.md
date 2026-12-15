@@ -2,7 +2,7 @@
 
 **Catico** is a family-made browser game about cats saving the world. The long-term vision is a colourful three-quarter top-down pixel-art action RPG for solo play and local co-op with up to three players.
 
-The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.8.0**; its version is also shown at the bottom of the game screen:
+The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.9.0**; its version is also shown at the bottom of the game screen:
 
 **https://hepburn4d.github.io/Catico/**
 
@@ -29,13 +29,21 @@ The root page is the live Catico game. This first playable build is intentionall
 - Pink blocks represent cats.
 - Green blocks represent trees and solid obstacles.
 - Red blocks represent enemies.
-- The grass-coloured landscape is generated in chunks as you explore, with obstacles and red enemies appearing ahead of the party.
-- There is no fixed arena edge: keep walking and the camera follows into newly generated areas.
+- The fixed authored atlas contains continents, polar climates, forests, deserts, rivers and mountains.
+- The world wraps east/west; the north and south ends are polar boundaries.
 - The opening area is kept clear so players can get moving before meeting enemies.
 
 The current build includes individual player menus with cat/class selection, visible Ranger arrows and Mage orbs that travel to enemies before applying damage, join-order corner assignment for three players and three non-overlapping keyboard layouts, a persistent exploration loop with collectible jar fragments and rescued cats, three combat classes, five playable cat types including the starter, three corrupted animal enemy variants, independent player profiles and world saves, keyboard/controller/touchscreen controls, and the existing local co-op camera and combat foundation. The build number is centred at the bottom of the screen.
 
-This is an early playable foundation, not the full RPG yet. The world seed, discovered chunks and defeated enemy spawns now persist locally, but most world state and story progression are not yet implemented. Player profiles locally retain position, hearts, unlocked cats/classes and selected cat/class; cloud sync and cross-device progression are not implemented. The prototype roster currently includes Ginger Tabby plus unlockable Tuxedo, Calico, Black Cat and Siamese cats, and Sword & Shield, Ranger and Mage classes. Ranger unlocks after three jar fragments and Mage after six. This is an initial progression slice, not the full target roster of around 20 classes. Equipment, missions, bosses, the full lives/difficulty system, all 20 planned classes, cloud saves and online play are not implemented. The current implementation uses browser Canvas and has no external runtime dependencies. We can decide whether to move to Phaser or keep the lightweight custom renderer as the game grows.
+This is an early playable foundation, not the full RPG yet. The fixed atlas identity, explored sectors, defeated authored enemy spawns, collected fragments and rescued cats now persist locally, but most world state and story progression are not yet implemented. Player profiles locally retain position, hearts, unlocked cats/classes and selected cat/class; cloud sync and cross-device progression are not implemented. The prototype roster currently includes Ginger Tabby plus unlockable Tuxedo, Calico, Black Cat and Siamese cats, and Sword & Shield, Ranger and Mage classes. Ranger unlocks after three jar fragments and Mage after six. This is an initial progression slice, not the full target roster of around 20 classes. Equipment, missions, bosses, the full lives/difficulty system, all 20 planned classes, cloud saves and online play are not implemented. The current implementation uses browser Canvas and has no external runtime dependencies. Existing player profiles are retained; positions from the old endless world are safely reset to the atlas starting area on first entry. We can decide whether to move to Phaser or keep the lightweight custom renderer as the game grows.
+
+## The fixed world atlas
+
+Catico now uses a fixed, authored cylindrical world rather than endless procedural terrain. The atlas is 8,192 × 4,096 world units, divided into 16 × 8 sectors. Travelling east or west wraps around the world; the north and south edges are polar regions. Continents, mountains, forests, deserts and rivers are authored in `world-map.js`.
+
+A compact minimap in the lower-right shows the whole world, explored sectors, the starting location and party positions. Beside it, the game reports exact tile coordinates (`X000–X127, Y000–Y063`) and sector coordinates (`Q00-00–Q15-07`). Press **F4** to toggle the sector grid and labels in the playfield. See [WORLD_MAP.md](WORLD_MAP.md) for the coordinate system and instructions for requesting terrain edits.
+
+Nearby sectors are loaded around the party/camera and distant sectors are unloaded. They are rebuilt from the fixed atlas data when revisited, so terrain remains consistent. Existing player unlocks and profiles are retained when migrating; old endless-world positions are reset to the atlas starting area.
 
 ## The story we're building towards
 
@@ -63,7 +71,7 @@ The target is 60 FPS on desktop and Steam Deck, measured on the actual hardware.
 - [GAME_DESIGN.md](GAME_DESIGN.md) — agreed game vision and design decisions.
 - [PROJECT_STATUS.md](PROJECT_STATUS.md) — implemented features, next steps and known limitations.
 - [CHANGELOG.md](CHANGELOG.md) — development history.
-- [ASSET_CREDITS.md](ASSET_CREDITS.md) — third-party asset sources and licences.
+- [ASSET_CREDITS.md](ASSET_CREDITS.md) — third-party asset sources and licences.\n- [WORLD_MAP.md](WORLD_MAP.md) — atlas dimensions, coordinates, sectors and world-editing guide.
 
 ## Development principles
 

@@ -1,5 +1,17 @@
 # Catico — Changelog
 
+## v0.9.0 – Fixed atlas world and map interface
+
+- Replaced endless seeded chunk terrain with a fixed 8,192 × 4,096 cylindrical world represented by an authored equirectangular atlas.
+- Added east/west wrap-around movement and camera framing, with north/south polar boundaries.
+- Added authored continent, mountain, desert, forest and river geography plus latitude-based ice, tundra, temperate and warm climate bands.
+- Split the world into 16 × 8 sectors of 8 × 8 terrain tiles; sectors are loaded around the camera and unloaded when distant, then reconstructed from the fixed atlas data.
+- Replaced random chunk encounters with fixed-coordinate fragments, rescued cats and enemy encounters.
+- Added a lower-right whole-world minimap with explored-sector fog, start marker, party markers, live tile coordinates and sector IDs.
+- Added F4 sector grid/label overlay for precise collaborative world editing.
+- Preserved existing player profiles and unlocks; legacy endless-world positions reset to the atlas start. The new world uses a distinct save identity.
+- Validation: JavaScript and atlas-data syntax parsing passed. Source-level coordinate checks confirmed both polar land caps, the starting meadow and all 15 authored encounters on walkable terrain. Real browser/device/controller testing remains outstanding.
+
 ## v0.8.0 – Safe spawning and HUD polish
 
 - Added collision-aware spawn selection near the active party, checking nearby terrain, enemies and other players before placing a joining/returning cat.

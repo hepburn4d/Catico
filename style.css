@@ -118,3 +118,11 @@ h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.05;margin:10px 0 14px}
 @media(pointer:coarse){
   .topbar{bottom:218px}
 }
+
+/* v0.9.0 atlas map HUD */
+.build-version{z-index:12}
+@media(pointer:fine){.build-version{right:auto;left:50%;}}
+
+/* Keep the technical controls clear of the atlas minimap. */
+@media(pointer:fine){.topbar{bottom:160px}}
+@media(pointer:coarse){.topbar{bottom:218px}}

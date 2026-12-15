@@ -265,11 +265,17 @@ For up to three players, a host-and-guests topology (each guest connects to the 
 
 ## 14. World and exploration
 
-The first world entry should be a **random starting location**, rather than always beginning in a fixed village or dungeon. The opening story sequence can establish the premise, then the party enters a suitable generated/selected starting area.
+The game world is a **fixed, authored cylindrical atlas**, not an endless procedural landscape. It is 8,192 × 4,096 world units, represented as 128 × 64 tiles at 64 world units per tile. Sixteen sectors span east-west and eight sectors span north-south; each sector is 8 × 8 tiles (512 × 512 world units).
 
-Build the world as connected regions, not one enormous hand-authored map at first. For the current playable foundation, generate an effectively endless landscape in deterministic chunks around the party. Initial chunks use grass, simple obstacles and enemy spawn points; later regions can add paths, trees, rocks, water, landmarks, villages, forests, caves, dungeons, ruins and corrupted habitats. Chunk generation should be reproducible from a world seed and chunk coordinates so revisiting an area does not create a different layout.
+Longitude wraps continuously: travelling east or west eventually returns to the same location. Latitude is bounded by the north and south polar edges. Player movement, enemy pursuit, camera framing and collision account for the horizontal seam. The world is represented as an equirectangular map for simple 2D rendering, rather than a physically accurate 3D globe.
 
-Random starting placement must be fair: spawn players together in a safe, navigable area, away from enemies, hazards and blocked terrain.
+Permanent geography is authored in `world-map.js` as normalised continent, mountain, desert, forest and river shapes. Latitude establishes broad climate bands: polar ice, tundra, temperate regions and warmer central latitudes. The first atlas is a foundation and will need visual/geographical refinement.
+
+The atlas is divided into streamable sectors. Nearby sectors are loaded from fixed map data; distant sectors are removed from the active sector cache and reconstructed from the same authored data when revisited. Geography is stable regardless of load/unload cycles. Content encounters (enemy spawns, jar fragments and rescued cats) use authored coordinates and stable IDs rather than random chunk placement.
+
+The lower-right minimap shows the whole atlas, explored sectors, the starting-area marker and active party positions. A live coordinate readout reports tile coordinates (X000–X127, Y000–Y063) and sector coordinates (Q00-00–Q15-07). F4 toggles sector boundaries and labels in the playfield to help with collaborative map editing.
+
+The atlas starting area is currently a safe meadow near the map centre. Existing player profiles and unlocks are preserved when migrating from the old endless world, but old procedural-world coordinates are not reused. Future work includes more detailed hand-authored geography, proper river/coast connections, region-specific terrain art, villages, dungeons, landmarks and campaign placement.
 
 ## 15. Core gameplay loop
 

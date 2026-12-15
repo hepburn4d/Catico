@@ -4,7 +4,7 @@ _Last updated: 2026-12-15_
 
 ## Current phase: First playable game foundation
 
-The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The fixed test arena has been replaced with an endless, chunk-generated landscape. Build v0.8.0 adds collision-aware party spawning and a cleaner HUD. Build v0.7.0 added visible Ranger/Mage projectiles and join-order player corners with three non-overlapping keyboard layouts. Build v0.6.2 replaced the abrupt co-op tether with a smooth slowdown curve. Build v0.6.1 added late-join guidance. Build v0.6.0 added the first exploration/reward loop: jar fragments, rescued cats, personal cat/class unlocks and distinct corrupted animals.
+The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The former endless, chunk-generated landscape has now been replaced by a fixed, authored cylindrical atlas. Build v0.9.0 replaces endless procedural terrain with a fixed cylindrical atlas, sector streaming, a whole-world minimap and live map coordinates. Build v0.8.0 added collision-aware party spawning and a cleaner HUD. Build v0.7.0 added visible Ranger/Mage projectiles and join-order player corners with three non-overlapping keyboard layouts. Build v0.6.2 replaced the abrupt co-op tether with a smooth slowdown curve. Build v0.6.1 added late-join guidance. Build v0.6.0 added the first exploration/reward loop: jar fragments, rescued cats, personal cat/class unlocks and distinct corrupted animals.
 
 ## Agreed direction
 
@@ -42,7 +42,7 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [x] Set 60 FPS as the target, full-viewport responsive presentation and configurable graphics preferences.
 - [ ] Confirm GitHub Pages deployment settings and verify the public page.
 - [x] Move the playable Catico experience to the repository root and remove the separate prototype area.
-- [x] Implement an endless chunk-generated placeholder world, eight-direction keyboard/gamepad movement and obstacle collision.
+- [x] Implement a fixed cylindrical atlas, eight-direction movement, polar boundaries, east/west wrap-around and streamed sectors.
 - [x] Implement controller press-to-join, independent gamepad assignment and diagnostics.
 - [x] Show late-join instructions for the next available player, including controller and keyboard joining.
 - [x] Add solo-follow and early co-op centroid/zoom/tether camera behaviour for up to three players.
@@ -154,8 +154,21 @@ After that, continue the exploration/rescue loop, test touch controls on a phone
 - Validation: JavaScript syntax and simulated save/load tests for fragments, rescued cat unlocks and persistent world state passed. Physical browser/controller/mobile testing remains outstanding.
 
 
-## Latest update: Safe party spawning and HUD layout (v0.8.0)
+## Previous update: Safe party spawning and HUD layout (v0.8.0)
 
 Joining and returning players are now placed near the active party using a search for a safe position. The search loads nearby generated chunks and avoids obstacles, enemies and other active players. This prevents players from landing inside terrain or directly on top of a teammate. When the first player drops in, the camera snaps to that player's spawn position instead of panning from a stale camera origin. The drop animation ends at the player's actual screen position.
 
 The directional triangle has been removed from the placeholder cats. The top-left Catico wordmark is hidden; FPS, save status, diagnostics and fullscreen controls have moved to the bottom-right. The build label is centred along the bottom edge with a higher display layer so it remains visible above the lower screen shading.
+
+
+## Latest update: Fixed world atlas and sector streaming (v0.9.0)
+
+The endless seeded landscape was replaced with a fixed 8,192 × 4,096 cylindrical world in v0.9.0. Longitude wraps east/west; latitude is bounded by the polar edges. The authored atlas in `world-map.js` defines continent outlines, mountain regions, deserts, forests and river paths. The first pass uses climate bands to create polar ice, tundra, temperate land and warmer central regions.
+
+The world is divided into 16 × 8 sectors. Each sector contains 8 × 8 terrain tiles and is reconstructed from fixed map data when needed. Sectors outside the active party/camera radius are unloaded from the active sector cache. Authored fragments, rescued cats and enemy encounters are tied to fixed world coordinates.
+
+A compact whole-world minimap is displayed in the lower-right, with fog over unexplored sectors, a starting-area marker, party markers and a live tile coordinate plus sector ID. Press F4 to toggle sector grid labels in the playfield. Tile coordinates are X000–X127 and Y000–Y063; sectors are Q00-00 through Q15-07.
+
+Existing player unlock/profile data is retained. Legacy endless-world positions are not reused when first entering the fixed atlas; players start at the atlas starting area instead. The new world has a distinct save identity. Before the primary world-save slot is replaced, the old procedural world record is copied to the localStorage backup key `catico.world.legacy.v1`.
+
+Validation for this milestone: JavaScript and atlas-data syntax parsing passed. Source-level geometry checks confirmed the starting meadow, both polar land caps and all 15 authored encounters on walkable terrain. Real browser, wrap-around, map readability, mobile HUD and controller testing remain outstanding.
