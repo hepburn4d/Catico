@@ -454,3 +454,12 @@ The first implementation uses a smoothstep slowdown based on the player's distan
 When a player joins or returns from their personal menu, place them near the active party but not directly on another cat. Search the locally generated terrain for a spawn point clear of solid obstacles and nearby enemies, and maintain a small minimum gap from all active players. A returning solo player may use their saved position if it is still clear. When the first active player drops into the world, snap the camera to that spawn position rather than animating the camera across a long distance. The drop-in visual should finish exactly where the player entity is placed.
 
 During gameplay, keep the upper-left wordmark hidden and move technical status/actions such as FPS and save state to the lower-right. Keep the current build identifier centred along the bottom edge above any lower-screen shading. Avoid a directional arrow/triangle over the cat placeholder; the character artwork itself should communicate facing once proper sprites are introduced.
+
+
+## 24. Seeded environmental detail and motion
+
+The fixed atlas uses a persistent per-world seed for repeatable natural decoration. Grassland and meadow tiles derive their grass-tuft positions, sizes, sway phases and occasional wildflowers from the world seed plus tile coordinates. Sectors can therefore unload and rebuild without changing the placement of their details. The seed is stored in the world save; older saves receive a seed on first load and retain it on the next save.
+
+Field details use a subtle travelling breeze rather than moving in unison. Ocean and river tiles receive looping animated highlights to suggest water movement. These effects are decorative only: they do not change terrain classification, collision, encounters, navigation or save progression. The first implementation is drawn procedurally with the existing Canvas renderer and adds no external assets or dependencies.
+
+Future seeded decoration can extend to trees, rocks, reeds, shoreline plants and region-specific landmarks. Static placement should remain deterministic, while animation remains a lightweight presentation effect. Performance and reduced-motion options should be considered as the visual layer grows.
