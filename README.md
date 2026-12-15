@@ -2,22 +2,22 @@
 
 **Catico** is a family-made browser game about cats saving the world. The long-term vision is a colourful three-quarter top-down pixel-art action RPG for solo play and local co-op with up to three players.
 
-The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.5.0**; its version is also shown at the bottom of the game screen:
+The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.6.0**; its version is also shown at the bottom of the game screen:
 
 **https://hepburn4d.github.io/Catico/**
 
 ## Play
 
-Join with a controller or keyboard. Each player gets a separate menu in their own screen corner. Select the starter Ginger Tabby (Sword & Shield), then choose **Drop into the world**.
+Join with a controller or keyboard. Each player gets a separate menu in their own screen corner. Choose from the cats and classes you've unlocked, then choose **Drop into the world**. Walk over golden jar shards to collect them and approach stranded cats to rescue them.
 
 - **Player 1 movement:** WASD or arrow keys.
 - **Player 1 ability:** Space.
-- **Keyboard Player 1 menu:** Escape opens/closes Player 1's own menu. Use WASD/arrows to move the menu focus and Space or Enter to confirm.
+- **Keyboard Player 1 menu:** Escape opens/closes Player 1's own menu. Use W/S or arrows to move between cat, class and drop-in choices; Space or Enter confirms.
 - **Join keyboard Player 2:** choose the join button or press **2** at any time.
 - **Player 2 movement:** IJKL.
 - **Player 2 ability:** U.
-- **Keyboard Player 2 menu:** Backspace opens/closes Player 2's own menu. Use I/K to move the menu focus and U to confirm.
-- **Controller:** press any button on an unassigned controller to open that player's corner menu. Use the D-pad and primary button (standard Gamepad button 0) to select the cat and drop into the world. The controller's Menu/Start button (standard Gamepad button 9) opens or closes only that player's menu.
+- **Keyboard Player 2 menu:** Backspace opens/closes Player 2's own menu. Use I/K to move between cat, class and drop-in choices; U confirms.
+- **Controller:** press any button on an unassigned controller to open that player's corner menu. Use the D-pad and primary button (standard Gamepad button 0) to cycle cats/classes and drop into the world. The controller's Menu/Start button (standard Gamepad button 9) opens or closes only that player's menu.
 - **Diagnostics:** F3 opens the controller panel.
 - **Fullscreen:** use the Fullscreen button.
 
@@ -35,9 +35,9 @@ The root page is the live Catico game. This first playable build is intentionall
 - There is no fixed arena edge: keep walking and the camera follows into newly generated areas.
 - The opening area is kept clear so players can get moving before meeting enemies.
 
-The current build includes a starter character menu, independent per-player corner menus and hearts HUDs, two-player keyboard controls, Gamepad API input, optional touchscreen movement and ability controls, local world/player saves, obstacle collision, an endless procedurally generated placeholder world, a solo-follow camera, early co-op camera zoom and separation behaviour, enemies that chase active players or wander slowly when nobody is nearby, automatic close-range attacks and a cooldown area ability. The build number is shown at the bottom of the screen.
+The current build includes individual player menus with cat/class selection, a persistent exploration loop with collectible jar fragments and rescued cats, three combat classes, four playable cat types including the starter, three corrupted animal enemy variants, independent player profiles and world saves, keyboard/controller/touchscreen controls, and the existing local co-op camera and combat foundation. The build number is shown at the bottom of the screen.
 
-This is an early playable foundation, not the full RPG yet. The world seed, discovered chunks and defeated enemy spawns now persist locally, but most world state and story progression are not yet implemented. Player profiles locally retain position, hearts and starter selection; cloud sync and cross-device progression are not implemented. The character menu currently offers only the starter Ginger Tabby and Sword & Shield; it is not yet a full roster or class-selection system. Equipment, missions, bosses, the full lives/difficulty system and online play are not implemented. The current implementation uses browser Canvas and has no external runtime dependencies. We can decide whether to move to Phaser or keep the lightweight custom renderer as the game grows.
+This is an early playable foundation, not the full RPG yet. The world seed, discovered chunks and defeated enemy spawns now persist locally, but most world state and story progression are not yet implemented. Player profiles locally retain position, hearts and starter selection; cloud sync and cross-device progression are not implemented. The prototype roster currently includes Ginger Tabby plus unlockable Tuxedo, Calico, Black Cat and Siamese cats, and Sword & Shield, Ranger and Mage classes. Ranger unlocks after three jar fragments and Mage after six. This is an initial progression slice, not the full target roster of around 20 classes. Equipment, missions, bosses, the full lives/difficulty system, all 20 planned classes, cloud saves and online play are not implemented. The current implementation uses browser Canvas and has no external runtime dependencies. We can decide whether to move to Phaser or keep the lightweight custom renderer as the game grows.
 
 ## The story we're building towards
 
@@ -97,3 +97,15 @@ Saves are local to the browser/device. They are not cloud-synchronised or shared
 ### Touchscreen controls
 
 On a phone or tablet with a touchscreen, choose **Join on this touchscreen**. Use the virtual joystick at the lower left to move, **Paw Power** at the lower right to use the ability, and **Menu** above it to pick up or return your cat. Landscape orientation is recommended. Keyboard and controller controls remain available.
+
+
+## v0.6.0 — Rescue and discovery progression
+
+- Explore deterministic chunks to find golden jar fragments and stranded cats. Walking close automatically collects/rescues them.
+- Fragment collection and rescued-cat records are saved in the shared local world save. A fragment/cat already collected in that world does not respawn after a reload.
+- Rescued cats unlock playable cat types in each active local player's own profile: Tuxedo, Calico, Black Cat and Siamese join Ginger Tabby.
+- Three jar fragments unlock Ranger; six unlock Mage. Class unlocks are recorded per player profile and shared with active local party members who take part in the find.
+- The menu now cycles through each player's unlocked cats and classes. Cat choice changes the placeholder cat colour; class choice changes attack range, cadence, damage and Paw Power behaviour.
+- Added possessed rabbit, fox and boar enemies with different speed, size and health, plus distinct placeholder silhouettes.
+
+All artwork remains original placeholder geometry. Rescue and fragment spawn rates, unlock thresholds and class balance are first-pass tuning values.
