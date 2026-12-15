@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.18.0";
+  const BUILD_VERSION = "0.19.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -79,18 +79,17 @@
     {id:"ranger",name:"Ranger",unlockAt:3,range:180,interval:.92,damage:1,projectile:"arrow",projectileSpeed:500,abilityRadius:205,abilityDamage:1,cooldown:2.8},
     {id:"mage",name:"Mage",unlockAt:6,range:150,interval:1.05,damage:2,projectile:"orb",projectileSpeed:360,abilityRadius:175,abilityDamage:2,cooldown:3.8}
   ];
-  const discoveredChunks = new Set(loadedWorldSave?.worldType==="catico-atlas-v3"&&Array.isArray(loadedWorldSave?.discoveredChunks)?loadedWorldSave.discoveredChunks:[]);
+  // Exploration fog is disabled for now; the complete atlas is always visible.
   let saveTimer = 0;
   let saveToastShown = false;
   const touchInput = {x:0,y:0,ability:false,pointerId:null};
   const chunks = new Map();
-  let minimapFogDirty=true;
   const obstacles = [];
   const enemies = [];
   const pickups = [];
   const projectiles = [];
   const projectileImpacts = [];
-  const MAX_PLAYERS = 3;
+  const MAX_PLAYERS = 4;
   const keys = new Set();
   let running = false;
   let godMode = false;
@@ -112,7 +111,7 @@
 
   const players = [];
   const camera = {x:WORLD_START.x,y:WORLD_START.y,zoom:1};
-  const playerColours = ["#f38bb5","#f4c96b","#8fd7d0"];
+  const playerColours = ["#f38bb5","#f4c96b","#8fd7d0","#b69ae8"];
   const catSoldierSprite = new Image();
   catSoldierSprite.src = "assets/cat-soldier.svg?v=0.16.0";
 
@@ -213,7 +212,6 @@
     const key=canonicalX+","+cy;if(chunks.has(key))return;
     const left=canonicalX*CHUNK_SIZE,top=cy*CHUNK_SIZE;
     const chunk={terrain:[],obstacles:[],enemies:[],pickups:[]};
-    if(!discoveredChunks.has(key)){discoveredChunks.add(key);minimapFogDirty=true;}
     for(let ty=0;ty<SECTOR_TILES;ty++)for(let tx=0;tx<SECTOR_TILES;tx++){
       const tileX=canonicalX*SECTOR_TILES+tx,tileY=cy*SECTOR_TILES+ty;
       const type=worldTerrainAt(tileX,tileY),x=left+tx*TILE_SIZE,y=top+ty*TILE_SIZE;
@@ -284,7 +282,7 @@
     showToast(player.label+" chose "+next.name);
   }
   function makePlayer(source, gamepadIndex=null, joined=false){
-    const index=[0,1,2].find(slot=>!players.some(p=>p.slot===slot));
+    const index=[0,1,2,3].find(slot=>!players.some(p=>p.slot===slot));
     if(index===undefined)return null;
     const savedProfile=loadedProfiles?.players?.[index]||null;
     const p={id:nextPlayerId++,slot:index,label:"Player "+(index+1),x:isFixedWorldSave&&Number.isFinite(savedProfile?.x)?wrapX(savedProfile.x*(isLegacyAtlasSave?20:isExpandedAtlasSave?10:1)):WORLD_START.x,y:isFixedWorldSave&&Number.isFinite(savedProfile?.y)?clamp(savedProfile.y*(isLegacyAtlasSave?20:isExpandedAtlasSave?10:1),24,WORLD_HEIGHT-24):WORLD_START.y,
@@ -397,7 +395,7 @@
   }
   function createPlayerMenu(player){
     const panel=document.createElement("section");
-    panel.className="player-menu corner-"+Math.min(player.slot,2);
+    panel.className="player-menu corner-"+player.slot;
     panel.addEventListener("pointerdown",()=>resetPlayerMenuIdle(player));
     panel.dataset.playerId=String(player.id);
     const title=document.createElement("h2");title.textContent=player.label+" · Choose your cat";
@@ -427,7 +425,7 @@
       if(!p.menuOpen)continue;
       let panel=Array.from(playerMenusEl.children).find(n=>Number(n.dataset.playerId)===p.id);
       if(!panel)panel=createPlayerMenu(p);
-      panel.className="player-menu corner-"+Math.min(p.slot,2)+(p.menuFaded?" idle-faded":"");
+      panel.className="player-menu corner-"+p.slot+(p.menuFaded?" idle-faded":"");
       panel._title.textContent=p.label+" · Your adventurer";
       panel._hearts.textContent="Hearts: "+ "♥ ".repeat(p.hp)+"♡ ".repeat(Math.max(0,p.maxHp-p.hp));
       const cat=getCatType(p.selectedCatId),klass=getClassType(p.selectedClassId);
@@ -485,7 +483,7 @@
     if(!others.length){camera.x=player.x;camera.y=player.y;camera.zoom=1;}
     player.menuIdleTimer=0;player.menuFaded=false;
     const w=canvas.clientWidth,h=canvas.clientHeight;
-    player.dropFrom={x:player.slot===1?w-28:28,y:player.slot===2?h-90:88};
+    player.dropFrom={x:player.slot===1||player.slot===3?w-28:28,y:player.slot>=2?h-90:88};
     player.dropTimer=.7;
     renderPlayerMenus();
     saveGame();showToast(player.label+" dropped into the adventure!");
@@ -527,13 +525,13 @@
     return player;
   }
   function joinNextKeyboardPlayer(){
-    const source=["keyboard1","keyboard2","keyboard3"].find(layout=>!players.some(p=>p.source===layout));
-    if(!source){showToast("All three keyboard layouts are in use");return null;}
+    const source=["keyboard1","keyboard2","keyboard3","keyboard4"].find(layout=>!players.some(p=>p.source===layout));
+    if(!source){showToast("All four keyboard layouts are in use");return null;}
     return joinKeyboardPlayer(source);
   }
   function saveGame(){
     try{
-      const world={version:7,worldType:"catico-atlas-v3",worldId,seed:worldSeed,width:WORLD_WIDTH,height:WORLD_HEIGHT,wrapsEastWest:true,defeatedEnemies:Array.from(defeatedEnemyIds),collectedFragments:Array.from(collectedFragmentIds),rescuedCats:Array.from(rescuedCats,([id,catId])=>({id,catId})),fragments:jarFragments,discoveredChunks:Array.from(discoveredChunks),savedAt:Date.now()};
+      const world={version:8,worldType:"catico-atlas-v3",worldId,seed:worldSeed,width:WORLD_WIDTH,height:WORLD_HEIGHT,wrapsEastWest:true,defeatedEnemies:Array.from(defeatedEnemyIds),collectedFragments:Array.from(collectedFragmentIds),rescuedCats:Array.from(rescuedCats,([id,catId])=>({id,catId})),fragments:jarFragments,savedAt:Date.now()};
       const profilePlayers={...(loadedProfiles?.players||{})};
       for(const p of players){
         profilePlayers[p.slot]={x:p.x,y:p.y,hp:p.hp,maxHp:p.maxHp,characterSelected:p.characterSelected,
@@ -713,6 +711,11 @@
       const y=(keys.has("KeyV")?1:0)-(keys.has("KeyT")?1:0);
       return {x,y,ability:keys.has("KeyR")};
     }
+    if(p.source==="keyboard4"){
+      const x=(keys.has("Numpad6")?1:0)-(keys.has("Numpad4")?1:0);
+      const y=(keys.has("Numpad2")?1:0)-(keys.has("Numpad8")?1:0);
+      return {x,y,ability:keys.has("Numpad0")};
+    }
     if(p.source==="touch")return {x:touchInput.x,y:touchInput.y,ability:touchInput.ability};
     const gp=gamepadSnapshot.find(g=>g&&g.index===p.gamepadIndex);
     if(!gp)return {x:0,y:0,ability:false};
@@ -818,8 +821,6 @@
   const minimapCanvas=document.createElement("canvas");
   minimapCanvas.width=256;minimapCanvas.height=128;
   const minimapCtx=minimapCanvas.getContext("2d");
-  const minimapFogCanvas=document.createElement("canvas");minimapFogCanvas.width=256;minimapFogCanvas.height=128;
-  const minimapFogCtx=minimapFogCanvas.getContext("2d");
   const TERRAIN_COLOURS={ocean:"#285b79",river:"#4e9db4",ice:"#e5f2ee",tundra:"#a9c2b5",snow:"#d8e2d0",mountain:"#747a78",desert:"#d7b66e",forest:"#39734d",grass:"#86bd69",meadow:"#a3c878"};
   function buildMinimap(){
     for(let ty=0;ty<minimapCanvas.height;ty++)for(let tx=0;tx<minimapCanvas.width;tx++){
@@ -828,15 +829,6 @@
       minimapCtx.fillStyle=TERRAIN_COLOURS[worldTerrainAt(tileX,tileY)]||"#86bd69";
       minimapCtx.fillRect(tx,ty,1,1);
     }
-  }
-  function buildMinimapFog(){
-    minimapFogCtx.fillStyle="#10231fbb";minimapFogCtx.fillRect(0,0,minimapFogCanvas.width,minimapFogCanvas.height);
-    minimapFogCtx.globalCompositeOperation="destination-out";minimapFogCtx.fillStyle="#000";
-    for(const key of discoveredChunks){
-      const parts=key.split(",");const sx=Number(parts[0]),sy=Number(parts[1]);
-      minimapFogCtx.fillRect(sx*minimapFogCanvas.width/WORLD_SECTORS_X,sy*minimapFogCanvas.height/WORLD_SECTORS_Y,minimapFogCanvas.width/WORLD_SECTORS_X+.5,minimapFogCanvas.height/WORLD_SECTORS_Y+.5);
-    }
-    minimapFogCtx.globalCompositeOperation="source-over";minimapFogDirty=false;
   }
   buildMinimap();
   function makeGroundTexture(isMeadow,variant){
@@ -892,21 +884,23 @@
     }
     ctx.restore();
   }
-  function drawWorldAssets(time){
+  function drawWorldAssets(time,left=-Infinity,right=Infinity,top=-Infinity,bottom=Infinity){
     for(const chunk of chunks.values()){
       const offset=Math.round((camera.x-(chunk.terrain[0]?.x||0))/WORLD_WIDTH)*WORLD_WIDTH;
       for(const tile of chunk.terrain){
         if(!tile.assets?.length)continue;
         const x=tile.x+offset;
+        if(x+TILE_SIZE<left||x>right||tile.y+TILE_SIZE<top||tile.y>bottom)continue;
         for(const asset of tile.assets){
           const ax=x+asset.x,ay=tile.y+asset.y,s=asset.size;
           if(asset.type==="tree"){
-            ctx.fillStyle="#604a35";ctx.fillRect(ax-4*s,ay+3*s,8*s,15*s);
+            // Taller canopy and trunk make woodland silhouettes stand out at a glance.
+            ctx.fillStyle="#604a35";ctx.fillRect(ax-4*s,ay-2*s,8*s,31*s);
             const greens=asset.variant%2?["#376b43","#47864c","#285a3b"]:["#356f46","#4b8b4f","#2e6040"];
-            ctx.fillStyle=greens[0];ctx.beginPath();ctx.arc(ax,ay-5*s,17*s,0,TAU);ctx.fill();
-            ctx.fillStyle=greens[1];ctx.beginPath();ctx.arc(ax-8*s,ay-10*s,10*s,0,TAU);ctx.fill();
-            ctx.fillStyle=greens[2];ctx.beginPath();ctx.arc(ax+8*s,ay-8*s,9*s,0,TAU);ctx.fill();
-            ctx.fillStyle="#77a95a";ctx.fillRect(ax-3*s,ay-14*s,5*s,4*s);
+            ctx.fillStyle=greens[0];ctx.beginPath();ctx.arc(ax,ay-31*s,23*s,0,TAU);ctx.fill();
+            ctx.fillStyle=greens[1];ctx.beginPath();ctx.arc(ax-11*s,ay-40*s,14*s,0,TAU);ctx.fill();
+            ctx.fillStyle=greens[2];ctx.beginPath();ctx.arc(ax+12*s,ay-37*s,13*s,0,TAU);ctx.fill();
+            ctx.fillStyle="#77a95a";ctx.fillRect(ax-4*s,ay-47*s,7*s,5*s);
           }else if(asset.type==="bush"){
             ctx.fillStyle=asset.variant%2?"#477c48":"#3b7147";ctx.beginPath();ctx.arc(ax-5*s,ay,8*s,0,TAU);ctx.arc(ax+4*s,ay-2*s,9*s,0,TAU);ctx.arc(ax+10*s,ay+2*s,6*s,0,TAU);ctx.fill();
             ctx.fillStyle="#78a85a";ctx.fillRect(ax-4*s,ay-6*s,4*s,3*s);
@@ -921,11 +915,12 @@
       }
     }
   }
-  function drawWorldTerrain(time=0){
+  function drawWorldTerrain(time=0,left=-Infinity,right=Infinity,top=-Infinity,bottom=Infinity){
     for(const chunk of chunks.values()){
       const offset=Math.round((camera.x-(chunk.terrain[0]?.x||0))/WORLD_WIDTH)*WORLD_WIDTH;
       for(const tile of chunk.terrain){
         const x=tile.x+offset,y=tile.y;
+        if(x+TILE_SIZE<left||x>right||y+TILE_SIZE<top||y>bottom)continue;
         const base=TERRAIN_COLOURS[tile.type]||"#86bd69";
         ctx.fillStyle=blendHex(base,tile.region.tint,.13);
         ctx.fillRect(x,y,TILE_SIZE+1,TILE_SIZE+1);
@@ -952,12 +947,9 @@
     const anchor=active.length?active[0].x:camera.x;
     const centreX=active.length?wrapX(anchor+active.reduce((s,p)=>s+shortestWorldDx(p.x,anchor),0)/active.length):camera.x;
     const centreY=active.length?active.reduce((s,p)=>s+p.y,0)/active.length:camera.y;
-    const x=w-158,y=h-(matchMedia("(pointer: coarse)").matches?210:92),mw=144,mh=72;
+    const mw=144,mh=72,x=Math.round((w-mw)/2),y=12;
     ctx.save();ctx.fillStyle="#10231feF";ctx.fillRect(x-5,y-20,mw+10,mh+30);
     ctx.drawImage(minimapCanvas,x,y,mw,mh);
-    // Cached low-resolution fog avoids work over tens of thousands of sectors every frame.
-    if(minimapFogDirty)buildMinimapFog();
-    ctx.drawImage(minimapFogCanvas,x,y,mw,mh);
     ctx.strokeStyle="#dce8d0";ctx.lineWidth=1;ctx.strokeRect(x,y,mw,mh);
     // Starting camp marker.
     ctx.fillStyle="#ffe28b";ctx.fillRect(x+WORLD_START.x/WORLD_WIDTH*mw-2,y+WORLD_START.y/WORLD_HEIGHT*mh-2,4,4);
@@ -976,8 +968,8 @@
     ctx.clearRect(0,0,w,h);ctx.fillStyle="#285b79";ctx.fillRect(0,0,w,h);
     const zoom=camera.zoom;ctx.save();ctx.translate(w/2,h/2);ctx.scale(zoom,zoom);ctx.translate(-camera.x,-camera.y);
     const left=camera.x-w/(2*zoom)-TILE_SIZE,right=camera.x+w/(2*zoom)+TILE_SIZE,top=Math.max(0,camera.y-h/(2*zoom)-TILE_SIZE),bottom=Math.min(WORLD_HEIGHT,camera.y+h/(2*zoom)+TILE_SIZE);
-    drawWorldTerrain(time);
-    drawWorldAssets(time);
+    drawWorldTerrain(time,left,right,top,bottom);
+    drawWorldAssets(time,left,right,top,bottom);
     drawCoordinateGrid(left,right,top,bottom);
     for(const o of obstacles){
       if(o.terrain==="water")continue;
@@ -1057,8 +1049,8 @@
     }
     const active=activePlayers();ctx.font="bold 12px system-ui";ctx.textAlign="left";
     active.forEach(p=>{
-      const x=p.slot===1?w-158:12;
-      const y=p.slot===2?h-58:66;
+      const x=p.slot===1||p.slot===3?w-158:12;
+      const y=p.slot===2||p.slot===3?h-58:94;
       ctx.fillStyle="#142622dd";ctx.fillRect(x,y,146,40);
       ctx.fillStyle=p.colour;ctx.fillRect(x+8,y+9,8,22);
       ctx.fillStyle="#fff0d9";ctx.fillText(p.label,x+23,y+16);
@@ -1153,7 +1145,7 @@
     if(!running)return;
     const dt=Math.min((time-lastTime)/1000||0,.04);lastTime=time;
     pollGamepads();
-    const viewRadius=Math.max(canvas.clientWidth,canvas.clientHeight)/(2*camera.zoom)+CHUNK_SIZE*1.5;
+    const viewRadius=Math.max(canvas.clientWidth,canvas.clientHeight)/(2*camera.zoom)+CHUNK_SIZE*.55;
     ensureChunksAround(camera.x,camera.y,viewRadius);
     refreshActiveChunks(camera.x,camera.y,viewRadius);
     updatePlayerMenuIdle(dt);updatePlayers(dt);updateCamera(dt);draw(time);
@@ -1217,9 +1209,10 @@
     if(e.code==="Escape"&&!e.repeat)togglePlayerMenu(findPlayer("keyboard1"));
     if(e.code==="Backspace"&&!e.repeat)togglePlayerMenu(findPlayer("keyboard2"));
     if(e.code==="KeyY"&&!e.repeat)togglePlayerMenu(findPlayer("keyboard3"));
-    if((e.code==="Digit2"||e.code==="Digit3")&&!e.repeat)joinNextKeyboardPlayer();
-    const p1=findPlayer("keyboard1"),p2=findPlayer("keyboard2"),p3=findPlayer("keyboard3");
-    const menuKeys=[["keyboard1",["ArrowUp","ArrowDown","KeyW","KeyS","Space","Escape","Enter"]],["keyboard2",["KeyI","KeyK","KeyU","Backspace"]],["keyboard3",["KeyT","KeyV","KeyR","KeyY"]]];
+    if(e.code==="NumpadDecimal"&&!e.repeat)togglePlayerMenu(findPlayer("keyboard4"));
+    if((e.code==="Digit2"||e.code==="Digit3"||e.code==="Digit4")&&!e.repeat)joinNextKeyboardPlayer();
+    const p1=findPlayer("keyboard1"),p2=findPlayer("keyboard2"),p3=findPlayer("keyboard3"),p4=findPlayer("keyboard4");
+    const menuKeys=[["keyboard1",["ArrowUp","ArrowDown","KeyW","KeyS","Space","Escape","Enter"]],["keyboard2",["KeyI","KeyK","KeyU","Backspace"]],["keyboard3",["KeyT","KeyV","KeyR","KeyY"]],["keyboard4",["Numpad8","Numpad2","Numpad0","NumpadDecimal"]]];
     for(const [source,codes] of menuKeys){const player=findPlayer(source);if(player?.menuOpen&&codes.includes(e.code)){if(wakeFadedMenu(player))return;resetPlayerMenuIdle(player);}}
     if(p1?.menuOpen&&!wasDown){
       if(e.code==="ArrowUp"||e.code==="KeyW")moveMenuFocus(p1,-1);
@@ -1235,6 +1228,11 @@
       if(e.code==="KeyT")moveMenuFocus(p3,-1);
       if(e.code==="KeyV")moveMenuFocus(p3,1);
       if(e.code==="KeyR")activateMenuFocus(p3);
+    }
+    if(p4?.menuOpen&&!wasDown){
+      if(e.code==="Numpad8")moveMenuFocus(p4,-1);
+      if(e.code==="Numpad2")moveMenuFocus(p4,1);
+      if(e.code==="Numpad0")activateMenuFocus(p4);
     }
   },true);
   window.addEventListener("keyup",e=>keys.delete(e.code),true);
