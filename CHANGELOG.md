@@ -1,10 +1,17 @@
-# Changelog
+# Catico — Changelog
 
 All notable project changes are recorded here.
 
-## 2026-12-15 – First mechanics sandbox
+## 2026-12-15 – Catico becomes the main game
 
-- Added a separate `prototype/` browser sandbox while preserving the Coming Soon landing page.
+- Named the game **Catico**.
+- Moved the playable game from the separate `prototype/` folder to the repository root so the main GitHub Pages URL opens the game directly.
+- Removed the separate prototype area and replaced the Coming Soon landing page with the game join screen.
+- Added root-level `style.css` and `game.js`; updated the README, game design and project status to reflect the new main-game structure.
+
+## 2026-12-15 – First mechanics sandbox (initial implementation)
+
+- Initially added the mechanics sandbox separately before promoting it to the main game.
 - Added placeholder player blocks, obstacle collision, red chasing enemies, automatic close-range attacks and a cooldown ability.
 - Added keyboard and Gamepad API controls, press-to-join controller assignment for up to three players, and a controller diagnostics panel.
 - Added solo-follow and early co-op camera framing, zoom and separation tether behaviour.
