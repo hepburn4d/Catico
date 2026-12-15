@@ -1,195 +1,265 @@
-# Game Design – Our First Game
+# Game Design – The Cat Adventure (working title)
 
-_Last updated: 2026-12-14_
+_Last updated: 2026-12-15_
 
 ## 1. High concept
 
-An original top-down, pixel-art fantasy action-adventure RPG for browsers. Players create their own adventurer, explore a connected world, meet characters, complete missions, rescue people, discover secrets and defeat creatures and bosses.
+An original browser-based, top-down pixel-art action RPG about cats saving the world from an ancient evil accidentally released when a cat knocks a mysterious jar from a shelf.
 
-The intended feel is approachable, colourful and adventurous: movement inspired by the clarity and responsiveness of *The Legend of Zelda: A Link Between Worlds*, combined with a more open world to explore.
+Cats are immune to the evil's possession of animals. Players explore, rescue cats, unlock cat types and classes, recover scattered jar fragments, repair the jar and capture the evil. The tone should be adventurous, funny, warm and occasionally chaotic.
 
-The game must be enjoyable solo and support up to three players.
+The game must be fun solo and support up to three players in local co-op. It should run on phones, tablets and PCs, with touch, keyboard and gamepad controls.
 
 ## 2. Design pillars
 
-1. **Explore first:** Make the world inviting to wander through, with fields, rivers, paths, forests, settlements, caves and secrets.
-2. **Play together:** Design encounters and objectives that are fun with one, two or three players.
-3. **Easy to pick up:** A small, consistent set of controls, with context-sensitive interactions.
-4. **Meaningful kindness and heroism:** Missions include helping people and rescuing others, not only fighting.
-5. **Grow through playtesting:** Get a small playable experience into family hands early; expand based on what is fun.
+1. **Cats are the heroes:** Every player character is a cat. Cat types replace conventional fantasy races.
+2. **Together is better:** Co-op proximity creates meaningful bonuses and shared moments.
+3. **Easy controls, lively combat:** Movement plus two main buttons; characters automatically attack when enemies are in range and their attack is ready.
+4. **Rescue and unlock:** Rescuing cats expands the roster; exploration and achievements unlock classes.
+5. **Playful chaos:** Bosses use cat-themed tricks and each character has a generated personality that can produce surprising, readable behaviours.
+6. **A world worth exploring:** Discover regions, jar fragments, secrets, missions and corrupted animals.
+7. **Build and test incrementally:** Keep the game playable throughout development and involve the family in decisions.
 
-## 3. Target platforms
+## 3. Story and campaign
 
-- Mobile browsers (portrait and landscape should be considered; gameplay will prioritise landscape).
-- Tablet browsers.
-- Desktop browsers.
+### Opening
 
-The game should be responsive and performant on ordinary modern devices. GitHub Pages is the intended free hosting and live-testing platform.
+A cat knocks an ancient jar off a shelf. The jar breaks and releases an ancient evil. The evil spreads through the world, possessing animals; cats are mysteriously immune. The jar's fragments are scattered across the world.
 
-## 4. Camera, world and movement
+The cats must explore, rescue other cats, recover the fragments, repair the jar and recapture the escaped evil.
 
-- 2D top-down perspective.
-- Pixel-art visual style.
-- Smooth, responsive movement with clear collision.
-- World built from connected areas/maps rather than attempting one enormous map at the start.
-- Initial terrain targets: grass fields, paths, trees, water/river edges and simple obstacles.
-- Future environments may include villages, woodland, caves, dungeons and varied regions.
-- Water should initially be an environmental boundary or traversal feature; swimming and crossing rules can be designed after the first movement prototype.
+### New Game+
 
-## 5. Character creation
+New Game+ deliberately echoes the original opening: the same cat knocks the jar off the shelf again. This is a recurring story joke and an opportunity for variations that acknowledge the previous adventure.
 
-Character creation is a core part of the experience. Players choose a name/appearance, race and class before entering the world. The first prototype may use a small selection and simple visual variants.
+### Story structure
 
-### Candidate races
+The long-term campaign is built around discovering regions and recovering jar fragments. Each region can introduce corrupted wildlife, rescued cats, local characters, a boss and a fragment. Exact world lore and the identity/nature of the evil remain open for creative development.
 
-These are proposed starting options, to be refined together:
+## 4. Player characters: cat types
 
-- **Cat:** Agile, curious and nimble. A priority race for the first roster.
-- **Human:** Balanced and adaptable.
-- **Elf:** Quick and perceptive, with a natural affinity for magic.
-- **Dwarf:** Resilient and strong.
+Every player character is a cat. Cat types function like RPG races, with visual identity and potentially small passive gameplay differences.
 
-Race bonuses are not yet locked. Avoid making race choice a barrier to playing a preferred character.
+- The default starting character is a ginger tabby.
+- Additional cat types are unlocked by rescuing cats during the adventure.
+- The rescued-cat roster becomes a collection of playable characters.
+- Candidate types include mog, tabby, calico, black cat, tuxedo, Siamese, Maine Coon and others. These are examples, not a final roster.
+- Avoid making one type strictly better; bonuses should be distinct but balanced.
 
-### Candidate classes
+A newly created character also receives a randomly generated personality. The player does not know all of its quirks until they are encountered in play for the first time. Personality effects should be amusing, legible, fair and recoverable rather than constantly taking control away from the player.
 
-- **Warrior:** Close-range combat and protection.
-- **Ranger:** Ranged attacks and exploration.
-- **Mage:** Magic and elemental abilities.
-- **Healer:** Healing, protection and party support.
+## 5. Classes and progression
 
-Initial class differences should be easy to understand and should not require complex builds or menus.
+The initial class is **Sword and Shield**. More classes are unlocked through exploration, discoveries, challenges, rescues or other campaign milestones.
 
-## 6. Core controls
+The target is approximately 20 classes, each with a recognisable combat identity, automatic attack pattern and ability options. Candidate classes:
 
-Keep the initial control scheme intentionally small.
+1. Warrior
+2. Rogue
+3. Mage
+4. Warlock
+5. Monk
+6. Knight
+7. Ranger
+8. Cleric
+9. Paladin
+10. Necromancer
+11. Druid
+12. Berserker
+13. Bard
+14. Summoner
+15. Engineer
+16. Assassin
+17. Alchemist
+18. Shaman
+19. Spellblade
+20. Beastmaster
 
-### Primary actions
+This is a starting brainstorm, not a locked roster. Class balance, unlock conditions, names and abilities will be designed iteratively. Classes should change how a cat fights, not just adjust statistics.
 
-- **Movement:** Virtual joystick or directional pad on touch; left stick/D-pad on gamepad; keyboard on desktop.
-- **Action (A):** Context-sensitive interaction, talking, collecting, confirming and using objects.
-- **Ability (B):** Attack or use the character's currently equipped ability.
+## 6. Controls and combat
 
-Context-sensitive actions should reduce the number of buttons needed. For example, the Action button talks when near an NPC and interacts when near an object.
+### Core input
 
-### Input support
+Keep the controls deliberately simple:
 
-- Touch controls.
-- Gamepad support through the browser Gamepad API, including common 8BitDo controller layouts.
-- Keyboard support.
-- Input must be abstracted from gameplay so that future network players can provide the same player commands.
+- **Movement:** virtual joystick on touch, left stick/D-pad on gamepad, WASD/arrow keys on keyboard.
+- **Button 1:** changes/selects the current attack type or attack mode.
+- **Button 2:** changes/selects or activates an ability option.
 
-Controller mapping and simultaneous multi-controller behaviour must be tested on actual target devices; browser and operating-system support varies.
+The exact interaction model for the two buttons (cycle, hold, tap, contextual activation) remains to be prototyped. Menus and interactions should remain simple and accessible.
 
-## 7. Multiplayer
+### Automatic combat
 
-### Initial target
+Combat takes inspiration from the approachable automatic-attack loop of Vampire Survivors:
 
-- One to three players in the same game session.
-- The game remains fully playable with one player.
-- Local multiplayer is the first multiplayer milestone.
-- On desktop, support multiple connected gamepads where the browser exposes them.
-- Touch-first mobile play should work for one player initially. Multiple phones joining one session is a future online feature, not assumed to work in the first release.
+- The character automatically attacks eligible enemies when they are in range and the attack is ready.
+- Class and equipped attack mode determine target selection, range, cadence, projectile/melee behaviour and effects.
+- Players focus on positioning, movement, choosing attack modes and managing abilities rather than repeatedly pressing an attack button.
+- Attacks must be visually readable, satisfying and understandable on a small screen.
 
-The first local multiplayer prototype should establish player spawning, separate input ownership, camera behaviour, shared world state and basic cooperative interaction.
+This is inspiration for the auto-attack mechanic only; the game, characters, art, progression and content are original.
 
-### Future online readiness (not implementation)
+## 7. Solo and co-op camera
 
-Keep the architecture ready for a later network layer without building servers, matchmaking or online sessions now.
+### Solo
 
-- Represent players with stable session/player identifiers.
-- Keep player input commands separate from simulation and rendering.
-- Keep important game state serialisable (players, positions, health, inventory, quest flags and world changes).
-- Avoid relying on one global keyboard/controller state for all players.
-- Keep game rules and world updates in a clear simulation layer that could later receive remote player commands.
-- Do not introduce a paid service or hosted dependency.
+Use a smooth following camera. The camera tracks the single active player and the world scrolls around them.
 
-These are preparation principles, not a promise of deterministic lockstep or a particular networking protocol.
+### Local co-op on one screen
 
-## 8. Core gameplay loop
+When multiple players are active:
 
-1. Create or select an adventurer.
-2. Explore the nearby world.
-3. Discover a person, place, mystery or threat.
-4. Accept or uncover a mission.
-5. Complete an objective: help someone, find an item, reach a location, rescue a person or defeat an enemy.
-6. Receive a reward, unlock a route or learn something about the world.
-7. Continue exploring.
+- The camera centres on the average position (centroid) of the active players.
+- It smoothly zooms out as players spread apart, up to a defined maximum zoom-out limit.
+- If players reach the maximum allowed separation, movement that would take them farther apart is blocked. The boundary should feel like a soft team tether where possible, with clear feedback when a player reaches it.
+- As players regroup, the camera smoothly zooms back in.
+- Camera bounds must remain within the world.
 
-Combat should be readable and forgiving enough for family play. Non-combat objectives should be equally valid ways to make progress.
+The maximum separation and zoom range will be tuned through playtesting. Camera behaviour should avoid sudden jumps and keep all active players visible.
 
-## 9. First playable slice
+### Co-op cohesion bonuses
 
-The first prototype should be deliberately small and testable:
+Being near teammates should make the group stronger and reward cooperation. Possible systems include:
 
-- A character selection step with at least a Cat option and a small number of classes.
-- One compact outdoor area with grass, paths, trees and a river edge.
-- Responsive movement and collision.
-- Touch, keyboard and one gamepad input path.
-- A simple NPC with a short interaction.
-- One clear objective, such as finding an item or helping a villager.
-- A basic enemy or harmless obstacle only if it does not delay movement and interaction testing.
-- A visible way to restart or return to character selection.
+- A shared **Pack Bond** or **Pride** aura that grows stronger when players stay close.
+- Small bonuses to damage, defence, attack speed, ability recharge or healing while in formation.
+- Cooperative ability interactions, such as combined effects or stronger support.
+- Clear visual feedback showing when the proximity bonus is active.
 
-The first slice is successful when a family member can open it in a browser, understand the controls, move around, interact with the world and complete a tiny objective without assistance.
+The bonus should encourage staying together without making brief exploration or repositioning feel like punishment. Exact radius, scaling and chosen bonuses are open for balancing.
 
-Three-player support is a design requirement, but it can follow immediately after the first single-player movement and interaction test. The architecture should accommodate it from the start.
+## 8. Bosses, chaos and cat personalities
 
-## 10. Technical direction
+Bosses should have memorable mechanics that play with feline instincts, not just larger health bars.
 
-Provisional recommendation: use **Phaser 3** with JavaScript and browser-native APIs, hosted as static files on GitHub Pages.
+Examples to explore:
 
-Why:
-- Designed for 2D browser games.
-- Supports pixel-art rendering, scenes, cameras, tilemaps, physics and gamepad-oriented input workflows.
-- No game server is required for the initial local game.
-- Can be deployed as a static site.
+- **Laser pointer:** A moving laser distracts cats and tempts or briefly pulls their movement towards it. The cue must be readable and the effect short, fair and escapable.
+- **Catnip:** A cloud or effect temporarily changes a cat's behaviour in a funny way. Different effects could alter movement, targeting or ability behaviour.
+- More cat-themed tricks can be designed as the boss roster grows.
 
-Keep the architecture straightforward and separate:
-- rendering/world presentation;
+Each new character has a randomly generated personality. Quirks are not fully revealed at character creation; the player discovers what their cat does when a relevant situation first occurs. Possible quirks include curiosity, skittishness, confidence, greed for shiny objects or fascination with moving targets.
+
+Personality and boss effects must not make the game inaccessible or unfair. Provide clear feedback, keep disruptive effects brief, and preserve meaningful player agency. Options to reduce motion/distraction effects should be considered.
+
+## 9. Player selection, drop-in and pause/menu concept
+
+The game begins with a compact party/character menu:
+
+- Players select their available cats/characters.
+- Players confirm their choices with **Done**.
+- Selected cats are dropped into the world together.
+
+The pause/menu interaction has a distinctive physical gag and gameplay concept:
+
+- When a player opens the menu, their cat is picked up from the world and appears in the compact character menu.
+- The world continues running while the cat is in the menu; other active players and world events continue.
+- When the player returns, their cat is dropped back into the world.
+
+This is intentionally not a conventional full-game pause. It needs careful design for solo play, co-op fairness, safety during combat and menu accessibility. A player in the menu should not be vulnerable to unavoidable damage; possible approaches include temporary protection or a safe pickup state. Whether all players share one party menu or each player has a separate menu remains to be prototyped.
+
+## 10. Multiplayer
+
+- Target one to three players locally.
+- Solo play remains fully supported.
+- Multiple gamepads should be supported where exposed by the browser, including common 8BitDo controllers.
+- Touch should support solo play first; multiple phones joining one session is a possible future online feature.
+- Player input must be independently assigned to each player.
+- Shared world state, player positions, class abilities, camera framing and cohesion bonuses must work across the party.
+
+Future online multiplayer is not part of the first playable prototype. Keep player commands and serialisable game state cleanly separated so a network layer could be considered later without paying for a hosted service.
+
+## 11. World and exploration
+
+The first world entry should be a **random starting location**, rather than always beginning in a fixed village or dungeon. The opening story sequence can establish the premise, then the party enters a suitable generated/selected starting area.
+
+Build the world as connected regions, not one enormous map at first. Initial terrain can include grass, paths, trees, rocks, water and simple landmarks. Later regions may add villages, forests, caves, dungeons, ruins and corrupted habitats.
+
+Random starting placement must be fair: spawn players together in a safe, navigable area, away from enemies, hazards and blocked terrain. The world layout and starting region can become more varied as content grows.
+
+## 12. Core gameplay loop
+
+1. Select a cat and class from the currently unlocked roster.
+2. Drop into the world at a suitable starting location.
+3. Explore as a solo cat or party.
+4. Encounter corrupted animals, characters, secrets and missions.
+5. Automatically fight while moving, choosing attack modes and using abilities.
+6. Rescue cats and unlock new cat types; discover and unlock classes.
+7. Recover jar fragments, defeat bosses and open new regions.
+8. Grow stronger and progress towards repairing the jar and recapturing the evil.
+
+## 13. First playable slice
+
+The first implementation should validate the foundations before attempting the full story or roster:
+
+- Phaser-powered browser game shell.
+- One ginger tabby placeholder character with Sword and Shield class.
+- A small, safe outdoor area selected from a few possible starting layouts or spawn points.
+- Solo following camera.
+- Smooth eight-direction movement and collision.
+- Touch, keyboard and gamepad input.
+- A basic enemy and one simple automatic attack.
+- Two-button attack/ability selection prototype.
+- A compact character/party selection menu and Done-to-drop-in flow.
+
+After solo movement and combat feel good, add two-player local input and validate the co-op centroid camera, zoom limit, player tether and cohesion bonus. Then expand towards three players.
+
+The first slice is successful when a player can select the ginger tabby, enter a world, move naturally, automatically attack a nearby enemy and understand the two-button controls.
+
+## 14. Technical direction
+
+Provisional recommendation: Phaser 3 with JavaScript and browser-native APIs, hosted as static files on GitHub Pages.
+
+Keep clear boundaries between:
+- rendering, scenes, world and camera;
 - world simulation and game rules;
 - player input adapters (touch, keyboard, gamepad, future network);
-- player and character data;
+- player, cat personality and class data;
+- enemy AI, automatic targeting and attacks;
+- party/co-op systems (camera framing, separation tether and cohesion bonuses);
+- menus and player lifecycle (selected, active in world, temporarily in menu);
 - save/load and serialisation.
 
-Use browser storage for local saves when introduced. Avoid paid services and unnecessary dependencies. Confirm the Phaser version and dependency/licence details when implementation begins.
+Use browser storage for local saves when progression is introduced. Keep dependencies free/open-source, document their licences and avoid paid services. Confirm the Phaser version and dependency/licence details when implementation begins.
 
-## 11. Accessibility and usability
+## 15. Accessibility and usability
 
-- Large touch targets and clear visual feedback.
-- Controls should work without precision timing.
+- Large touch targets and clear feedback.
 - Readable text and simple menus.
-- Avoid relying on colour alone to communicate important information.
-- Support pausing and resuming.
-- Test on small phone screens as well as desktop.
+- Avoid relying on colour alone.
+- Smooth camera movement and configurable visual intensity where practical.
+- Personality and boss disruptions should be brief, telegraphed and recoverable.
+- Support solo play and do not require a second player to progress.
+- Test on phone, tablet and desktop, including gamepad navigation.
 
-## 12. Save system
+## 16. Save system
 
-Local save support is planned. Save character choices and progress such as inventory, completed missions and world flags using browser storage. The save format should be versioned and serialisable so it can evolve.
+Local saves should preserve unlocked cat types, classes, character identities/personality seeds, progress, recovered jar fragments and relevant world state. Use a versioned serialisable format. Online/cloud saves are out of scope until online play is designed.
 
-Online/cloud saves are out of scope until online multiplayer is designed.
-
-## 13. Art, audio and licensing
+## 17. Art, audio and licensing
 
 - Establish a consistent original pixel-art style.
-- Prefer original generated or hand-created assets.
-- Record the source and licence of every third-party asset in ASSET_CREDITS.md.
+- Create original cat sprites, animations, environments, enemies, bosses and interface artwork.
+- Record third-party assets and licences in ASSET_CREDITS.md.
 - Use free/open-source tools and dependencies.
 - No formal repository licence has been selected.
 
-## 14. Open design questions
+## 18. Open design questions
 
-These remain intentionally open for family discussion and playtesting:
+- Final game title, world name, evil's identity and lore.
+- Exact cat roster, passive bonuses and rescue structure.
+- Which of the 20 classes make the first release and their unlock conditions.
+- Precise two-button interaction model.
+- How attack targeting and automatic attacks prioritise enemies.
+- Co-op cohesion radius, scaling and bonus types.
+- Maximum camera zoom-out and player separation distance.
+- Whether party members can be temporarily picked up during boss fights and how safety works.
+- Whether the character menu is shared or per-player.
+- How personality quirks are generated, revealed and configured.
+- First region, enemy, NPC, boss and jar fragment.
+- New Game+ variations and persistent progression.
 
-- The world's name, setting, history and central mystery.
-- Character appearance customisation and race/class mechanics.
-- Whether the camera follows one player, centres between players or uses another approach in local co-op.
-- How rivers work: boundaries, shallow crossings, bridges, swimming or boats.
-- Combat depth, equipment, progression and difficulty.
-- Whether players share inventory and quest progress.
-- The first village, NPCs, mission and enemy.
-- The exact visual palette, sprite scale and animation style.
+## 19. Scope discipline
 
-## 15. Scope discipline
-
-Do not build the entire open world, a large inventory, complex skill trees, online infrastructure or a large quest system before testing the basic feel. Prioritise a small, enjoyable, expandable game.
+Do not build all 20 classes, the full world, online multiplayer or complex progression before testing movement and the basic auto-attack loop. Build the small core first, then add co-op camera and proximity mechanics early enough to validate the game's defining social experience.
