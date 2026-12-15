@@ -83,11 +83,11 @@ This is a starting brainstorm, not a locked roster. Class balance, unlock condit
 
 Keep the controls deliberately simple:
 
-- **Movement:** virtual joystick on touch, left stick/D-pad on gamepad, and keyboard layouts allocated in order of availability: WASD, IJKL, then TFGH. Keyboard layouts belong to input sources, not fixed player numbers, so a keyboard player can join after one or two controllers.
+- **Movement:** virtual joystick on touch, left stick/D-pad on gamepad, and keyboard layouts allocated in order of availability: WASD, IJKL, then T/F/V/H. G is reserved for the god-mode testing toggle. Keyboard layouts belong to input sources, not fixed player numbers, so a keyboard player can join after one or two controllers.
 - **Button 1:** changes/selects the current attack type or attack mode.
 - **Button 2:** changes/selects or activates an ability option.
 
-The exact interaction model for the two buttons (cycle, hold, tap, contextual activation) remains to be prototyped. Menus and interactions should remain simple and accessible.
+The exact interaction model for the two buttons (cycle, hold, tap, contextual activation) remains to be prototyped. For map testing, G toggles god mode (ignores water/mountain collision) and holding B applies 5× movement speed. Menus and interactions should remain simple and accessible.
 
 ### Automatic combat
 
@@ -104,7 +104,7 @@ This is inspiration for the auto-attack mechanic only; the game, characters, art
 
 The first ranged implementations are Ranger (a fast arrow) and Mage (a slower glowing orb). Their projectiles track the target while travelling and only apply damage when they arrive. Sword & Shield remains a direct close-range attack. These are placeholder visual effects and first-pass speeds, not final class art or balance.
 
-Local player corner slots are assigned in join order, regardless of whether a player joins by controller, keyboard or touch. Each player retains that corner when opening their independent menu. Keyboard layouts are allocated to the next available keyboard participant: WASD / Space / Escape, IJKL / U / Backspace, then TFGH / R / Y. This allows a keyboard player using WASD to join after two controllers without conflicting with another keyboard player.
+Local player corner slots are assigned in join order, regardless of whether a player joins by controller, keyboard or touch. Each player retains that corner when opening their independent menu. Keyboard layouts are allocated to the next available keyboard participant: WASD / Space / Escape, IJKL / U / Backspace, then T/F/V/H / R / Y. G is reserved for the god-mode testing toggle. Subtle join prompts appear in unused player corners and disappear when those slots are filled. This allows a keyboard player using WASD to join after two controllers without conflicting with another keyboard player.
 
 ## 7. Solo and co-op camera
 
