@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#172c2a">
   <meta name="description" content="Catico — a family-made cat adventure. Explore, fight and play together.">
   <title>Catico — A Cat Adventure</title>
-  <link rel="stylesheet" href="style.css?v=0.13.0">
+  <link rel="stylesheet" href="style.css?v=0.14.0">
 </head>
 <body>
   <main id="game-shell">
@@ -31,13 +31,25 @@
           <div><strong>Ginger Tabby</strong><span>Starter cat · Sword &amp; Shield</span><small>Your first brave adventurer.</small></div>
         </div>
         <div class="join-options">
-          <div><strong>Keyboard layout 1</strong><span>WASD or arrow keys</span></div>
-          <div><strong>Controller</strong><span>Press any button to join</span></div>
+          <div><strong>Local co-op</strong><span>Play solo or with up to three controllers</span></div>
+          <div><strong>Keyboard</strong><span>WASD or arrow keys · controllers supported</span></div>
         </div>
-        <button id="start" class="primary" type="button">Join as Player 1</button>
-        <button id="add-player2" class="secondary" type="button">Join on keyboard</button>
-        <button id="touch-join" class="secondary touch-join" type="button">Join on this touchscreen</button>
-        <p class="small">Keyboard join: press 2 or 3 for the next available layout. P1: WASD / Space / Esc. P2: IJKL / U / Backspace. P3: TFGH / R / Y.</p>
+        <div id="title-main-options" class="title-options">
+          <button id="start" class="primary title-option" type="button">Start Adventure</button>
+          <button id="title-settings" class="secondary title-option" type="button">Settings &amp; Controls</button>
+          <button id="title-exit" class="tertiary title-option" type="button">Exit Game</button>
+        </div>
+        <section id="title-settings-panel" class="title-settings-panel hidden">
+          <h2>Settings &amp; Controls</h2>
+          <p>Play with one to three controllers. The first controller to press a button can navigate this menu. Use the D-pad or left stick to move and A to select.</p>
+          <p><strong>Keyboard:</strong> WASD / arrows to move · Space for Paw Power · Escape for your player menu.</p>
+          <div class="title-options">
+            <button id="settings-fullscreen" class="secondary title-option" type="button">Toggle Fullscreen</button>
+            <button id="settings-diagnostics" class="secondary title-option" type="button">Controller Diagnostics</button>
+            <button id="settings-back" class="tertiary title-option" type="button">Back to Main Menu</button>
+          </div>
+        </section>
+        <p class="small">Choose Start Adventure when you're ready. You'll then choose your cat and class before entering the world.</p>
       </div>
     </section>
     <div id="player-menus" aria-live="polite"></div>
@@ -65,10 +77,10 @@
       <span><b>Join</b> press 2 or 3 for next keyboard</span>
       <span><b>Diagnostics</b> F3</span>
     </footer>
-    <div id="build-version" class="build-version">Catico v0.13.0</div>
+    <div id="build-version" class="build-version">Catico v0.14.0</div>
     <div id="toast" role="status" aria-live="polite"></div>
   </main>
-  <script src="world-map.js?v=0.13.0"></script>
-  <script src="game.js?v=0.13.0"></script>
+  <script src="world-map.js?v=0.14.0"></script>
+  <script src="game.js?v=0.14.0"></script>
 </body>
 </html>
