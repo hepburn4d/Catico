@@ -80,4 +80,4 @@ The target is 60 FPS on desktop and Steam Deck, measured on the actual hardware.
 
 ## v0.4.0 — Independent player corners
 
-Each player now has an independent menu anchored to their own screen corner. Controllers join with any button, use the menu/Start button (Gamepad button 9) to pick up or return their own cat, and use A / the primary button to select and drop in. Keyboard Player 1 uses Escape and keyboard Player 2 uses Backspace; their movement keys also navigate their own menu. Player HUDs, including hearts, stay in each player's corner. A cat visibly drops in from the corner where its menu was shown.
+Each player now has an independent menu anchored to their own screen corner. Controllers join with any button, use the menu/Start button (Gamepad button 9) to pick up or return their own cat, and use A / the primary button to select and drop in. Keyboard Player 1 uses Escape and keyboard Player 2 uses Backspace; their movement keys also navigate their own menu. Player HUDs, including each cat's nine hearts, stay in each player's corner. A cat visibly drops in from the corner where its menu was shown.
