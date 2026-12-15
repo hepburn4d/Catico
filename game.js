@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.6.1";
+  const BUILD_VERSION = "0.6.2";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -413,13 +413,27 @@
       const length=Math.hypot(x,y);if(length>1){x/=length;y/=length;}
       if(length>.08){p.faceX=x;p.faceY=y;}
       let dx=x*p.speed*dt,dy=y*p.speed*dt;
-      // Keep the party together without making brief separation feel punishing.
+      // A smooth team tether: only movement away from allies is eased,
+      // leaving movement back towards the party completely unrestricted.
       if(active.length>1){
         const others=active.filter(o=>o!==p);
         const centreX=others.reduce((s,o)=>s+o.x,0)/others.length;
         const centreY=others.reduce((s,o)=>s+o.y,0)/others.length;
-        const nextD=Math.hypot(p.x+dx-centreX,p.y+dy-centreY);
-        if(nextD>620){const currentD=Math.hypot(p.x-centreX,p.y-centreY);if(nextD>currentD){dx*=.12;dy*=.12;}}
+        const offsetX=p.x-centreX,offsetY=p.y-centreY;
+        const currentD=Math.hypot(offsetX,offsetY);
+        if(currentD>0){
+          const radialX=offsetX/currentD,radialY=offsetY/currentD;
+          const outwardMovement=dx*radialX+dy*radialY;
+          if(outwardMovement>0){
+            const nextD=Math.hypot(offsetX+dx,offsetY+dy);
+            const t=clamp((nextD-420)/(620-420),0,1);
+            const eased=t*t*(3-2*t);
+            const allowedOutward=outwardMovement*(1-eased);
+            const reduction=outwardMovement-allowedOutward;
+            dx-=radialX*reduction;
+            dy-=radialY*reduction;
+          }
+        }
       }
       moveWithCollision(p,dx,dy);
       p.dropTimer=Math.max(0,p.dropTimer-dt);
