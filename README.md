@@ -1,6 +1,6 @@
 # The Cat Adventure
 
-A family-made, browser-based top-down pixel-art action RPG. Create a party of cats, explore a strange world, automatically battle corrupted animals, rescue cats, unlock classes and recover the fragments of an ancient jar.
+A family-made, browser-based three-quarter top-down pixel-art action RPG, with a slightly angled view that lets you see your cats' faces. Create a party of cats, explore a strange world, automatically battle corrupted animals, rescue cats, unlock classes and recover the fragments of an ancient jar.
 
 ## Website
 
@@ -13,7 +13,7 @@ A cat knocks an ancient jar off a shelf and accidentally releases an ancient evi
 ## How it plays
 
 - Play solo or in local co-op with up to three players.
-- Every hero is a cat. Start as a ginger tabby and rescue other cat types to unlock them.
+- Every hero is a cat. Start as a ginger tabby and rescue other cat types to unlock them. Cats have expressive faces, eyes, ears and tails.
 - Begin with Sword and Shield; discover and unlock a target roster of around 20 RPG classes.
 - Move while characters automatically attack nearby enemies.
 - Use two main buttons to manage attack modes and abilities.
