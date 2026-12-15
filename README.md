@@ -26,11 +26,13 @@ The root page is the live Catico game. This first playable build is intentionall
 - Pink blocks represent cats.
 - Green blocks represent trees and solid obstacles.
 - Red blocks represent enemies.
-- The grass-coloured arena, collision, camera and simple combat let us test the feel before making finished pixel art.
+- The grass-coloured landscape is generated in chunks as you explore, with obstacles and red enemies appearing ahead of the party.
+- There is no fixed arena edge: keep walking and the camera follows into newly generated areas.
+- The opening area is kept clear so players can get moving before meeting enemies.
 
-The current build includes keyboard and Gamepad API input, obstacle collision, a solo-follow camera, early co-op camera zoom and separation behaviour, enemies that chase players, automatic close-range attacks and a cooldown area ability.
+The current build includes keyboard and Gamepad API input, obstacle collision, an endless procedurally generated placeholder world, a solo-follow camera, early co-op camera zoom and separation behaviour, enemies that chase players, automatic close-range attacks and a cooldown area ability.
 
-This is an early playable foundation, not the full RPG yet. It does not include character selection, classes, equipment, progression, missions, saves, bosses, the full lives/difficulty system or online play. The current implementation uses browser Canvas and has no external runtime dependencies. We can decide whether to move to Phaser or keep the lightweight custom renderer as the game grows.
+This is an early playable foundation, not the full RPG yet. The procedural world is generated locally in deterministic chunks for the current session; it is not yet saved, and its terrain/obstacle variety is deliberately simple. It does not include character selection, classes, equipment, progression, missions, saves, bosses, the full lives/difficulty system or online play. The current implementation uses browser Canvas and has no external runtime dependencies. We can decide whether to move to Phaser or keep the lightweight custom renderer as the game grows.
 
 ## The story we're building towards
 
