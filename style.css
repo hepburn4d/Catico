@@ -134,3 +134,13 @@ h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.05;margin:10px 0 14px}
 /* v0.13.0: independent player menus fade after 20 seconds of inactivity. */
 .player-menu{opacity:1;transform:translateY(0) scale(1);transition:opacity .75s ease,transform .75s ease}
 .player-menu.idle-faded{opacity:0;transform:translateY(8px) scale(.98);pointer-events:none}
+
+/* v0.14.0 title screen: explicit menu choices before player joining or world entry. */
+.title-options{display:grid;gap:9px;margin:18px 0 10px}
+.title-option{margin:0;min-height:46px;text-align:center}
+.title-option.menu-focused{position:relative;border:3px solid #fff0a6!important;background:#466b50!important;color:#fff!important;box-shadow:0 0 0 3px #f4c96b66,0 0 18px #f4c96b88;transform:scale(1.015)}
+.title-option.primary.menu-focused{background:#ffe28b!important;color:#26362c!important}
+.title-option.tertiary{width:100%;padding:10px;border:1px solid #b77c76;border-radius:7px;background:#572f32;color:#fff0e8;font-weight:800}
+.title-settings-panel h2{margin:18px 0 8px;color:var(--gold);font-size:1.1rem}
+.title-settings-panel p{font-size:.82rem}
+.title-settings-panel.hidden{display:none}
