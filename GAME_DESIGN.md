@@ -405,3 +405,14 @@ Each player owns an independent menu anchored to a distinct screen corner. Openi
 The first persistence layer uses two versioned browser-local records: a world save and separate player profiles. The world record stores a stable world ID, generation seed, discovered chunk coordinates and defeated enemy spawn IDs. This ensures generated terrain remains reproducible and killed enemies remain defeated after a reload. Player profiles are keyed by local player slot and store last position, hearts, starter character/class identifiers and personal difficulty. This is a local foundation only; cloud sync and cross-device profile portability are later work. Browser site-data deletion can remove local saves.
 
 Touchscreen play is an optional local player input source. The player joins explicitly from the welcome screen, then uses a left-side virtual joystick, a right-side Paw Power button and a personal menu button. Controls appear only while that touchscreen player is active, and a portrait hint recommends landscape orientation. Touch and gamepad/keyboard players can coexist on one device where the browser supports simultaneous pointer and controller input.
+
+
+## 17. First playable rescue and discovery loop (v0.6.0)
+
+The first progression slice adds deterministic collectible and rescue encounters to generated chunks. Golden jar fragments and stranded cats are represented by lightweight placeholder geometry and are automatically collected/rescued when an active player walks close. Each chunk uses stable IDs, and the world save records collected fragment IDs, rescued-cat IDs and the total fragment count so they do not respawn after reload.
+
+Rescuing a cat unlocks its type in the personal profiles of the active local party. The first playable cat roster is Ginger Tabby (starter), Tuxedo, Calico, Black Cat and Siamese. The player menu cycles through personally unlocked cats; the selected type currently changes placeholder colour only.
+
+Jar fragments provide the first class unlock path: Sword & Shield is the starter, Ranger unlocks at three fragments, and Mage at six. Unlocks are recorded per player profile. Sword & Shield is a balanced close-range class, Ranger has longer auto-attack reach and a wider/less damaging Paw Power burst, and Mage attacks more slowly but deals greater damage. These are deliberately provisional balance values.
+
+Corrupted animals now include possessed rabbits, foxes and boars. Their first-pass differences are speed, health and collision size, with distinct placeholder silhouettes. This is a mechanics foundation; final art, deeper AI, enemy attacks and region-specific encounters remain future work.
