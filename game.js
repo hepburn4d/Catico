@@ -236,15 +236,19 @@
     for(let slot=0;slot<wildCount;slot++){
       const id="wild:"+canonicalX+":"+cy+":"+slot;
       if(defeatedEnemyIds.has(id))continue;
-      const tileX=canonicalX*SECTOR_TILES+Math.floor(seededValue(canonicalX,cy,0x51a0+slot)*SECTOR_TILES);
-      const tileY=cy*SECTOR_TILES+Math.floor(seededValue(canonicalX,cy,0x51b0+slot)*SECTOR_TILES);
-      const terrain=worldTerrainAt(tileX,tileY);
-      if(terrain==="ocean"||terrain==="river"||terrain==="mountain"||terrain==="ice")continue;
-      const ex=(tileX+.5)*TILE_SIZE+(seededValue(tileX,tileY,0x51c0+slot)-.5)*34;
-      const ey=(tileY+.5)*TILE_SIZE+(seededValue(tileX,tileY,0x51d0+slot)-.5)*34;
-      const roll=seededValue(tileX,tileY,0x51e0+slot);
-      const kind=roll>.78?"possessed-boar":roll>.43?"possessed-fox":"possessed-rabbit";
-      const enemy=makeEnemy(ex,ey,kind);enemy.spawnId=id;chunk.enemies.push(enemy);
+      let spawn=null;
+      for(let attempt=0;attempt<24&&!spawn;attempt++){
+        const tileX=canonicalX*SECTOR_TILES+Math.floor(seededValue(canonicalX,cy,0x51a0+slot*31+attempt)*SECTOR_TILES);
+        const tileY=cy*SECTOR_TILES+Math.floor(seededValue(canonicalX,cy,0x51b0+slot*31+attempt)*SECTOR_TILES);
+        const terrain=worldTerrainAt(tileX,tileY);
+        if(terrain==="ocean"||terrain==="river"||terrain==="mountain"||terrain==="ice")continue;
+        const ex=(tileX+.5)*TILE_SIZE+(seededValue(tileX,tileY,0x51c0+slot)-.5)*34;
+        const ey=(tileY+.5)*TILE_SIZE+(seededValue(tileX,tileY,0x51d0+slot)-.5)*34;
+        const roll=seededValue(tileX,tileY,0x51e0+slot);
+        const kind=roll>.78?"possessed-boar":roll>.43?"possessed-fox":"possessed-rabbit";
+        spawn={x:ex,y:ey,kind};
+      }
+      if(spawn){const enemy=makeEnemy(spawn.x,spawn.y,spawn.kind);enemy.spawnId=id;chunk.enemies.push(enemy);}
     }
     chunks.set(key,chunk);
   }
