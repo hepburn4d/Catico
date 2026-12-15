@@ -7,7 +7,7 @@
 - Added authored continent, mountain, desert, forest and river geography plus latitude-based ice, tundra, temperate and warm climate bands.
 - Split the world into 16 × 8 sectors of 8 × 8 terrain tiles; sectors are loaded around the camera and unloaded when distant, then reconstructed from the fixed atlas data.
 - Replaced random chunk encounters with fixed-coordinate fragments, rescued cats and enemy encounters.
-- Added a lower-right whole-world minimap with explored-sector fog, start marker, party markers, live tile coordinates and sector IDs.
+- Added a lower-right whole-world minimap with explored-sector fog, start marker, party markers, live world-unit coordinates and sector IDs.
 - Added F4 sector grid/label overlay for precise collaborative world editing.
 - Preserved existing player profiles and unlocks; legacy endless-world positions reset to the atlas start. The new world uses a distinct save identity.
 - Validation: JavaScript and atlas-data syntax parsing passed. Source-level coordinate checks confirmed both polar land caps, the starting meadow and all 15 authored encounters on walkable terrain. Real browser/device/controller testing remains outstanding.

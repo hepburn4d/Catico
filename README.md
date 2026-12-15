@@ -41,7 +41,7 @@ This is an early playable foundation, not the full RPG yet. The fixed atlas iden
 
 Catico now uses a fixed, authored cylindrical world rather than endless procedural terrain. The atlas is 8,192 × 4,096 world units, divided into 16 × 8 sectors. Travelling east or west wraps around the world; the north and south edges are polar regions. Continents, mountains, forests, deserts and rivers are authored in `world-map.js`.
 
-A compact minimap in the lower-right shows the whole world, explored sectors, the starting location and party positions. Beside it, the game reports exact tile coordinates (`X000–X127, Y000–Y063`) and sector coordinates (`Q00-00–Q15-07`). Press **F4** to toggle the sector grid and labels in the playfield. See [WORLD_MAP.md](WORLD_MAP.md) for the coordinate system and instructions for requesting terrain edits.
+A compact minimap in the lower-right shows the whole world, explored sectors, the starting location and party positions. Beside it, the game reports exact world coordinates (`X0000–X8191, Y0000–Y4095`) and sector coordinates (`Q00-00–Q15-07`). Press **F4** to toggle the sector grid and labels in the playfield. See [WORLD_MAP.md](WORLD_MAP.md) for the coordinate system and instructions for requesting terrain edits.
 
 Nearby sectors are loaded around the party/camera and distant sectors are unloaded. They are rebuilt from the fixed atlas data when revisited, so terrain remains consistent. Existing player unlocks and profiles are retained when migrating; old endless-world positions are reset to the atlas starting area.
 

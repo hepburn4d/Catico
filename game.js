@@ -619,7 +619,7 @@
     const tileX=Math.floor(wrapX(centreX)/TILE_SIZE),tileY=Math.floor(clamp(centreY,0,WORLD_HEIGHT-1)/TILE_SIZE);
     const sectorX=Math.floor(tileX/SECTOR_TILES),sectorY=Math.floor(tileY/SECTOR_TILES);
     ctx.fillStyle="#fff0d9";ctx.font="bold 10px monospace";ctx.textAlign="left";
-    ctx.fillText("X"+String(tileX).padStart(3,"0")+" Y"+String(tileY).padStart(3,"0"),x,y-7);
+    ctx.fillText("X"+String(Math.floor(wrapX(centreX))).padStart(4,"0")+" Y"+String(Math.floor(clamp(centreY,0,WORLD_HEIGHT-1))).padStart(4,"0"),x,y-7);
     ctx.fillStyle="#f4c96b";ctx.textAlign="right";ctx.fillText("Q"+String(sectorX).padStart(2,"0")+"-"+String(sectorY).padStart(2,"0"),x+mw,y-7);
     ctx.restore();
   }

@@ -102,7 +102,7 @@ After that, continue the exploration/rescue loop, test touch controls on a phone
 - Catico is the main playable site at the repository root; it is an early mechanics build.
 - GitHub Pages settings and public deployment have not been verified.
 - The current Catico build has not yet been manually tested in a browser, Steam Big Picture/SteamOS, Steam Deck or with a USB Xbox controller. Its displayed FPS is an in-game estimate, not a verified performance result.
-- The current game uses browser Canvas with no external runtime dependency. The world seed, discovered chunk coordinates and defeated enemy spawns are saved locally. Most other world events and progression are not yet persisted. Phaser 3 remains a provisional option for the fuller game and has not been installed or verified.
+- The current game uses browser Canvas with no external runtime dependency. The fixed atlas identity, explored sector coordinates, defeated authored enemy spawns, collected fragments and rescued cats are saved locally. Most other world events and story progression are not yet persisted. Phaser 3 remains a provisional option for the fuller game and has not been installed or verified.
 - The current build has a small first-pass unlockable roster and simple combat/camera/co-op logic. The full target cat/class roster, equipment/loadouts, difficulty/lives consequences, quests, bosses, region gates, cloud saves and the wider RPG systems are not implemented.
 - The final cat roster, classes, personalities, story details and future mobile/online support remain design concepts to refine.
 
@@ -167,7 +167,7 @@ The endless seeded landscape was replaced with a fixed 8,192 × 4,096 cylindrica
 
 The world is divided into 16 × 8 sectors. Each sector contains 8 × 8 terrain tiles and is reconstructed from fixed map data when needed. Sectors outside the active party/camera radius are unloaded from the active sector cache. Authored fragments, rescued cats and enemy encounters are tied to fixed world coordinates.
 
-A compact whole-world minimap is displayed in the lower-right, with fog over unexplored sectors, a starting-area marker, party markers and a live tile coordinate plus sector ID. Press F4 to toggle sector grid labels in the playfield. Tile coordinates are X000–X127 and Y000–Y063; sectors are Q00-00 through Q15-07.
+A compact whole-world minimap is displayed in the lower-right, with fog over unexplored sectors, a starting-area marker, party markers and a live world-unit coordinate plus sector ID. Coordinates are X0000–X8191 and Y0000–Y4095; sectors are Q00-00 through Q15-07. Press F4 to toggle sector grid labels in the playfield.
 
 Existing player unlock/profile data is retained. Legacy endless-world positions are not reused when first entering the fixed atlas; players start at the atlas starting area instead. The new world has a distinct save identity. Before the primary world-save slot is replaced, the old procedural world record is copied to the localStorage backup key `catico.world.legacy.v1`.
 

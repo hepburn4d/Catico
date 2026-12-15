@@ -273,7 +273,7 @@ Permanent geography is authored in `world-map.js` as normalised continent, mount
 
 The atlas is divided into streamable sectors. Nearby sectors are loaded from fixed map data; distant sectors are removed from the active sector cache and reconstructed from the same authored data when revisited. Geography is stable regardless of load/unload cycles. Content encounters (enemy spawns, jar fragments and rescued cats) use authored coordinates and stable IDs rather than random chunk placement.
 
-The lower-right minimap shows the whole atlas, explored sectors, the starting-area marker and active party positions. A live coordinate readout reports tile coordinates (X000–X127, Y000–Y063) and sector coordinates (Q00-00–Q15-07). F4 toggles sector boundaries and labels in the playfield to help with collaborative map editing.
+The lower-right minimap shows the whole atlas, explored sectors, the starting-area marker and active party positions. A live coordinate readout reports world-unit coordinates (X0000–X8191, Y0000–Y4095) and sector coordinates (Q00-00–Q15-07). F4 toggles sector boundaries and labels in the playfield to help with collaborative map editing.
 
 The atlas starting area is currently a safe meadow near the map centre. Existing player profiles and unlocks are preserved when migrating from the old endless world, but old procedural-world coordinates are not reused. Future work includes more detailed hand-authored geography, proper river/coast connections, region-specific terrain art, villages, dungeons, landmarks and campaign placement.
 
