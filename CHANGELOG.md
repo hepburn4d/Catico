@@ -1,3 +1,10 @@
+## v0.28.0 — Solid tree trunks
+
+- Added collision obstacles matching the visible trunk of each generated tree.
+- Cats can no longer walk vertically through tree trunks and must move around them; the canopy remains non-solid.
+- Preserved depth-aware foliage rendering, bush traversal, world generation and existing saves.
+- Validation: JavaScript syntax and source-level collision integration checks passed; live browser, multiplayer and controller movement testing remain outstanding.
+
 # Catico — Changelog
 
 ## v0.27.0 — First sound effects and nature ambience
