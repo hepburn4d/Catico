@@ -4,7 +4,7 @@ _Last updated: 2026-12-15_
 
 ## Current phase: First playable game foundation
 
-The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The former endless, chunk-generated landscape has now been replaced by a fixed, authored cylindrical atlas. Build v0.11.0 expands the atlas by another factor of ten in each dimension, adds Player 1's exit option, clearer menu focus and analogue-stick navigation. The family has confirmed that three controllers work together on a PC. Build v0.8.0 added collision-aware party spawning and a cleaner HUD. Build v0.7.0 added visible Ranger/Mage projectiles and join-order player corners with three non-overlapping keyboard layouts. Build v0.6.2 replaced the abrupt co-op tether with a smooth slowdown curve. Build v0.6.1 added late-join guidance. Build v0.6.0 added the first exploration/reward loop: jar fragments, rescued cats, personal cat/class unlocks and distinct corrupted animals.
+The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The former endless, chunk-generated landscape has now been replaced by a fixed, authored cylindrical atlas. Build v0.12.0 adds repeatable seed-based field details, waving grass and wildflowers, and moving water highlights. Build v0.11.0 expanded the atlas by another factor of ten in each dimension, added Player 1's exit option, clearer menu focus and analogue-stick navigation. The family has confirmed that three controllers work together on a PC. Build v0.8.0 added collision-aware party spawning and a cleaner HUD. Build v0.7.0 added visible Ranger/Mage projectiles and join-order player corners with three non-overlapping keyboard layouts. Build v0.6.2 replaced the abrupt co-op tether with a smooth slowdown curve. Build v0.6.1 added late-join guidance. Build v0.6.0 added the first exploration/reward loop: jar fragments, rescued cats, personal cat/class unlocks and distinct corrupted animals.
 
 ## Agreed direction
 
@@ -58,6 +58,7 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [x] Assign player corner menus by join order, independent of keyboard/controller/touch input source.
 - [x] Add visible Ranger arrow and Mage orb projectiles; ranged damage is applied on projectile impact.\n- [x] Place joining and returning players at collision-free positions near the active party, with spacing between cats and a camera snap for the first solo drop-in.\n- [x] Remove the player-facing direction marker and reposition the wordmark, status controls and build label for a clearer playfield.
 - [x] Add a visible build version and cache-busted game asset URLs.
+- [x] Add a persistent world seed and deterministic grass/flower placement with animated field sway and flowing water highlights.
 - [x] Fix and verify Player 1 WASD/arrow movement in a browser-like input test.
 - [ ] Tune movement feel, collision, camera and attack balance through hands-on testing.
 - [x] Confirm three simultaneous controllers working on a desktop PC.
@@ -74,7 +75,11 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [ ] Replace placeholders with final pixel art only after mechanics are validated.
 - [ ] Verify the root Catico build on GitHub Pages.
 
-## Latest update: Ranged attack feedback and flexible three-player joining (v0.7.0)
+## Latest update: Seeded living terrain (v0.12.0)
+
+The expanded atlas now has a repeatable environmental-detail layer. A saved world seed controls the placement of grass tufts and occasional wildflowers across grassland and meadow tiles; the same tiles regenerate the same details when sectors unload and reload. The field details sway with a subtle travelling breeze, while ocean and river tiles receive animated moving highlights. Animation is visual only and does not alter collision, terrain or gameplay. The renderer draws these details directly with Canvas, so no external art assets or dependencies were added. Source-level JavaScript syntax validation passed; visual appearance and frame-rate impact still need hands-on browser testing.
+
+## Previous update: Ranged attack feedback and flexible three-player joining (v0.7.0)
 
 Ranger auto-attacks now launch a visible arrow and Mage auto-attacks launch a glowing orb. Projectiles travel towards their target and apply damage on arrival, with a brief impact flash. Sword & Shield remains an immediate close-range attack. Player corner slots are assigned in join order, so controller, keyboard and touch joins all fill the next free corner. Three distinct keyboard layouts are allocated in order: WASD / Space / Escape, IJKL / U / Backspace, then TFGH / R / Y. Press 2 or 3, or click **Join next keyboard player** in the late-join prompt, to join the next available keyboard layout during play. Opening a player menu picks up that cat into its original corner menu while the rest of the party continues.
 
