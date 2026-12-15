@@ -2,15 +2,15 @@
 
 ## Coordinate system
 
-The atlas is a fixed cylindrical 2D world, represented as an equirectangular map.
+The atlas is a fixed cylindrical 2D world, represented as an equirectangular map. v0.11.0 multiplies both world dimensions by ten; the map geometry is normalised, so continents and climate bands keep their relative shapes.
 
-- World size: 16,384 × 8,192 world units.
+- World size: 163,840 × 81,920 world units (v0.11.0).
 - Tile size: 64 × 64 world units.
-- World-unit coordinates: X00000–X16383 (wraps east/west), Y0000–Y8191 (north to south). These are the exact coordinates displayed in-game.
-- Sector size: 512 × 512 world units (8 × 8 tiles).
-- Sector coordinates: Q00-00 through Q31-15.
-- Sector X wraps from Q31 back to Q00. Sector Y does not wrap.
-- The current starting area is centred near world position X8192, Y4096, sector Q16-08.
+- World-unit coordinates: X000000–X163839 (wraps east/west), Y000000–Y081919 (north to south). These are the exact coordinates displayed in-game.
+- Sector size: 512 × 512 world units (8 × 8 tiles); 320 sectors east-west and 160 north-south.
+- Sector coordinates: Q000-000 through Q319-159.
+- Sector X wraps from Q319 back to Q000. Sector Y does not wrap.
+- The current starting area is centred near world position X81920, Y40960, sector Q160-080.
 
 ## Reporting a change
 
