@@ -1,6 +1,16 @@
 # Catico — Changelog
 
-## v0.21.0 — Save menu, exploration toggles and automatic combat modes
+## v0.22.0 — Player corner HUD and pause pull-back
+
+- Kept each player's health bar and combat-mode icon above their character, with clearer spacing above the sprite.
+- Restored individual player corner stat cards with player colour, name, hearts and current combat mode.
+- Pause/Menu now animates the player's cat towards their own screen corner before opening their personal menu.
+- Other players remain active and controllable while one player is pulled into their menu.
+- Applied the transition to controller Start/Pause, keyboard menu shortcuts and touchscreen Menu.
+- Validation: JavaScript syntax and source-level checks; live browser/controller animation testing remains outstanding.
+
+
+## v0.22.0 — Save menu, exploration toggles and automatic combat modes
 
 - Replaced the wordy title screen with Continue (only when a character save exists), New Game and Exit Game.
 - Continue resumes the last saved character; New Game clears local world and player-profile saves for fresh testing.
