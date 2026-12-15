@@ -256,6 +256,7 @@
   function closePlayerMenu(player){
     if(!player||!player.menuOpen||!player.characterSelected)return;
     const others=activePlayers().filter(p=>p!==player);
+    unlockClassesForPlayer(player,false);
     player.menuOpen=false;player.joined=true;
     if(others.length){
       player.x=others.reduce((s,p)=>s+p.x,0)/others.length;
@@ -332,7 +333,7 @@
         activePlayers().forEach(p=>{
           if(!p.unlockedCats.includes(item.catId)){p.unlockedCats.push(item.catId);showToast(p.label+" unlocked "+cat.name+"!");}
         });
-        if(activePlayers().every(p=>p.unlockedCats.includes(item.catId)))showToast(cat.name+" rescued!");
+        showToast("Rescued "+cat.name+"! Your cat roster has grown.");
       }
       for(const chunk of chunks.values())chunk.pickups=chunk.pickups.filter(p=>p.id!==item.id);
       pickups.splice(i,1);saveGame();
@@ -493,7 +494,7 @@
     for(const p of activePlayers()){
       if(p.dropTimer>0)continue;
       ctx.fillStyle="#315d42";ctx.beginPath();ctx.ellipse(p.x,p.y+17,18,7,0,0,TAU);ctx.fill();
-      ctx.fillStyle=p.hitTimer>0?"#ffffff":p.colour;ctx.fillRect(p.x-p.r,p.y-p.r,p.r*2,p.r*2);
+      ctx.fillStyle=p.hitTimer>0?"#ffffff":getCatType(p.selectedCatId).colour;ctx.fillRect(p.x-p.r,p.y-p.r,p.r*2,p.r*2);
       ctx.fillStyle="#604d43";ctx.fillRect(p.x-10,p.y-10,7,7);ctx.fillRect(p.x+4,p.y-10,7,7);
       ctx.fillStyle="#26362c";ctx.beginPath();ctx.moveTo(p.x+p.faceX*23,p.y+p.faceY*23);ctx.lineTo(p.x+p.faceX*9-p.faceY*6,p.y+p.faceY*9+p.faceX*6);ctx.lineTo(p.x+p.faceX*9+p.faceY*6,p.y+p.faceY*9-p.faceX*6);ctx.closePath();ctx.fill();
       if(p.abilityFlash>0){ctx.strokeStyle="#fff0a6";ctx.lineWidth=5;ctx.beginPath();ctx.arc(p.x,p.y,145*(1-p.abilityFlash/.32),0,TAU);ctx.stroke();}
@@ -519,7 +520,7 @@
       const x=p.dropFrom.x+(w/2-p.dropFrom.x)*ease;
       const y=p.dropFrom.y+(h/2-p.dropFrom.y)*ease-24*Math.sin(t*Math.PI);
       ctx.fillStyle="#315d4288";ctx.beginPath();ctx.ellipse(x,y+18,18,7,0,0,TAU);ctx.fill();
-      ctx.fillStyle=p.colour;ctx.fillRect(x-15,y-15,30,30);
+      ctx.fillStyle=getCatType(p.selectedCatId).colour;ctx.fillRect(x-15,y-15,30,30);
       ctx.fillStyle="#604d43";ctx.fillRect(x-10,y-10,7,7);ctx.fillRect(x+4,y-10,7,7);
       ctx.fillStyle="#26362c";ctx.fillRect(x-5,y+2,10,3);
     }
