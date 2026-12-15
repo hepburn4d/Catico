@@ -44,7 +44,7 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [x] Move the playable Catico experience to the repository root and remove the separate prototype area.
 - [x] Implement a fixed cylindrical atlas, eight-direction movement, polar boundaries, east/west wrap-around and streamed sectors.
 - [x] Implement controller press-to-join, independent gamepad assignment and diagnostics.
-- [x] Show late-join instructions for the next available player, including controller and keyboard joining.
+- [x] Show subtle controller/keyboard join prompts in each unused player corner.
 - [x] Add solo-follow and early co-op centroid/zoom/tether camera behaviour for up to three players.
 - [x] Ease outward player movement smoothly from 420 units to a full stop at the 620-unit co-op tether limit.
 - [x] Add enemy pursuit, automatic close-range attacks, a simple cooldown ability and slow idle wandering when no players are nearby.
