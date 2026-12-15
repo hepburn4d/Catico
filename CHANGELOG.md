@@ -1,5 +1,13 @@
 # Catico — Changelog
 
+## v0.26.0 — Walk-behind trees and bushes
+
+- Added depth-aware vegetation rendering using the ground-level base of each tree or bush as its visual anchor.
+- Cats walking behind trees and bushes are naturally occluded by the foliage; cats walking below the base remain visible in front.
+- Kept vegetation traversable so the visual layering does not introduce invisible walls.
+- Preserved world generation, player movement, enemy behaviour and existing saves.
+- Validation: JavaScript syntax and source-level rendering checks passed; live browser, multiplayer and controller appearance testing remain outstanding.
+
 ## v0.25.0 — Pixel-noise ground textures
 
 - Removed generated winding footpaths from the landscape.
