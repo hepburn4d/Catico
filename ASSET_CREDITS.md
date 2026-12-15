@@ -4,7 +4,7 @@ This file records third-party assets and their sources/licences.
 
 ## Current status
 
-No third-party game assets have been added to the repository yet.
+No third-party game assets have been added to the repository. The first original project artwork is recorded below.
 
 ## Policy
 
@@ -18,4 +18,4 @@ No third-party game assets have been added to the repository yet.
 
 | Asset | Creator | Source | Licence | Attribution / notes |
 |---|---|---|---|---|
-| _None yet_ | | | | |
+| Cat Soldier player sprite (`assets/cat-soldier.svg`) | Original Catico project artwork, adapted as a hand-authored pixel-style SVG from an AI-generated concept | Created for this project; no external source | Original project asset; no third-party asset licence applies | Grey tabby soldier with silver armour, red scarf-cape, sword and paw shield; front/back/side views. |
