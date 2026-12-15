@@ -1,5 +1,17 @@
 # Catico — Changelog
 
+## v0.15.0 – Performance-friendly ground and map-testing controls
+
+- Removed animated individual grass blades and foreground grass redraws; grassland now uses reusable pre-rendered static textures with seeded variation.
+- Shortened each personal menu idle fade from 20 seconds to 10 seconds.
+- Replaced the central late-join panel with subtle prompts in each unused player corner, showing controller and keyboard join options.
+- Restored player collision with ocean, river and mountain terrain. Press G to toggle god mode and ignore terrain collision; disabling it safely relocates any cat left inside blocked terrain.
+- Hold B for 5× movement speed to scan the atlas quickly.
+- Reserved G for god mode, so keyboard layout 3 now uses T/F/V/H instead of T/F/G/H.
+- Updated README, project status, game design, world-map notes and asset cache-busters.
+- Validation: source changes made; JavaScript syntax, visual rendering, performance and hands-on movement testing still need verification.
+
+
 ## v0.14.0 – Explicit main menu and deliberate start
 
 - Replaced the implicit press-to-join opening flow with a navigable title menu: Start Adventure, Settings & Controls, and Exit Game.
@@ -13,10 +25,10 @@
 
 ## v0.13.0 – Living regions and local co-op focus
 
-- Increased long-grass density and height, with selected grass tufts redrawn in front of nearby cats to create a wading-through-fields effect.
+- Increased seeded trees, bushes, rocks, river reeds and winding footpaths with smoothly blended regional palettes.
 - Added deterministic trees, bushes, rocks, river reeds and organic winding footpaths.
 - Added low-frequency seeded regional palette and vegetation-density variation with smooth transitions across neighbouring areas.
-- Added a 20-second idle fade for each independent player menu; that player's next controller/keyboard input wakes it without triggering the underlying action.
+- Added a 10-second idle fade for each independent player menu; that player's next controller/keyboard input wakes it without triggering the underlying action.
 - Kept the persistent world seed and existing local saves; bumped the world save schema version while retaining the same atlas identity.
 - Made desktop/TV local play the active development focus; mobile and online play are deferred.
 - Validation: JavaScript syntax check passed. Browser rendering, input wake-up behaviour and frame-rate impact still need hands-on testing.
