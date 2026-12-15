@@ -83,10 +83,10 @@ window.CATICO_WORLD = {
       polygon:[[.468,.451],[.49,.438],[.516,.45],[.526,.475],[.514,.501],[.494,.516],[.473,.501],[.462,.478]]},
     {id:"northwatch-hills",islandId:"pawhaven",name:"Northwatch Hills",
       polygon:[[.508,.421],[.543,.414],[.576,.416],[.598,.431],[.593,.462],[.57,.48],[.539,.469],[.515,.456]]},
-    {id:"sunwhisker-meadows",islandId:"pawhaven",name:"Sunwhisker Meadows",
-      polygon:[[.526,.472],[.565,.458],[.613,.464],[.645,.49],[.651,.527],[.632,.563],[.601,.581],[.567,.567],[.539,.545],[.522,.513]]},
     {id:"lighthouse-headland",islandId:"pawhaven",name:"Lighthouse Headland",
       polygon:[[.615,.505],[.645,.505],[.663,.52],[.663,.55],[.65,.572],[.628,.565],[.612,.54]]},
+    {id:"sunwhisker-meadows",islandId:"pawhaven",name:"Sunwhisker Meadows",
+      polygon:[[.526,.472],[.565,.458],[.613,.464],[.645,.49],[.651,.527],[.632,.563],[.601,.581],[.567,.567],[.539,.545],[.522,.513]]},
     {id:"pawprint-coast",islandId:"pawhaven",name:"Pawprint Coast",
       polygon:[[.548,.574],[.58,.565],[.615,.57],[.65,.581],[.66,.608],[.646,.64],[.638,.659],[.626,.678],[.61,.696],[.588,.695],[.558,.685],[.535,.655],[.526,.622]]}
   ],
@@ -94,7 +94,7 @@ window.CATICO_WORLD = {
     {id:"whiskerwick-square",name:"Whiskerwick Village",kind:"village",x:83722,y:42189,mapMarker:"village"},
     {id:"hollowroot-burrow",name:"Hollowroot Burrow",kind:"dungeon",x:80118,y:39649,zoneId:"mushroomwood"},
     {id:"northwatch-lookout",name:"Northwatch Lookout",kind:"viewpoint",x:92569,y:36454,zoneId:"northwatch-hills"},
-    {id:"old-lighthouse",name:"The Old Lighthouse",kind:"landmark",x:105677,y:43418,mapMarker:"landmark"},
+    {id:"old-lighthouse",name:"The Old Lighthouse",kind:"landmark",x:105677,y:43418,zoneId:"lighthouse-headland",mapMarker:"landmark"},
     {id:"shipwreck-cove",name:"Shipwreck Cove",kind:"story-location",x:99942,y:55296,zoneId:"pawprint-coast",hidden:true},
     {id:"gullrock-islet",name:"Gullrock Islet",kind:"islet",x:112230,y:42800,hidden:true}
   ],
