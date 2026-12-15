@@ -116,3 +116,28 @@ window.CATICO_WORLD = {
     {id:"atlas-enemy-05",type:"enemy",kind:"possessed-fox",x:145280,y:48000}
   ]
 };
+
+// Give every authored island a fractured, fault-cut silhouette. Each original edge is
+// split into short angular facets; the modest offsets preserve the established landmass
+// footprint and keep authored zones, landmarks and encounters in place.
+(function fractureIslandCoasts(){
+  function hash(a,b){let n=(Math.imul(a+17,0x45d9f3b)^Math.imul(b+31,0x119de1f3))>>>0;n^=n>>>16;n=Math.imul(n,0x45d9f3b);n^=n>>>16;return (n>>>0)/4294967296;}
+  window.CATICO_WORLD.land=window.CATICO_WORLD.land.map((polygon,polyIndex)=>{
+    const centre=polygon.reduce((p,v)=>[p[0]+v[0]/polygon.length,p[1]+v[1]/polygon.length],[0,0]);
+    const result=[];
+    for(let i=0;i<polygon.length;i++){
+      const a=polygon[i],b=polygon[(i+1)%polygon.length];
+      result.push(a);
+      for(let step=1;step<=2;step++){
+        const t=step/3,mx=a[0]+(b[0]-a[0])*t,my=a[1]+(b[1]-a[1])*t;
+        let nx=-(b[1]-a[1]),ny=b[0]-a[0],length=Math.hypot(nx,ny)||1;nx/=length;ny/=length;
+        const radial=(mx-centre[0])*nx+(my-centre[1])*ny;
+        if(radial<0){nx=-nx;ny=-ny;}
+        const sign=hash(polyIndex,i*3+step)>.48?1:-1;
+        const amount=(.00065+hash(i+polyIndex*19,step)*.00125)*sign;
+        result.push([mx+nx*amount,my+ny*amount]);
+      }
+    }
+    return result;
+  });
+})();
