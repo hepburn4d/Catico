@@ -9,7 +9,7 @@
 - Hold B for 5× movement speed to scan the atlas quickly.
 - Reserved G for god mode, so keyboard layout 3 now uses T/F/V/H instead of T/F/G/H.
 - Updated README, project status, game design, world-map notes and asset cache-busters.
-- Validation: source changes made; JavaScript syntax, visual rendering, performance and hands-on movement testing still need verification.
+- Validation: JavaScript syntax and source-level feature checks passed. Visual rendering, performance and hands-on movement testing still need verification.
 
 
 ## v0.14.0 – Explicit main menu and deliberate start
