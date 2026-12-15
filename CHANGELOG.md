@@ -2,6 +2,13 @@
 
 All notable project changes are recorded here.
 
+## 2026-12-15 – Placeholder-first prototype direction
+
+- Agreed to use simple coloured blocks and shapes for the first playable mechanics prototype rather than investing in finished character or environment art.
+- Defined pink player blocks with direction markers, green/neutral obstacle blocks, red enemies, flat grass ground and simple debug/attack visuals.
+- Kept placeholder rendering separate from simulation so polished sprites can replace blocks without rewriting gameplay.
+- Prioritised movement, collision, camera response, controller input and the basic auto-attack loop before art production.
+
 ## 2026-12-15 – Cat adventure design refinement
 
 - Refined the visual direction to a slightly angled three-quarter top-down pixel-art perspective so cat faces and expressions remain visible.
