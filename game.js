@@ -207,6 +207,8 @@
     return assets;
   }
   function tileHasPath(tileX,tileY){
+    if(tileY<0||tileY>=WORLD_TILES_Y)return false;
+    const type=worldTerrainAt(tileX,tileY);if(type!=="grass"&&type!=="meadow")return false;
     const field=regionNoise(tileX,tileY,0x4f1bbcdc,10);
     return Math.abs(field-.5)<.043;
   }
@@ -785,7 +787,7 @@
     }
     ctx.restore();
   }
-  function drawWorldAssets(){
+  function drawWorldAssets(time){
     for(const chunk of chunks.values()){
       const offset=Math.round((camera.x-(chunk.terrain[0]?.x||0))/WORLD_WIDTH)*WORLD_WIDTH;
       for(const tile of chunk.terrain){
@@ -1093,7 +1095,7 @@
     if(e.code==="KeyY"&&!e.repeat)togglePlayerMenu(findPlayer("keyboard3"));
     if((e.code==="Digit2"||e.code==="Digit3")&&!e.repeat)joinNextKeyboardPlayer();
     const p1=findPlayer("keyboard1"),p2=findPlayer("keyboard2"),p3=findPlayer("keyboard3");
-    const menuKeys=[["keyboard1",["ArrowUp","ArrowDown","KeyW","KeyS","Space","Escape"]],["keyboard2",["KeyI","KeyK","KeyU","Backspace"]],["keyboard3",["KeyT","KeyG","KeyR","KeyY"]]];
+    const menuKeys=[["keyboard1",["ArrowUp","ArrowDown","KeyW","KeyS","Space","Escape","Enter"]],["keyboard2",["KeyI","KeyK","KeyU","Backspace"]],["keyboard3",["KeyT","KeyG","KeyR","KeyY"]]];
     for(const [source,codes] of menuKeys){const player=findPlayer(source);if(player?.menuOpen&&codes.includes(e.code)){if(wakeFadedMenu(player))return;resetPlayerMenuIdle(player);}}
     if(p1?.menuOpen&&!wasDown){
       if(e.code==="ArrowUp"||e.code==="KeyW")moveMenuFocus(p1,-1);
