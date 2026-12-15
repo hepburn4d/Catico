@@ -37,7 +37,7 @@ The target is 60 FPS on both desktop and Steam Deck, measured on the actual devi
 
 ## Project status
 
-We are at the placeholder-first mechanics prototype planning stage; the playable game has not yet been implemented. See [GAME_DESIGN.md](GAME_DESIGN.md) for the current design and [PROJECT_STATUS.md](PROJECT_STATUS.md) for the next implementation milestone.
+The first playable mechanics sandbox is now in the repository at [prototype/](prototype/); it is ready for initial hands-on testing, but has not yet been validated on target hardware. See [GAME_DESIGN.md](GAME_DESIGN.md) for the current design and [PROJECT_STATUS.md](PROJECT_STATUS.md) for the next implementation milestone.
 
 ## Development principles
 
