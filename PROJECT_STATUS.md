@@ -4,7 +4,7 @@ _Last updated: 2026-12-15_
 
 ## Current phase: First playable game foundation
 
-The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The fixed test arena has now been replaced with an endless, chunk-generated landscape.
+The game is now the root GitHub Pages experience. The former `prototype/` folder has been removed; the playable build lives in the repository root (`index.html`, `style.css`, `game.js`). This is an early playable foundation using placeholder shapes and browser Canvas. The fixed test arena has been replaced with an endless, chunk-generated landscape. Build v0.3.0 adds a starter character menu, independent player pick-up/return, a second keyboard player and idle enemy wandering.
 
 ## Agreed direction
 
@@ -45,32 +45,37 @@ The game is now the root GitHub Pages experience. The former `prototype/` folder
 - [x] Implement an endless chunk-generated placeholder world, eight-direction keyboard/gamepad movement and obstacle collision.
 - [x] Implement controller press-to-join, independent gamepad assignment and diagnostics.
 - [x] Add solo-follow and early co-op centroid/zoom/tether camera behaviour for up to three players.
-- [x] Add enemy pursuit, automatic close-range attacks and a simple cooldown ability.
+- [x] Add enemy pursuit, automatic close-range attacks, a simple cooldown ability and slow idle wandering when no players are nearby.
+- [x] Add the starter Ginger Tabby / Sword & Shield character menu and Play / Return flow.
+- [x] Allow players to pick up their own character into the menu without pausing other players.
+- [x] Add a second keyboard player for local testing (IJKL movement, U ability, 2 to join).
+- [x] Add a visible build version and cache-busted game asset URLs.
+- [x] Fix and verify Player 1 WASD/arrow movement in a browser-like input test.
 - [ ] Tune movement feel, collision, camera and attack balance through hands-on testing.
 - [ ] Expand local play to three controllers and test through Steam Big Picture/SteamOS.
 - [ ] Test Steam Deck built-in controls in the browser.
 - [ ] Test a USB-connected Xbox controller on Steam Deck as a separate player alongside built-in controls.
 - [ ] Record browser/SteamOS mode, Gamepad API mappings, input assignment and measured frame rate for each test setup.
-- [ ] Implement player menus, class/weapon loadouts and active-player camera tracking.
+- [ ] Expand the starter menu into full cat/class selection and player-specific loadouts.
 - [ ] Design and implement host-owned world saves plus portable player profiles.
 - [ ] Prototype nine-heart HUD, per-player difficulty, Easy timeout and Hard permadeath/grave.
-- [ ] Add character selection and local save support.
+- [ ] Add unlocked cat/class selection and local save support.
 - [ ] Replace placeholders with final pixel art only after mechanics are validated.
 - [ ] Verify the root Catico build on GitHub Pages.
 
-## Next milestone: Explore the generated world
+## Next milestone: Validate the new menu and local co-op controls
 
-Walk in each direction and confirm the camera keeps following, new terrain appears smoothly, obstacles remain solid and enemies appear as you travel. Check that returning to previously visited areas does not regenerate or reset their current-session state. Then continue with hands-on controller and co-op testing.
+Open the character menu, press Play, move Player 1 with WASD, add Player 2 with 2 and move them with IJKL. Pick up one player with Escape/Pause or Backspace and confirm the other can continue. Pick up everyone and watch enemies amble around. Also confirm the build label at the bottom says v0.3.0.
 
 Use Catico to answer these practical questions before expanding the game:
 
-1. Does the world continue generating as you walk beyond the starting area in every direction?
-2. Does eight-direction movement feel responsive at the current speed?
-3. Do obstacle sizes and collision boundaries feel fair?
-4. Is the automatic attack range and cooldown understandable while moving?
-5. Does the camera remain comfortable with two or three players at different distances?
+1. Do the menu and Play / Return flow feel clear?
+2. Do WASD and IJKL both move their own cats reliably?
+3. Does picking up one cat leave the other player in control?
+4. Does the world continue generating, and do enemies wander when the party is away?
+5. Does the camera remain comfortable with two players at different distances?
 
-Suggested first test: join with keyboard, explore away from the starting area in several directions, move around obstacles and approach the red enemies. Then test one controller, followed by two independent controllers. On Steam Deck, test the built-in controls and USB Xbox controller together. Use Diagnostics to record what the browser actually detects.
+Suggested first test: use the keyboard for both players, try the independent menus, then test one controller followed by two independent controllers. On Steam Deck, test the built-in controls and USB Xbox controller together. Use Diagnostics to record what the browser actually detects.
 
 After feedback, tune movement, collision, attack balance and camera behaviour. Then expand the core game systems in small playable steps.
 
@@ -80,5 +85,5 @@ After feedback, tune movement, collision, attack balance and camera behaviour. T
 - GitHub Pages settings and public deployment have not been verified.
 - The current Catico build has not yet been manually tested in a browser, Steam Big Picture/SteamOS, Steam Deck or with a USB Xbox controller. Its displayed FPS is an in-game estimate, not a verified performance result.
 - The current game uses browser Canvas with no external runtime dependency. Procedural chunks are generated for the current session only; world persistence and save/load are not implemented. Phaser 3 remains a provisional option for the fuller game and has not been installed or verified.
-- The current build has only basic combat and camera/co-op logic. Character progression, player menus, difficulty/lives, save features and the full game systems are not implemented.
+- The current build has only a starter character menu and basic combat/camera/co-op logic. Full character/class selection, loadouts, difficulty/lives, save features and the wider RPG systems are not implemented.
 - The final cat roster, classes, personalities, story details and future mobile/online support remain design concepts to refine.
