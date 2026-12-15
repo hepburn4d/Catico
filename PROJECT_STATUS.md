@@ -58,19 +58,18 @@ The repository contains the responsive Coming Soon landing page plus a first pla
 - [ ] Replace placeholders with final pixel art only after mechanics are validated.
 - [ ] Publish first playable build on GitHub Pages.
 
-## Next milestone: Test and tune the sandbox
+## Next milestone: Hands-on sandbox testing
 
-Use the current sandbox to validate:
-- a pink player block with a facing/direction indicator;
-- green obstacle/tree blocks with collision;
-- a flat grass-coloured arena and optional subtle grid;
-- red block enemies and simple visual attack effects;
-- solo following camera and smooth eight-direction movement;
-- keyboard support and independently assigned gamepads;
-- one basic automatic Sword and Shield attack;
-- a small controller diagnostics/join screen.
+Use the prototype to answer four practical questions before expanding the game:
 
-Tune movement speed, acceleration, collision size, camera smoothing, attack range and cooldown as configuration values. Once the solo controls feel good, add a second controller and test co-op framing and tether before moving to three players.
+1. Does eight-direction movement feel responsive at the current speed?
+2. Do the obstacle sizes and collision boundaries feel fair?
+3. Is the automatic attack range and cooldown understandable while moving?
+4. Does the camera remain comfortable with two or three players at different distances?
+
+Suggested first test: join with keyboard, move around every obstacle and approach the red enemies. Then test one controller, followed by two independent controllers. On Steam Deck, test the built-in controls and USB Xbox controller together. Use Diagnostics to record what the browser actually detects.
+
+After feedback, tune movement, collision, attack balance and camera behaviour. Only then should we decide whether to expand the combat prototype or move to the next systems.
 
 ## Known limitations
 
