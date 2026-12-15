@@ -25,7 +25,7 @@ A cat knocks an ancient jar off a shelf and accidentally releases an ancient evi
 
 ## First platform and controls
 
-The first target is a desktop browser launched through Steam Big Picture as a non-Steam shortcut. The initial focus is one to three local players on one computer, using separate controllers such as 8BitDo. Keyboard input will also be available for solo development and testing. Mobile touch and remote multiplayer are later phases.
+The first target is a browser launched through Steam Big Picture/SteamOS, with one to three local players on one computer. The Steam Deck is an explicit test target: we will test its built-in controls and a USB-connected Xbox controller, as well as desktop controllers such as 8BitDo. Keyboard input will also be available for solo development and testing. Mobile touch and remote multiplayer are later phases.
 
 ## Progression and co-op
 
@@ -33,7 +33,7 @@ The world is established by its host, while every player keeps an individual pro
 
 ## Performance and display
 
-The desktop target is 60 FPS, with the game adapting to the full available screen while preserving the proportions and clarity of its pixel graphics. Graphics preferences will let players favour performance or visual quality and adjust optional effects such as particles and screen shake. These are targets for the planned game; they are not implemented or tested yet.
+The target is 60 FPS on both desktop and Steam Deck, measured on the actual devices. The game will adapt to the available viewport. The desktop target is 60 FPS, with the game adapting to the full available screen while preserving the proportions and clarity of its pixel graphics. Graphics preferences will let players favour performance or visual quality and adjust optional effects such as particles and screen shake. These are targets for the planned game; they are not implemented or tested yet.
 
 ## Project status
 
