@@ -88,9 +88,15 @@
   }
   function makePlayer(source, gamepadIndex=null, joined=false){
     let index;
-    if(source==="keyboard1")index=0;
-    else if(source==="keyboard2")index=1;
-    else index=[0,1,2].find(slot=>!players.some(p=>p.slot===slot));
+    const preferred=source==="keyboard1"?0:source==="keyboard2"?1:null;
+    if(preferred!==null){
+      const occupant=players.find(p=>p.slot===preferred);
+      if(occupant){
+        const free=[2,1,0].find(slot=>!players.some(p=>p!==occupant&&p.slot===slot));
+        if(free!==undefined){occupant.slot=free;occupant.label="Player "+(free+1);}
+      }
+      index=preferred;
+    }else index=[0,1,2].find(slot=>!players.some(p=>p.slot===slot));
     if(index===undefined)index=players.length;
     const p={id:nextPlayerId++,slot:index,label:"Player "+(index+1),x:0,y:0,
       vx:0,vy:0,faceX:1,faceY:0,r:15,speed:230,hp:5,maxHp:5,attackTimer:.2,abilityTimer:0,
@@ -135,6 +141,7 @@
       if(!p.menuOpen)continue;
       let panel=Array.from(playerMenusEl.children).find(n=>Number(n.dataset.playerId)===p.id);
       if(!panel)panel=createPlayerMenu(p);
+      panel.className="player-menu corner-"+Math.min(p.slot,2);
       panel._hearts.textContent="Hearts: "+ "♥ ".repeat(p.hp)+"♡ ".repeat(Math.max(0,p.maxHp-p.hp));
       panel._catButton.classList.toggle("selected",p.characterSelected);
       panel._catButton.setAttribute("aria-pressed",String(p.characterSelected));
