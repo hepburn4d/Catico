@@ -29,7 +29,7 @@ Each player can be picked up independently while the world continues for anyone 
 ## Current build
 
 The root page is the live Catico game. The first player character now uses an original pixel-art grey tabby soldier, wearing silver armour and a red scarf-cape and carrying a sword and paw-emblem shield. Front, back and side-facing views are included; left-facing movement mirrors the side view. Trees/obstacles and enemies still use simple prototype artwork.
-- The fixed authored atlas contains continents, polar climates, forests, deserts, rivers and mountains. Water and mountains block player movement by default; press **G** to toggle god mode and pass through terrain while exploring. Hold **B** for 5× movement speed. Enemies continue to respect terrain obstacles.
+- The fixed authored atlas contains continents, polar climates, forests, deserts, rivers and mountains. Water and mountains block player movement by default; press **G** to toggle god mode and pass through terrain while exploring. Hold **keyboard B** for 5× movement speed. Enemies continue to respect terrain obstacles.
 - The world wraps east/west; the north and south ends are polar boundaries.
 - The starting meadow is at X81920, Y40960 near the expanded map centre. Water and mountains block players by default; use G for god mode when scanning the map.
 - Green fields now use a lightweight static, seed-varied grass texture instead of animated individual blades. Seeded trees, bushes, rocks, reeds and winding footpaths add variety. Regional palettes and vegetation density drift gradually across the map. Ocean and river tiles have continuously moving water highlights. Decoration is rebuilt from the saved world seed, so returning to an area produces the same layout.
@@ -121,7 +121,7 @@ On a phone or tablet with a touchscreen, choose **Join on this touchscreen**. Us
 - Fragment collection and rescued-cat records are saved in the shared local world save. A fragment/cat already collected in that world does not respawn after a reload.
 - Rescued cats unlock playable cat types in each active local player's own profile: Tuxedo, Calico, Black Cat and Siamese join Ginger Tabby.
 - Three jar fragments unlock Ranger; six unlock Mage. Class unlocks are recorded per player profile and shared with active local party members who take part in the find.
-- The menu now cycles through each player's unlocked cats and classes. Cat choice changes the placeholder cat colour; class choice changes attack range, cadence, damage and Paw Power behaviour.
+- The menu now cycles through each player's unlocked cats and classes. Cat choice changes the placeholder cat colour; class choice changes attack range, cadence, damage and automatic attack behaviour.
 - Added possessed rabbit, fox and boar enemies with different speed, size and health, plus distinct placeholder silhouettes.
 
 All artwork remains original placeholder geometry. Rescue and fragment spawn rates, unlock thresholds and class balance are first-pass tuning values.
