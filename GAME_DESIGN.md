@@ -83,7 +83,7 @@ This is a starting brainstorm, not a locked roster. Class balance, unlock condit
 
 Keep the controls deliberately simple:
 
-- **Movement:** virtual joystick on touch, left stick/D-pad on gamepad, WASD/arrow keys on keyboard.
+- **Movement:** virtual joystick on touch, left stick/D-pad on gamepad, WASD/arrow keys for keyboard Player 1 and IJKL for a second keyboard test player.
 - **Button 1:** changes/selects the current attack type or attack mode.
 - **Button 2:** changes/selects or activates an ability option.
 
@@ -179,7 +179,7 @@ Each player can independently open a compact, unobtrusive personal menu while th
 - The menu allows a player to change to any class they have personally unlocked and equip any weapon they have personally found/unlocked.
 - Menus remain small and unobtrusive so they do not obscure active players' gameplay.
 
-The initial party-selection menu uses the same character-selection concepts: choose available cats, confirm with **Done**, and drop into the world. During play, each player's menu is independently available. The exact touch/controller shortcut and visual layout will be prototyped.
+The initial menu currently presents the starter Ginger Tabby with Sword and Shield and a **Play** action. The full cat/class selection roster will grow into this screen as unlocks are implemented. During play, each player's menu is independently available; Player 1 can open it with Escape/Pause, and the second keyboard test player can use Backspace. The exact touch/controller shortcut and visual layout will be prototyped.
 
 ## 11. Shared worlds and personal progression
 
@@ -291,6 +291,7 @@ The first implementation is a **mechanics prototype**, not an art-production mil
 - A simple enemy and one automatic Sword and Shield attack, visualised with basic shapes, hit flashes and range/cooldown indicators.
 - A first pass at the two-button attack/ability interaction.
 - A lightweight controller join/diagnostics view so controller detection and assignment can be tested before adding more players.
+- A starter character menu with Play / Return behaviour, independent player pick-up, a keyboard Player 2 test mapping (IJKL/U), and slow enemy wandering when no player is nearby.
 
 First make one controller feel good. Then add a second player and validate the co-op centroid camera, zoom limit, player tether and cohesion feedback. Expand to three players after the two-player experience is stable. Add complex menus, progression and save systems later.
 
