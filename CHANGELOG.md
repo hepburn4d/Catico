@@ -1,5 +1,17 @@
 # Catico — Changelog
 
+## v0.11.0 – Giant atlas and controller-friendly menus
+
+- Expanded the cylindrical atlas from 16,384 × 8,192 to 163,840 × 81,920 world units: ten times each dimension and 100 times the area.
+- Scaled authored encounter coordinates and moved the starting meadow to X81920, Y40960; retained normalised continent, biome and climate geography.
+- Added a Player 1-only Exit Game menu option that attempts `window.close()` and explains the browser restriction when a tab cannot close itself.
+- Added left analogue-stick menu navigation alongside D-pad navigation for gamepads.
+- Made the currently focused menu action much more visually prominent.
+- Kept the minimap as a coarse whole-world overview and cached its fog layer for performance.
+- Migrated v0.10.0 atlas saves and player positions into the new world, retained progression, reset explored-sector fog and backed up the previous atlas save locally.
+- Recorded successful family testing of three simultaneous PC controllers. Browser close behaviour, stick navigation on physical devices and Steam Deck remain to be tested.
+- Validation: JavaScript and map-data syntax checks and authored-feature bounds checks passed.
+
 ## v0.10.0 – Expanded atlas and open-terrain testing
 
 - Doubled the fixed cylindrical atlas width and height to 16,384 × 8,192 world units (four times the area), with 32 × 16 streamed sectors.
