@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const BUILD_VERSION = "0.24.0";
+  const BUILD_VERSION = "0.25.0";
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d", { alpha: false });
   const welcome = document.getElementById("welcome");
@@ -235,12 +235,6 @@
     }
     return assets;
   }
-  function tileHasPath(tileX,tileY){
-    if(tileY<0||tileY>=WORLD_TILES_Y)return false;
-    const type=worldTerrainAt(tileX,tileY);if(type!=="grass"&&type!=="meadow")return false;
-    const field=regionNoise(tileX,tileY,0x4f1bbcdc,10);
-    return Math.abs(field-.5)<.043;
-  }
   function ensureChunk(cx,cy){
     if(cy<0||cy>=WORLD_SECTORS_Y)return;
     const canonicalX=((cx%WORLD_SECTORS_X)+WORLD_SECTORS_X)%WORLD_SECTORS_X;
@@ -250,8 +244,8 @@
     for(let ty=0;ty<SECTOR_TILES;ty++)for(let tx=0;tx<SECTOR_TILES;tx++){
       const tileX=canonicalX*SECTOR_TILES+tx,tileY=cy*SECTOR_TILES+ty;
       const type=worldTerrainAt(tileX,tileY),x=left+tx*TILE_SIZE,y=top+ty*TILE_SIZE;
-      const region=makeRegionProfile(tileX,tileY),path=type==="grass"||type==="meadow"?tileHasPath(tileX,tileY):false;
-      chunk.terrain.push({tileX,tileY,x,y,type,region,path,assets:makeTileAssets(type,tileX,tileY,region,path)});
+      const region=makeRegionProfile(tileX,tileY);
+      chunk.terrain.push({tileX,tileY,x,y,type,region,texture:makePixelTerrainTexture(type,tileX,tileY),assets:makeTileAssets(type,tileX,tileY,region,false)});
       if(type==="mountain")chunk.obstacles.push({x:x+7,y:y+7,w:TILE_SIZE-14,h:TILE_SIZE-14,terrain:"mountain"});
       else if(type==="ocean"||type==="river")chunk.obstacles.push({x,y,w:TILE_SIZE,h:TILE_SIZE,terrain:"water"});
     }
@@ -971,31 +965,49 @@
     }
   }
   buildMinimap();
-  function makeGroundTexture(isMeadow,variant){
-    const texture=document.createElement("canvas");
-    texture.width=TILE_SIZE;texture.height=TILE_SIZE;
+  // Small, deterministic pixel-noise textures are generated only for loaded terrain tiles.
+  // Every tile has its own seed, so revisiting a sector recreates the exact same grain.
+  const TERRAIN_TEXTURE_PALETTES={
+    grass:["#78ad59","#86bd65","#94c96e","#699e50","#a0cb75"],
+    meadow:["#9fbd70","#b2cb7c","#c4d58a","#83a85e","#d1d995"],
+    forest:["#376b43","#427b49","#518a50","#315d3d","#679b55"],
+    beach:["#d9bd7f","#e7cf96","#f0dba9","#c9a96f","#f5e4b8"],
+    desert:["#c69c59","#d7b36f","#e2c27b","#b8894e","#ecd08b"],
+    "rocky-shore":["#727b78","#89918a","#a2a69a","#626d6c","#b2b4a6"],
+    cliff:["#555f60","#687273","#7b8580","#485455","#92968a"],
+    mountain:["#69716d","#7c8580","#90968a","#555f5d","#a5a99b"],
+    tundra:["#a7bca5","#b9cbb1","#d0d8bd","#91aa9d","#e0dfc7"],
+    ice:["#c8e1df","#d9ece5","#edf2e5","#a9d0d5","#f5f3e6"],
+    snow:["#d7e2d6","#e7eadb","#f3f0df","#bdcfca","#faf5e8"]
+  };
+  function makePixelTerrainTexture(type,tileX,tileY){
+    const palette=TERRAIN_TEXTURE_PALETTES[type];if(!palette)return null;
+    const texture=document.createElement("canvas");texture.width=32;texture.height=32;
     const textureCtx=texture.getContext("2d");
-    const colours=isMeadow?["#d8e7a0","#719d58","#b4cf7d","#e4d69a"]:["#c4df8d","#5f9950","#91bd68","#d2df91"];
-    for(let i=0;i<58;i++){
-      const x=Math.floor(seededValue(variant*17+i,i*7,0x612a)*TILE_SIZE);
-      const y=Math.floor(seededValue(variant*23+i,i*13,0x612b)*TILE_SIZE);
-      const width=1+(seededValue(i,variant,0x612c)>.82?1:0);
-      textureCtx.fillStyle=colours[Math.floor(seededValue(i,variant,0x612d)*colours.length)];
-      textureCtx.fillRect(x,y,width,1);
+    const base=palette[0];textureCtx.fillStyle=base;textureCtx.fillRect(0,0,32,32);
+    // Low-frequency patches make the surface read as natural material, not confetti.
+    for(let patch=0;patch<18;patch++){
+      const px=Math.floor(seededValue(tileX*37+patch,tileY*29,0x7301)*32);
+      const py=Math.floor(seededValue(tileX*41,tileY*31+patch,0x7302)*32);
+      const width=2+Math.floor(seededValue(tileX+patch,tileY,0x7303)*5);
+      const height=2+Math.floor(seededValue(tileX,tileY+patch,0x7304)*4);
+      const colour=palette[1+Math.floor(seededValue(tileX*11+patch,tileY*7,0x7305)*(palette.length-1))];
+      textureCtx.fillStyle=colour;textureCtx.fillRect(px,py,width,height);
+    }
+    // Fine 1-pixel flecks add grain while keeping each material's larger patches legible.
+    for(let i=0;i<115;i++){
+      const px=Math.floor(seededValue(tileX*97+i,tileY*53,0x7311)*32);
+      const py=Math.floor(seededValue(tileX*61,tileY*89+i,0x7312)*32);
+      const colour=palette[1+Math.floor(seededValue(tileX+i,tileY-i,0x7313)*(palette.length-1))];
+      textureCtx.fillStyle=colour;textureCtx.fillRect(px,py,1,1);
     }
     return texture;
   }
-  const GROUND_TEXTURES={
-    grass:Array.from({length:4},(_,i)=>makeGroundTexture(false,i)),
-    meadow:Array.from({length:4},(_,i)=>makeGroundTexture(true,i))
-  };
   function drawGroundTexture(tile,x,y){
-    const variants=GROUND_TEXTURES[tile.type];
-    if(!variants)return;
-    const variant=Math.floor(seededValue(tile.tileX,tile.tileY,0x72a1)*variants.length);
-    ctx.globalAlpha=.34;
-    ctx.drawImage(variants[variant],x,y);
-    ctx.globalAlpha=1;
+    if(!tile.texture)return;
+    ctx.save();ctx.imageSmoothingEnabled=false;ctx.globalAlpha=.92;
+    ctx.drawImage(tile.texture,x,y,TILE_SIZE,TILE_SIZE);
+    ctx.restore();
   }
   function drawWaterMotion(tile,x,y,time){
     const river=tile.type==="river",speed=river?.0018:.00105;
@@ -1008,19 +1020,6 @@
         if(step===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
       }
       ctx.stroke();
-    }
-    ctx.restore();
-  }
-  function drawPathTile(tile,x,y){
-    const cx=x+TILE_SIZE/2,cy=y+TILE_SIZE/2;
-    ctx.save();ctx.strokeStyle=tile.type==="forest"?"#9a8967":"#b9a37b";ctx.fillStyle=tile.type==="forest"?"#9a8967":"#b9a37b";
-    ctx.globalAlpha=.72;ctx.lineWidth=13;ctx.lineCap="round";ctx.beginPath();ctx.arc(cx,cy,2,0,TAU);ctx.fill();
-    const neighbours=[[0,-1],[1,0],[0,1],[-1,0]];
-    for(const [dx,dy] of neighbours){
-      const nx=tile.tileX+dx,ny=tile.tileY+dy;
-      if(ny<0||ny>=WORLD_TILES_Y||!tileHasPath(nx,ny))continue;
-      const ex=cx+dx*TILE_SIZE,ey=cy+dy*TILE_SIZE;
-      ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(ex,ey);ctx.stroke();
     }
     ctx.restore();
   }
@@ -1064,7 +1063,6 @@
         const base=TERRAIN_COLOURS[tile.type]||"#86bd69";
         ctx.fillStyle=blendHex(base,tile.region.tint,.13);
         ctx.fillRect(x,y,TILE_SIZE+1,TILE_SIZE+1);
-        if(tile.path)drawPathTile(tile,x,y);
         if(tile.type==="ocean"||tile.type==="river")drawWaterMotion(tile,x,y,time);
         else drawGroundTexture(tile,x,y);
       }
