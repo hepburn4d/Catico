@@ -1,5 +1,11 @@
 # Catico — Changelog
 
+## v0.6.1 – Player 2 join guidance
+
+- Added an on-screen prompt in the opposite corner after Player 1 joins, so a second player can see how to join without returning to the welcome screen.
+- Listed both late-join methods: press any button on a second controller, or press 2 on the keyboard.
+- Included keyboard Player 2's IJKL movement and U ability reminder; the prompt disappears once Player 2 joins.
+
 ## v0.6.0 – Rescue and discovery progression
 
 - Added deterministic jar-fragment and stranded-cat pickups to procedural chunks, collected by proximity.
