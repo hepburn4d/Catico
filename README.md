@@ -2,7 +2,7 @@
 
 **Catico** is a family-made browser game about cats saving the world. The long-term vision is a colourful three-quarter top-down pixel-art action RPG for solo play and local co-op with up to three players.
 
-The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.6.1**; its version is also shown at the bottom of the game screen:
+The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.6.2**; its version is also shown at the bottom of the game screen:
 
 **https://hepburn4d.github.io/Catico/**
 
@@ -99,6 +99,11 @@ Saves are local to the browser/device. They are not cloud-synchronised or shared
 
 On a phone or tablet with a touchscreen, choose **Join on this touchscreen**. Use the virtual joystick at the lower left to move, **Paw Power** at the lower right to use the ability, and **Menu** above it to pick up or return your cat. Landscape orientation is recommended. Keyboard and controller controls remain available.
 
+
+## v0.6.2 — Smooth co-op tether
+
+- Replaced the abrupt movement clamp with a smooth slowdown curve as players move away from the party.
+- Outward movement starts easing at 420 world units and reaches a full stop at 620; movement back towards teammates is never restricted.
 
 ## v0.6.1 — Clear Player 2 join prompt
 
