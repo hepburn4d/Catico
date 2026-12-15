@@ -11,6 +11,8 @@ The repository currently contains a responsive Coming Soon landing page and the 
 - Browser-based three-quarter top-down cat adventure, with the final visual target being colourful pixel art.
 - **Prototype art is deliberately temporary:** player cats are pink blocks with a direction marker; trees/obstacles are green or neutral blocks; enemies are red blocks; ground is a flat grass colour; items use distinct simple shapes.
 - Keep rendering separate from simulation so placeholder blocks can later be replaced by cat sprites and environment art without rewriting gameplay.
+- Target 60 FPS on the desktop setup; use the full available viewport while preserving world/sprite proportions and crisp pixel rendering.
+- Provide player-selectable graphics preferences, including Performance/Quality presets and controls for optional effects and reduced motion.
 - First target is a desktop browser launched through Steam Big Picture as a non-Steam shortcut, with one to three local players using controllers.
 - Solo play and a target of up to three local players.
 - Camera: smooth solo player-follow; co-op centroid framing, controlled zoom-out, a maximum separation tether and proximity bonus.
@@ -37,6 +39,7 @@ The repository currently contains a responsive Coming Soon landing page and the 
 - [x] Capture shared-world ownership and portable personal progression.
 - [x] Capture nine-heart lives system and per-player Easy/Hard consequences.
 - [x] Agree placeholder-first development and separation of rendering from mechanics.
+- [x] Set 60 FPS as the target, full-viewport responsive presentation and configurable graphics preferences.
 - [ ] Confirm GitHub Pages deployment settings and verify the public page.
 - [ ] Implement Phaser game shell and placeholder test arena.
 - [ ] Implement solo movement, collision and following camera.
@@ -70,7 +73,7 @@ Tune movement speed, acceleration, collision size, camera smoothing, attack rang
 
 - The current site is a static Coming Soon page, not a playable game.
 - GitHub Pages settings and public deployment have not been verified.
-- No browser, Steam Big Picture or controller testing has been performed.
+- No browser, Steam Big Picture, frame-rate, full-screen scaling or controller testing has been performed.
 - Phaser 3 is provisional and has not yet been installed or verified.
 - No combat, character progression, camera logic, co-op, player menus, difficulty/lives or save features are implemented.
 - The final cat roster, classes, personalities, story details and future mobile/online support remain design concepts to refine.
