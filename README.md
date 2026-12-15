@@ -2,7 +2,7 @@
 
 **Catico** is a family-made browser game about cats saving the world. The long-term vision is a colourful three-quarter top-down pixel-art action RPG for solo play and local co-op with up to three players.
 
-The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.7.0**; its version is also shown at the bottom of the game screen:
+The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.8.0**; its version is also shown at the bottom of the game screen:
 
 **https://hepburn4d.github.io/Catico/**
 
@@ -33,7 +33,7 @@ The root page is the live Catico game. This first playable build is intentionall
 - There is no fixed arena edge: keep walking and the camera follows into newly generated areas.
 - The opening area is kept clear so players can get moving before meeting enemies.
 
-The current build includes individual player menus with cat/class selection, visible Ranger arrows and Mage orbs that travel to enemies before applying damage, join-order corner assignment for three players and three non-overlapping keyboard layouts, a persistent exploration loop with collectible jar fragments and rescued cats, three combat classes, five playable cat types including the starter, three corrupted animal enemy variants, independent player profiles and world saves, keyboard/controller/touchscreen controls, and the existing local co-op camera and combat foundation. The build number is shown at the bottom of the screen.
+The current build includes individual player menus with cat/class selection, visible Ranger arrows and Mage orbs that travel to enemies before applying damage, join-order corner assignment for three players and three non-overlapping keyboard layouts, a persistent exploration loop with collectible jar fragments and rescued cats, three combat classes, five playable cat types including the starter, three corrupted animal enemy variants, independent player profiles and world saves, keyboard/controller/touchscreen controls, and the existing local co-op camera and combat foundation. The build number is centred at the bottom of the screen.
 
 This is an early playable foundation, not the full RPG yet. The world seed, discovered chunks and defeated enemy spawns now persist locally, but most world state and story progression are not yet implemented. Player profiles locally retain position, hearts, unlocked cats/classes and selected cat/class; cloud sync and cross-device progression are not implemented. The prototype roster currently includes Ginger Tabby plus unlockable Tuxedo, Calico, Black Cat and Siamese cats, and Sword & Shield, Ranger and Mage classes. Ranger unlocks after three jar fragments and Mage after six. This is an initial progression slice, not the full target roster of around 20 classes. Equipment, missions, bosses, the full lives/difficulty system, all 20 planned classes, cloud saves and online play are not implemented. The current implementation uses browser Canvas and has no external runtime dependencies. We can decide whether to move to Phaser or keep the lightweight custom renderer as the game grows.
 
@@ -129,3 +129,10 @@ When two or more active cats stay within 220 world units of an ally, they build 
 Ranger auto-attacks now fire a visible arrow and Mage auto-attacks launch a glowing orb. Both travel towards the selected enemy and apply damage only when they arrive. A small impact effect marks the hit. Sword & Shield remains a direct close-range attack.
 
 Players are assigned screen corners in the order they join, no matter whether they use a controller, keyboard or touchscreen. Opening a player's menu brings that player back to their own corner; other players keep their corners. Keyboard layouts are allocated to the next available set: WASD / Space / Escape, IJKL / U / Backspace, then TFGH / R / Y. These are keyboard layout numbers, not fixed player numbers. Press 2 or 3, or click the in-game join button, to add the next available keyboard player during a session. This makes WASD available to the third player when two controllers have joined first.
+
+
+## v0.8.0 — Safer spawning and cleaner screen layout
+
+New and returning cats now spawn at a clear position near the active party. The game checks generated terrain, nearby enemies and other players before choosing a position, so a player should not appear inside an obstacle or directly on top of a teammate. A returning solo player resumes near their saved location, and the camera centres on that position rather than sweeping across the map to catch up. The drop-in animation now finishes at the cat's actual world position.
+
+The placeholder direction arrow has been removed from cats. The top-left Catico wordmark is hidden during play; FPS, save status, diagnostics and fullscreen controls sit at the bottom-right. The build number is centred along the bottom edge and layered above the lower screen shading.
