@@ -2,7 +2,7 @@
 
 **Catico** is a family-made browser game about cats saving the world. The long-term vision is a colourful three-quarter top-down pixel-art action RPG for solo play and local co-op with up to three players.
 
-The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.6.2**; its version is also shown at the bottom of the game screen:
+The game now lives directly at the repository root and is served from the main GitHub Pages address. The current playable build is **v0.7.0**; its version is also shown at the bottom of the game screen:
 
 **https://hepburn4d.github.io/Catico/**
 
@@ -13,16 +13,15 @@ Join with a controller or keyboard. Each player gets a separate menu in their ow
 - **Player 1 movement:** WASD or arrow keys.
 - **Player 1 ability:** Space.
 - **Keyboard Player 1 menu:** Escape opens/closes Player 1's own menu. Use W/S or arrows to move between cat, class and drop-in choices; Space or Enter confirms.
-- **Join Player 2 after the game has started:** press any button on a second controller, or press **2** on the keyboard. An on-screen prompt appears in the opposite corner until Player 2 joins.
-- **Keyboard Player 2 movement:** IJKL; Paw Power: U.
-- **Player 2 movement:** IJKL.
-- **Player 2 ability:** U.
-- **Keyboard Player 2 menu:** Backspace opens/closes Player 2's own menu. Use I/K to move between cat, class and drop-in choices; U confirms.
+- **Join the next player after the game has started:** press any button on an unassigned controller, or press **2** / **3** on the keyboard. The next player always receives the next free screen corner, regardless of input type.
+- **Keyboard layouts are assigned in order of availability:** WASD / Space / Escape; IJKL / U / Backspace; TFGH / R / Y. If two controllers join first, the next keyboard player gets WASD.
+- **Keyboard Player 2 menu:** Backspace opens/closes that player's own menu. Use I/K to move between cat, class and drop-in choices; U confirms.
+- **Keyboard Player 3 menu:** Y opens/closes that player's own menu. Use T/G to move between choices; R confirms.
 - **Controller:** press any button on an unassigned controller to open that player's corner menu. Use the D-pad and primary button (standard Gamepad button 0) to cycle cats/classes and drop into the world. The controller's Menu/Start button (standard Gamepad button 9) opens or closes only that player's menu.
 - **Diagnostics:** F3 opens the controller panel.
 - **Fullscreen:** use the Fullscreen button.
 
-Each player can be picked up independently while the world continues for anyone still playing. The global Pause button has been removed so one player cannot accidentally open another player's menu. When no players are in the world, enemies wander slowly rather than standing still. Up to three local players can join; keyboard Player 2 is a testing aid and uses IJKL so both players can play on one keyboard.
+Each player can be picked up independently while the world continues for anyone still playing. The global Pause button has been removed so one player cannot accidentally open another player's menu. When no players are in the world, enemies wander slowly rather than standing still. Up to three local players can join. Keyboard layouts are allocated to whichever player joins with a keyboard, so controllers and keyboard players can join in any order without taking another player's corner.
 
 
 ## Current build
@@ -36,7 +35,7 @@ The root page is the live Catico game. This first playable build is intentionall
 - There is no fixed arena edge: keep walking and the camera follows into newly generated areas.
 - The opening area is kept clear so players can get moving before meeting enemies.
 
-The current build includes individual player menus with cat/class selection, a persistent exploration loop with collectible jar fragments and rescued cats, three combat classes, five playable cat types including the starter, three corrupted animal enemy variants, independent player profiles and world saves, keyboard/controller/touchscreen controls, and the existing local co-op camera and combat foundation. The build number is shown at the bottom of the screen.
+The current build includes individual player menus with cat/class selection, visible Ranger arrows and Mage orbs that travel to enemies before applying damage, join-order corner assignment for three players and three non-overlapping keyboard layouts, a persistent exploration loop with collectible jar fragments and rescued cats, three combat classes, five playable cat types including the starter, three corrupted animal enemy variants, independent player profiles and world saves, keyboard/controller/touchscreen controls, and the existing local co-op camera and combat foundation. The build number is shown at the bottom of the screen.
 
 This is an early playable foundation, not the full RPG yet. The world seed, discovered chunks and defeated enemy spawns now persist locally, but most world state and story progression are not yet implemented. Player profiles locally retain position, hearts, unlocked cats/classes and selected cat/class; cloud sync and cross-device progression are not implemented. The prototype roster currently includes Ginger Tabby plus unlockable Tuxedo, Calico, Black Cat and Siamese cats, and Sword & Shield, Ranger and Mage classes. Ranger unlocks after three jar fragments and Mage after six. This is an initial progression slice, not the full target roster of around 20 classes. Equipment, missions, bosses, the full lives/difficulty system, all 20 planned classes, cloud saves and online play are not implemented. The current implementation uses browser Canvas and has no external runtime dependencies. We can decide whether to move to Phaser or keep the lightweight custom renderer as the game grows.
 
@@ -125,3 +124,10 @@ All artwork remains original placeholder geometry. Rescue and fragment spawn rat
 ### Pack Bond co-op bonus
 
 When two or more active cats stay within 220 world units of an ally, they build a positive Pack Bond. At close range this gives up to 10% more attack/ability damage and up to 10% faster attack and ability recovery. A subtle ring and **PACK BOND** HUD label show when the bonus is active. There is no penalty for separating; the bonus simply fades away.
+
+
+## v0.7.0 — Ranged attack feedback and three-player joining
+
+Ranger auto-attacks now fire a visible arrow and Mage auto-attacks launch a glowing orb. Both travel towards the selected enemy and apply damage only when they arrive. A small impact effect marks the hit. Sword & Shield remains a direct close-range attack.
+
+Players are assigned screen corners in the order they join, no matter whether they use a controller, keyboard or touchscreen. Opening a player's menu brings that player back to their own corner; other players keep their corners. Keyboard layouts are allocated to the next available set: WASD / Space / Escape, IJKL / U / Backspace, then TFGH / R / Y. Press 2 or 3 to add the next available keyboard player during a session. This makes WASD available to the third player when two controllers have joined first.
