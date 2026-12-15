@@ -6,7 +6,7 @@
 - Replaced the pink player placeholder block with the sprite; side view mirrors for left-facing movement.
 - Kept a simple placeholder fallback if the sprite fails to load.
 - Updated build/cache versions and project documentation; recorded the original project artwork in the asset register.
-- Validation: JavaScript syntax and source-level checks pending; browser rendering and animation feel need hands-on review.
+- Validation: JavaScript syntax and source-level checks passed. Browser rendering, visual scale and movement readability still need hands-on review.
 
 
 ## v0.15.0 – Performance-friendly ground and map-testing controls
