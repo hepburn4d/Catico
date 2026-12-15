@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#14272b">
   <meta name="description" content="Catico — a family-made cat adventure. Explore, fight and play together.">
   <title>Catico — A Cat Adventure</title>
-  <link rel="stylesheet" href="style.css?v=0.19.0">
+  <link rel="stylesheet" href="style.css?v=0.20.0">
 </head>
 <body>
   <main id="game-shell">
@@ -42,9 +42,9 @@
         </div>
         <section id="title-settings-panel" class="title-settings-panel hidden">
           <h2>Settings &amp; Controls</h2>
-          <p>Play with one to three controllers. The first controller to press a button can navigate this menu. Use the D-pad or left stick to move and A to select.</p>
-          <p><strong>Keyboard:</strong> WASD / arrows to move · Space for Paw Power · Escape for your player menu.</p>
-          <p><strong>Map testing:</strong> G on keyboard or Y on controller toggles god mode (ignore water and mountains). You can also use the GOD MODE button · hold B for 5× movement speed.</p>
+          <p>Play with one to four controllers. The first controller to press a button can navigate this menu. Use the D-pad or left stick to move and A to select.</p>
+          <p><strong>Keyboard:</strong> WASD / arrows to move · Space jump · Q focus attack · E mob ability · N special · Escape menu.</p>
+          <p><strong>Map testing:</strong> G on keyboard or controller Select/Back toggles god mode (ignore water and mountains). You can also use the GOD MODE button · hold B for 5× movement speed.</p>
           <div class="title-options">
             <button id="settings-fullscreen" class="secondary title-option" type="button">Toggle Fullscreen</button>
             <button id="settings-diagnostics" class="secondary title-option" type="button">Controller Diagnostics</button>
@@ -64,7 +64,7 @@
     <div id="touch-controls" aria-label="Touch controls">
       <div id="touch-stick" aria-label="Movement joystick"><div id="touch-knob"></div></div>
       <button id="touch-menu" type="button">MENU</button>
-      <button id="touch-ability" type="button">PAW POWER</button>
+      <button id="touch-ability" type="button">MOB BURST</button>
     </div>
     <div id="rotate-prompt">For the best adventure, turn your device sideways.</div>
     <aside id="diagnostics" class="diagnostics hidden">
@@ -73,16 +73,16 @@
       <div id="player-list"></div>
     </aside>
     <footer class="helpbar">
-      <span><b>Keys 1</b> WASD / arrows · Space · Esc</span>
-      <span><b>Keys 2</b> IJKL · U · Backspace</span>
-      <span><b>Keys 3</b> TFVH · R · Y menu</span>
-      <span><b>Join</b> controller button or press 2 / 3</span>
-      <span><b>Diagnostics</b> F3</span>
+      <span><b>Keys 1</b> WASD · Space jump · Q focus · E mob · N special · Esc</span>
+      <span><b>Keys 2</b> IJKL · U jump · O focus · P mob · ; special</span>
+      <span><b>Keys 3</b> TFVH · R jump · Z focus · X mob · C special · Y menu</span>
+      <span><b>Keys 4</b> Numpad · 0 jump · 1 focus · 3 mob · 5 special</span>
+      <span><b>Join</b> controller button or press 2 / 3 / 4</span><span><b>Diagnostics</b> F3</span>
     </footer>
-    <div id="build-version" class="build-version">Catico v0.19.0</div>
+    <div id="build-version" class="build-version">Catico v0.20.0</div>
     <div id="toast" role="status" aria-live="polite"></div>
   </main>
   <script src="world-map.js?v=0.15.0"></script>
-  <script src="game.js?v=0.19.0"></script>
+  <script src="game.js?v=0.20.0"></script>
 </body>
 </html>
