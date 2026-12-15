@@ -1,5 +1,15 @@
 # Catico — Changelog
 
+## v0.12.0 – Seeded living terrain
+
+- Added a persistent per-world 32-bit seed to the world save; older atlas saves receive a seed on first load.
+- Generated repeatable grass tufts and occasional wildflowers from the seed and tile coordinates, so decoration remains identical when sectors unload and rebuild.
+- Added a subtle travelling breeze to sway field details and animated highlights across ocean and river tiles.
+- Kept decoration visual-only and generated with the existing Canvas renderer; no external assets or runtime dependencies were added.
+- Updated the README, project status, game design and cache-busted asset versions.
+- Validation: JavaScript syntax and deterministic-seed source checks passed. Real browser appearance and frame-rate testing remain outstanding.
+
+
 ## v0.11.0 – Giant atlas and controller-friendly menus
 
 - Expanded the cylindrical atlas from 16,384 × 8,192 to 163,840 × 81,920 world units: ten times each dimension and 100 times the area.
