@@ -398,3 +398,10 @@ Do not build all 20 classes, the full world, online multiplayer or complex progr
 ### Independent player corner menus (v0.4.0)
 
 Each player owns an independent menu anchored to a distinct screen corner. Opening a menu picks up only that player's cat; the shared world continues for the remaining players. Controller players use their own Gamepad menu/Start button (standard button index 9) to open/close their menu and the primary action button (index 0) to navigate/confirm. Keyboard Player 1 uses Escape, WASD/arrows and Space; keyboard Player 2 uses Backspace, IJKL and U. The menu presents the currently available Ginger Tabby / Sword & Shield starter choice and a separate drop-in action. When selected, the cat visibly drops into the world from that menu's corner. Each player's hearts HUD remains anchored to their joining corner while active.
+
+
+### Persistent saves and mobile touch controls (v0.5.0)
+
+The first persistence layer uses two versioned browser-local records: a world save and separate player profiles. The world record stores a stable world ID, generation seed, discovered chunk coordinates and defeated enemy spawn IDs. This ensures generated terrain remains reproducible and killed enemies remain defeated after a reload. Player profiles are keyed by local player slot and store last position, hearts, starter character/class identifiers and personal difficulty. This is a local foundation only; cloud sync and cross-device profile portability are later work. Browser site-data deletion can remove local saves.
+
+Touchscreen play is an optional local player input source. The player joins explicitly from the welcome screen, then uses a left-side virtual joystick, a right-side Paw Power button and a personal menu button. Controls appear only while that touchscreen player is active, and a portrait hint recommends landscape orientation. Touch and gamepad/keyboard players can coexist on one device where the browser supports simultaneous pointer and controller input.
