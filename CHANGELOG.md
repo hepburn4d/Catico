@@ -1,5 +1,15 @@
 # Catico — Changelog
 
+## v0.6.0 – Rescue and discovery progression
+
+- Added deterministic jar-fragment and stranded-cat pickups to procedural chunks, collected by proximity.
+- Persisted collected fragments, rescued cats and fragment totals in the local world save.
+- Added Tuxedo, Calico, Black Cat and Siamese as cat unlocks from rescues; each active local player's personal roster is saved.
+- Added Ranger at three fragments and Mage at six, with class-specific auto-attack and Paw Power tuning.
+- Added possessed rabbit, fox and boar enemies with different speed, health, size and placeholder silhouettes.
+- Expanded player menus to select unlocked cats and classes; cat selection changes placeholder appearance.
+
+
 ## v0.5.0 – Persistent saves and touchscreen controls
 
 - Added a versioned local world save with a stable seed/ID, discovered chunk tracking and persistent defeated enemies.
