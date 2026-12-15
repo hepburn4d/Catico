@@ -49,6 +49,14 @@ We are at the placeholder-first mechanics prototype planning stage; the playable
 - Record third-party asset sources and licences in [ASSET_CREDITS.md](ASSET_CREDITS.md).
 - Do not add a formal project licence without an explicit decision.
 
-## How to play
+## Try the mechanics sandbox
 
-There is no playable game yet. The website currently displays a Coming Soon page.
+Open [the prototype](prototype/) in a desktop browser or on Steam Deck. Press Enter or select **Join with keyboard** to join with the keyboard, or press any button on a connected controller to join that controller as a separate player. Up to three local players can join.
+
+- **Move:** WASD or arrow keys; controller left stick or D-pad.
+- **Automatic attack:** move close to a red enemy.
+- **Paw-power burst:** hold Space or controller A; it recharges automatically.
+- **Diagnostics:** press D or select the Diagnostics button to see connected gamepads, indices, mappings, axes, pressed buttons and player assignments.
+- **Fullscreen:** use the Fullscreen button.
+
+This is a quick mechanics test. It does not yet include finished art, menus, saves, progression, proper class/weapon systems or the complete combat design. The prototype is implemented with browser Canvas and no external runtime dependencies; Phaser remains a candidate for the fuller game architecture.
