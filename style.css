@@ -75,10 +75,10 @@ h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.05;margin:10px 0 14px}
 @media(orientation:portrait){.helpbar{max-width:100%;line-height:1.4}}
 
 /* Clear late-join instructions for the second local player. */
-.join-hint{display:none;position:absolute;z-index:3;bottom:76px;right:14px;top:auto;width:min(310px,calc(100vw - 28px));padding:11px 13px;border:1px solid #f4c96b;border-radius:8px;background:#142622ed;box-shadow:0 8px 24px #07110f66;color:#fff0d9;pointer-events:none}
+.join-hint{display:none;position:absolute;z-index:3;bottom:76px;left:50%;right:auto;top:auto;transform:translateX(-50%);width:min(310px,calc(100vw - 28px));padding:11px 13px;border:1px solid #f4c96b;border-radius:8px;background:#142622ed;box-shadow:0 8px 24px #07110f66;color:#fff0d9;pointer-events:none}
 .join-hint.visible{display:block}
 .join-hint strong,.join-hint span{display:block}
 .join-hint strong{margin-bottom:5px;color:#f4c96b;font-size:.78rem;letter-spacing:.06em}
 .join-hint span{font-size:.72rem;line-height:1.55;color:#e2e8d8}
 .join-hint kbd{display:inline-block;min-width:18px;padding:1px 4px;margin:0 1px;border:1px solid #819b80;border-radius:4px;background:#203b35;color:#fff0d9;text-align:center}
-@media(max-width:680px){.join-hint{bottom:70px;top:auto;right:8px;width:min(270px,calc(100vw - 16px));padding:8px 10px}.join-hint strong{font-size:.7rem}.join-hint span{font-size:.65rem}}
+@media(max-width:680px){.join-hint{bottom:70px;top:auto;left:50%;right:auto;transform:translateX(-50%);width:min(270px,calc(100vw - 16px));padding:8px 10px}.join-hint strong{font-size:.7rem}.join-hint span{font-size:.65rem}}
